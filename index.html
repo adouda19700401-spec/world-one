@@ -2,208 +2,109 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>WORLD ONE – La plateforme des possibles</title>
+<title>WORLD ONE – Explorer le monde</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:#f4f7ff}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#0b1d35}
-.logo{font-size:24px;font-weight:bold;color:#55d9f5}
-select,input,button{padding:12px;border-radius:10px;border:1px solid #31506e;background:#102944;color:white}
-button{background:#12a9cf;border:0;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:75px 18px 55px;background:linear-gradient(140deg,#102d50,#071426)}
-h1{font-size:clamp(35px,7vw,58px);margin:12px 0;color:#fff}
-.hero p{color:#c3d5e9;line-height:1.7;max-width:650px;margin:15px auto}
-.tag{color:#55d9f5;font-weight:bold}
-.container{max-width:1100px;margin:auto;padding:35px 18px}
-.search{display:flex;gap:9px;max-width:650px;margin:25px auto}
-.search input{flex:1;min-width:0}
-h2{text-align:center;margin:15px 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#102944;border:1px solid #244766;border-radius:16px;padding:22px}
-.card h3{color:#55d9f5;margin-top:0}
-.card p{color:#c5d4e4;line-height:1.5}
-.card a{color:#55d9f5}
-.assistant{max-width:700px;margin:30px auto;background:#102944;padding:22px;border-radius:16px}
-.assistant input{width:100%;margin:10px 0}
-#answer{color:#bfefff;line-height:1.6;min-height:25px}
-.stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;padding:30px 10px;text-align:center}
-.stats strong{display:block;color:#55d9f5;font-size:25px}
-footer{text-align:center;padding:30px;color:#9bb1c8;background:#091a2d}
-.hidden{display:none}
+:root{--bg:#071426;--panel:#102944;--line:#244766;--cyan:#55d9f5;--muted:#c5d4e4}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#f4f7ff}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0b1d35}
+.logo{font-size:24px;font-weight:800;color:var(--cyan)}select,input,button{padding:12px;border-radius:10px;border:1px solid #31506e;background:#102944;color:white;font-size:15px}
+button{background:#12a9cf;border:0;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.12)}
+.hero{text-align:center;padding:65px 18px 48px;background:linear-gradient(140deg,#12375c,#071426)}
+.tag{color:var(--cyan);font-weight:bold;letter-spacing:1px}h1{font-size:clamp(34px,7vw,56px);margin:14px 0}
+.hero p{color:var(--muted);line-height:1.7;max-width:700px;margin:14px auto}
+.container{max-width:1120px;margin:auto;padding:32px 18px}.stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;padding:25px;text-align:center}
+.stats strong{display:block;color:var(--cyan);font-size:25px}
+h2{text-align:center;margin:15px 0 12px}.intro{text-align:center;color:var(--muted);line-height:1.6;margin:0 auto 24px;max-width:760px}
+.search{display:flex;gap:9px;max-width:720px;margin:20px auto 28px}.search input{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.photo{height:140px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#17466a,#0c233c)}
+.cardbody{padding:17px}.card h3{color:var(--cyan);margin:0 0 8px}.card p{color:var(--muted);line-height:1.5;margin:0 0 12px}
+.meta{font-size:13px;color:#9fc2dc;margin-bottom:12px}.card a{color:var(--cyan)}
+.hidden{display:none!important}.notice{margin:24px auto;padding:15px;background:#0c233c;border:1px solid var(--line);border-radius:12px;color:var(--muted);max-width:800px;line-height:1.5}
+footer{text-align:center;padding:28px;color:#9bb1c8;background:#091a2d}
+@media(max-width:520px){.search{flex-direction:column}.search button{width:100%}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">🌍 WORLD ONE</div>
-<select id="language" aria-label="Language">
-<option value="fr">Français</option>
-<option value="en">English</option>
-<option value="ar">العربية</option>
-<option value="es">Español</option>
-<option value="de">Deutsch</option>
-<option value="it">Italiano</option>
-<option value="pt">Português</option>
-<option value="nl">Nederlands</option>
-<option value="tr">Türkçe</option>
-<option value="ru">Русский</option>
-<option value="zh">中文</option>
-<option value="ja">日本語</option>
-<option value="ko">한국어</option>
-<option value="hi">हिन्दी</option>
-<option value="id">Indonesia</option>
-<option value="bn">বাংলা</option>
-<option value="ur">اردو</option>
-<option value="sw">Kiswahili</option>
-<option value="pl">Polski</option>
-<option value="uk">Українська</option>
+<select id="language" aria-label="Langue">
+<option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option>
+<option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+<option value="pt">Português</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option>
+<option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option>
+<option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Indonesia</option>
+<option value="bn">বাংলা</option><option value="ur">اردو</option><option value="sw">Kiswahili</option>
+<option value="pl">Polski</option><option value="uk">Українська</option>
 </select>
 </header>
-
 <section class="hero">
-<div class="tag" id="tag">LA PLATEFORME DES POSSIBLES</div>
-<h1 id="headline">Le monde avance.<br>Avançons ensemble.</h1>
-<p id="intro">Un point de départ pour apprendre, créer, découvrir des opportunités et trouver des solutions. Un espace ouvert à tous.</p>
-<button onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})" id="discover">Explorer la plateforme ↓</button>
+<div class="tag">LA PLATEFORME DES POSSIBLES</div>
+<h1>Le monde avance.<br>Avançons ensemble.</h1>
+<p>Apprendre, créer, découvrir des opportunités et explorer le monde. Un espace ouvert à tous, avec l'Algérie à l'honneur.</p>
+<button onclick="document.getElementById('voyages').scrollIntoView({behavior:'smooth'})">Découvrir les destinations ↓</button>
 </section>
-
-<div class="stats">
-<div><strong>1</strong>Monde</div>
-<div><strong>20</strong>Langues proposées</div>
-<div><strong>∞</strong>Possibilités</div>
-</div>
-
-<main class="container" id="explore">
-<h2 id="question">Que souhaitez-vous accomplir aujourd'hui ?</h2>
+<div class="stats"><div><strong>🌍</strong>Un monde à explorer</div><div><strong>20</strong>Langues proposées</div><div><strong>∞</strong>Possibilités</div></div>
+<main class="container" id="voyages">
+<h2>✈️ Découvrez les destinations</h2>
+<p class="intro">Commencez par l'Algérie, puis partez à la découverte des plus beaux endroits du monde. Recherchez un pays, une ville ou un lieu.</p>
 <div class="search">
-<input id="searchInput" type="search" placeholder="Rechercher un sujet...">
-<button onclick="searchCards()" id="searchButton">Rechercher</button>
+<input id="destinationSearch" type="search" placeholder="Ex. : Oran, Sahara, Paris, Istanbul…">
+<button onclick="searchDestinations()">Rechercher</button>
 </div>
-
-<div class="grid" id="cards">
-<article class="card">
-<h3>📚 Apprendre</h3>
-<p>Découvrez des connaissances, des formations et des ressources pour progresser.</p>
-</article>
-<article class="card">
-<h3>💡 Créer</h3>
-<p>Explorez les idées, les outils numériques et les nouvelles façons de créer.</p>
-</article>
-<article class="card">
-<h3>🌍 Voyager</h3>
-<p>Découvrez des destinations, des cultures et des expériences dans le monde.</p>
-</article>
-<article class="card">
-<h3>💼 Opportunités</h3>
-<p>Explorez des pistes pour développer vos compétences et vos projets.</p>
-</article>
-<article class="card">
-<h3>🤝 Solutions</h3>
-<p>Partagez des idées et recherchez des solutions aux défis du quotidien.</p>
-</article>
-<article class="card">
-<h3>🚀 Innovation</h3>
-<p>Découvrez les technologies et les innovations qui transforment le monde.</p>
-</article>
+<div class="grid" id="destinations">
+<article class="card" data-search="algérie alger casbah capitale histoire méditerranée">
+<div class="photo">🇩🇿</div><div class="cardbody"><h3>Alger – Algérie</h3><div class="meta">Algérie · Ville et patrimoine</div><p>Découvrez la Casbah, le front de mer, les musées et l'histoire de la capitale.</p><a href="https://www.google.com/search?q=visiter+Alger+tourisme" target="_blank" rel="noopener">Découvrir Alger ↗</a></div></article>
+<article class="card" data-search="oran algérie santa cruz raï mer">
+<div class="photo">🌊</div><div class="cardbody"><h3>Oran – Algérie</h3><div class="meta">Algérie · Mer et culture</div><p>Explorez le front de mer, le fort de Santa Cruz et l'ambiance culturelle d'Oran.</p><a href="https://www.google.com/search?q=visiter+Oran+tourisme" target="_blank" rel="noopener">Découvrir Oran ↗</a></div></article>
+<article class="card" data-search="mostaganem algérie plages salamandre cap iv">
+<div class="photo">🏖️</div><div class="cardbody"><h3>Mostaganem – Algérie</h3><div class="meta">Algérie · Plages et détente</div><p>Découvrez les plages, le port, la vieille ville et les paysages du littoral.</p><a href="https://www.google.com/search?q=visiter+Mostaganem+tourisme" target="_blank" rel="noopener">Découvrir Mostaganem ↗</a></div></article>
+<article class="card" data-search="constantine algérie ponts suspendus histoire">
+<div class="photo">🌉</div><div class="cardbody"><h3>Constantine – Algérie</h3><div class="meta">Algérie · Patrimoine</div><p>Admirez les ponts spectaculaires et les paysages de la ville des ponts suspendus.</p><a href="https://www.google.com/search?q=visiter+Constantine+Algérie" target="_blank" rel="noopener">Découvrir Constantine ↗</a></div></article>
+<article class="card" data-search="ghardaïa m'zab algérie architecture oasis">
+<div class="photo">🏜️</div><div class="cardbody"><h3>Ghardaïa – Algérie</h3><div class="meta">Algérie · Oasis et architecture</div><p>Partez à la découverte de la vallée du M'Zab, de ses oasis et de son architecture.</p><a href="https://www.google.com/search?q=visiter+Ghardaia+M%27Zab" target="_blank" rel="noopener">Découvrir Ghardaïa ↗</a></div></article>
+<article class="card" data-search="tamanrasset hoggar tassili sahara algérie désert">
+<div class="photo">🐪</div><div class="cardbody"><h3>Tamanrasset – Algérie</h3><div class="meta">Algérie · Sahara et nature</div><p>Explorez les paysages du Hoggar et les grands espaces du Sahara.</p><a href="https://www.google.com/search?q=visiter+Tamanrasset+Hoggar" target="_blank" rel="noopener">Découvrir le Hoggar ↗</a></div></article>
+<article class="card" data-search="paris france tour eiffel musées">
+<div class="photo">🗼</div><div class="cardbody"><h3>Paris – France</h3><div class="meta">France · Culture et monuments</div><p>Découvrez les monuments, les musées, les quartiers et les promenades de Paris.</p><a href="https://www.google.com/search?q=visiter+Paris+tourisme" target="_blank" rel="noopener">Découvrir Paris ↗</a></div></article>
+<article class="card" data-search="istanbul turquie bosphore mosquées bazars">
+<div class="photo">🕌</div><div class="cardbody"><h3>Istanbul – Turquie</h3><div class="meta">Turquie · Histoire et culture</div><p>Entre Europe et Asie, explorez les bazars, les monuments et le Bosphore.</p><a href="https://www.google.com/search?q=visiter+Istanbul+tourisme" target="_blank" rel="noopener">Découvrir Istanbul ↗</a></div></article>
+<article class="card" data-search="rome italie colisée histoire">
+<div class="photo">🏛️</div><div class="cardbody"><h3>Rome – Italie</h3><div class="meta">Italie · Histoire</div><p>Parcourez les sites antiques, les places historiques et les quartiers de Rome.</p><a href="https://www.google.com/search?q=visiter+Rome+tourisme" target="_blank" rel="noopener">Découvrir Rome ↗</a></div></article>
+<article class="card" data-search="barcelone espagne plages architecture">
+<div class="photo">⛱️</div><div class="cardbody"><h3>Barcelone – Espagne</h3><div class="meta">Espagne · Mer et architecture</div><p>Profitez de l'architecture, des plages et des quartiers animés de Barcelone.</p><a href="https://www.google.com/search?q=visiter+Barcelone+tourisme" target="_blank" rel="noopener">Découvrir Barcelone ↗</a></div></article>
+<article class="card" data-search="mecque arabie saoudite médine lieux religieux">
+<div class="photo">🕋</div><div class="cardbody"><h3>La Mecque – Arabie saoudite</h3><div class="meta">Arabie saoudite · Voyage spirituel</div><p>Consultez les informations pratiques officielles pour préparer votre voyage.</p><a href="https://www.google.com/search?q=voyage+La+Mecque+informations+officielles" target="_blank" rel="noopener">Informations de voyage ↗</a></div></article>
+<article class="card" data-search="kuala lumpur malaisie tours nature">
+<div class="photo">🌆</div><div class="cardbody"><h3>Kuala Lumpur – Malaisie</h3><div class="meta">Malaisie · Ville et découverte</div><p>Découvrez les tours emblématiques, les marchés et les espaces naturels.</p><a href="https://www.google.com/search?q=visiter+Kuala+Lumpur+tourisme" target="_blank" rel="noopener">Découvrir Kuala Lumpur ↗</a></div></article>
 </div>
-
-<section class="assistant">
-<h2 id="assistantTitle">🤖 Assistant WORLD ONE</h2>
-<p id="assistantIntro">Posez une question pour découvrir une démonstration de notre assistant.</p>
-<input id="userQuestion" placeholder="Écrivez votre question ici...">
-<button onclick="askAssistant()" id="askButton">Envoyer</button>
-<p id="answer">Je suis une démonstration. L'intelligence artificielle réelle nécessitera une connexion à un service IA.</p>
-</section>
+<p id="noResults" class="notice hidden">Aucune destination trouvée. Essayez un autre pays, une autre ville ou un autre mot.</p>
+<div class="notice"><strong>À savoir :</strong> cette première version présente des idées de destinations et des liens de découverte. Les disponibilités, prix, visas et conditions d'entrée doivent être vérifiés auprès des sources officielles avant tout départ.</div>
 </main>
-
-<footer>
-<strong>WORLD ONE</strong>
-<p id="footerText">Un monde d'idées, de découvertes et de possibilités.</p>
-© 2026 WORLD ONE – Projet indépendant
-</footer>
-
+<footer><strong>WORLD ONE</strong><p>Un monde d'idées, de découvertes et de possibilités.</p>© 2026 WORLD ONE – Projet indépendant</footer>
 <script>
-const translations={
-fr:{
-tag:"LA PLATEFORME DES POSSIBLES",
-headline:"Le monde avance.<br>Avançons ensemble.",
-intro:"Un point de départ pour apprendre, créer, découvrir des opportunités et trouver des solutions. Un espace ouvert à tous.",
-discover:"Explorer la plateforme ↓",
-question:"Que souhaitez-vous accomplir aujourd'hui ?",
-placeholder:"Rechercher un sujet...",
-search:"Rechercher",
-assistant:"🤖 Assistant WORLD ONE",
-assistantIntro:"Posez une question pour découvrir une démonstration de notre assistant.",
-ask:"Envoyer",
-footer:"Un monde d'idées, de découvertes et de possibilités.",
-answer:"Je suis une démonstration. L'intelligence artificielle réelle nécessitera une connexion à un service IA."
-},
-en:{
-tag:"THE PLATFORM OF POSSIBILITIES",
-headline:"The world is moving.<br>Let's move forward together.",
-intro:"A starting point to learn, create, discover opportunities and find solutions. A space open to everyone.",
-discover:"Explore the platform ↓",
-question:"What would you like to accomplish today?",
-placeholder:"Search for a topic...",
-search:"Search",
-assistant:"🤖 WORLD ONE Assistant",
-assistantIntro:"Ask a question to try a demonstration of our assistant.",
-ask:"Send",
-footer:"A world of ideas, discoveries and possibilities.",
-answer:"I am a demonstration. Real artificial intelligence requires a connection to an AI service."
-},
-ar:{
-tag:"منصة الإمكانيات",
-headline:"العالم يتقدم.<br>لنتقدم معاً.",
-intro:"مساحة للتعلم والإبداع واكتشاف الفرص وإيجاد الحلول. مكان مفتوح للجميع.",
-discover:"اكتشف المنصة ↓",
-question:"ماذا تريد أن تحقق اليوم؟",
-placeholder:"ابحث عن موضوع...",
-search:"بحث",
-assistant:"🤖 مساعد WORLD ONE",
-assistantIntro:"اطرح سؤالاً لتجربة نسخة تجريبية من المساعد.",
-ask:"إرسال",
-footer:"عالم من الأفكار والاكتشافات والإمكانيات.",
-answer:"هذه نسخة تجريبية. يتطلب الذكاء الاصطناعي الحقيقي الاتصال بخدمة ذكاء اصطناعي."
+function searchDestinations(){
+ const q=document.getElementById('destinationSearch').value.trim().toLocaleLowerCase();
+ let count=0;
+ document.querySelectorAll('#destinations .card').forEach(card=>{
+  const hay=(card.innerText+' '+card.dataset.search).toLocaleLowerCase();
+  const show=!q||hay.includes(q);
+  card.classList.toggle('hidden',!show);if(show)count++;
+ });
+ document.getElementById('noResults').classList.toggle('hidden',count!==0);
 }
-};
-
-document.getElementById("language").addEventListener("change",function(){
-const lang=this.value;
-const t=translations[lang]||translations.fr;
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.getElementById("tag").textContent=t.tag;
-document.getElementById("headline").innerHTML=t.headline;
-document.getElementById("intro").textContent=t.intro;
-document.getElementById("discover").textContent=t.discover;
-document.getElementById("question").textContent=t.question;
-document.getElementById("searchInput").placeholder=t.placeholder;
-document.getElementById("searchButton").textContent=t.search;
-document.getElementById("assistantTitle").textContent=t.assistant;
-document.getElementById("assistantIntro").textContent=t.assistantIntro;
-document.getElementById("askButton").textContent=t.ask;
-document.getElementById("footerText").textContent=t.footer;
-document.getElementById("answer").textContent=t.answer;
+document.getElementById('destinationSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchDestinations()});
+document.getElementById('language').addEventListener('change',e=>{
+ const lang=e.target.value;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ if(lang!=='fr'&&lang!=='ar'&&lang!=='en') alert('Les traductions de cette langue seront ajoutées dans une prochaine mise à jour. Le contenu est actuellement en français.');
+ if(lang==='en') alert('The destination directory is currently available in French. More translations are coming soon.');
+ if(lang==='ar') alert('دليل الوجهات متاح حاليًا باللغة الفرنسية. ستتم إضافة المزيد من الترجمات قريبًا.');
 });
-
-function searchCards(){
-const q=document.getElementById("searchInput").value.toLowerCase().trim();
-document.querySelectorAll("#cards .card").forEach(card=>{
-card.classList.toggle("hidden",!card.innerText.toLowerCase().includes(q));
-});
-}
-document.getElementById("searchInput").addEventListener("keydown",e=>{
-if(e.key==="Enter")searchCards();
-});
-
-function askAssistant(){
-const q=document.getElementById("userQuestion").value.trim();
-const answer=document.getElementById("answer");
-if(!q){answer.textContent="Veuillez écrire une question.";return;}
-answer.textContent="Merci pour votre question ! Cette version est une démonstration. Pour obtenir une réponse intelligente et personnalisée, WORLD ONE devra être connecté à un véritable service d'intelligence artificielle.";
-}
 </script>
 </body>
 </html>
