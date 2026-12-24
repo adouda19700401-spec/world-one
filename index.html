@@ -47,8 +47,13 @@ a{color:var(--accent2)}.hidden{display:none}
   <div class="hero">
     <h1 id="heroTitle">Your world of free AI & everyday tools</h1>
     <p id="heroText">Discover helpful AI services and simple browser-based tools for writing, planning, learning and everyday tasks — all in one place.</p>
-    <input class="search" id="search" type="search" placeholder="Search tools…" aria-label="Search tools">
+    <div class="row search-row">
+      <input class="search" id="search" type="search" placeholder="Search tools…" aria-label="Search tools">
+      <button class="btn" type="button" onclick="runSearch()">Search</button>
+      <button class="btn secondary" type="button" onclick="clearSearch()">Clear</button>
+    </div>
     <small id="searchHint">Search the tools below by name or description.</small>
+    <p id="searchStatus" aria-live="polite"></p>
   </div>
 
   <section>
@@ -77,10 +82,17 @@ a{color:var(--accent2)}.hidden{display:none}
         <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
       <article class="tool"><h3>Quick calculator</h3><p class="muted">Enter a basic arithmetic expression, such as 25*4+10.</p>
-        <input id="calcInput" placeholder="Example: (25 + 10) * 2">
+        <input id="calcInput" inputmode="decimal" placeholder="Example: (25 + 10) * 2">
+        <div class="calc-keypad" aria-label="Calculator keypad">
+          <button type="button" onclick="calcKey('7')">7</button><button type="button" onclick="calcKey('8')">8</button><button type="button" onclick="calcKey('9')">9</button><button type="button" onclick="calcKey('/')">÷</button>
+          <button type="button" onclick="calcKey('4')">4</button><button type="button" onclick="calcKey('5')">5</button><button type="button" onclick="calcKey('6')">6</button><button type="button" onclick="calcKey('*')">×</button>
+          <button type="button" onclick="calcKey('1')">1</button><button type="button" onclick="calcKey('2')">2</button><button type="button" onclick="calcKey('3')">3</button><button type="button" onclick="calcKey('-')">−</button>
+          <button type="button" onclick="calcKey('0')">0</button><button type="button" onclick="calcKey('.')">.</button><button type="button" onclick="calcKey('(')">(</button><button type="button" onclick="calcKey('+')">+</button>
+          <button type="button" onclick="calcKey(')')">)</button><button type="button" onclick="calcBackspace()">⌫</button><button type="button" onclick="calcClear()">C</button><button type="button" class="equals" onclick="calculate()">=</button>
+        </div>
         <button class="btn" onclick="calculate()">Calculate</button>
         <p id="calcResult" aria-live="polite">Result appears here.</p>
-        <small>Only numbers and basic arithmetic operators are accepted.</small>
+        <small>Use the keypad or type an expression. Only basic arithmetic is accepted.</small>
       </article>
       <article class="tool"><h3>Unit converter</h3><p class="muted">Convert kilometres/miles, kilograms/pounds or Celsius/Fahrenheit.</p>
         <input id="convertValue" type="number" placeholder="Value">
@@ -136,14 +148,24 @@ document.getElementById('language').addEventListener('change',e=>{
  document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
  ['heroTitle','heroText','aiHeading','toolsHeading','tipsHeading','searchHint'].forEach(id=>document.getElementById(id).textContent=t[id]||translations.en[id]);
 });
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.toLowerCase();
- document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hidden',!((c.innerText+' '+(c.dataset.words||'')).toLowerCase().includes(q)))});
- document.querySelectorAll('.tool').forEach(c=>{c.classList.toggle('hidden',!c.innerText.toLowerCase().includes(q))});
-});
+function runSearch(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ let shown=0;
+ document.querySelectorAll('.card,.tool').forEach(c=>{
+   const match=!q||((c.innerText+' '+(c.dataset.words||'')).toLowerCase().includes(q));
+   c.classList.toggle('hidden',!match);if(match)shown++;
+ });
+ document.getElementById('searchStatus').textContent=q?`${shown} matching tool(s) found.`:'Showing all tools.';
+}
+function clearSearch(){document.getElementById('search').value='';runSearch()}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch()});
+document.getElementById('search').addEventListener('input',runSearch);
 function makePrompt(){let role=document.getElementById('promptRole').value.trim()||'a helpful expert',task=document.getElementById('promptTask').value.trim()||'help me with my task',style=document.getElementById('promptStyle').value.trim();document.getElementById('promptOutput').value=`Act as ${role}. Please ${task}.${style?' Use this style or audience: '+style+'.':''} Ask a clarifying question if important details are missing, and provide a clear, useful answer.`}
 function copyText(id){let el=document.getElementById(id);el.select();el.setSelectionRange(0,el.value.length);try{document.execCommand('copy')}catch(e){}}
 document.getElementById('countText').addEventListener('input',e=>{let s=e.target.value;let words=s.trim()?s.trim().split(/\s+/).length:0;document.getElementById('countResult').textContent=`Words: ${words} · Characters: ${s.length} · Characters (no spaces): ${s.replace(/\s/g,'').length}`});
+function calcKey(k){const el=document.getElementById('calcInput');el.value+=k;el.focus()}
+function calcBackspace(){const el=document.getElementById('calcInput');el.value=el.value.slice(0,-1);el.focus()}
+function calcClear(){document.getElementById('calcInput').value='';document.getElementById('calcResult').textContent='Result appears here.'}
 function calculate(){let s=document.getElementById('calcInput').value.trim();if(!/^[0-9+\-*/().%\s]+$/.test(s)){document.getElementById('calcResult').textContent='Please use numbers and basic arithmetic symbols only.';return}try{let result=Function('"use strict";return ('+s+')')();document.getElementById('calcResult').textContent=Number.isFinite(result)?'Result: '+result:'Invalid calculation'}catch(e){document.getElementById('calcResult').textContent='Invalid calculation'}}
 function convertUnit(){let v=Number(document.getElementById('convertValue').value),t=document.getElementById('convertType').value;if(!Number.isFinite(v)){document.getElementById('convertResult').textContent='Enter a valid number.';return}let r={km:v*0.621371,mi:v/0.621371,kg:v*2.20462,lb:v/2.20462,c:v*9/5+32,f:(v-32)*5/9}[t];document.getElementById('convertResult').textContent='Result: '+Number(r.toFixed(4))}
 function saveNotes(){try{localStorage.setItem('worldone-notes',document.getElementById('notes').value);document.getElementById('noteStatus').textContent='Saved in this browser.'}catch(e){document.getElementById('noteStatus').textContent='Could not save notes in this browser.'}}
