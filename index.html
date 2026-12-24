@@ -1,68 +1,153 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08152d">
-<meta name="description" content="WORLD ONE : outils numériques gratuits, calculatrice, convertisseur, bloc-notes et accès aux assistants IA.">
-<title>WORLD ONE — Your digital universe</title>
+<meta name="description" content="WORLD ONE — free online AI shortcuts and practical tools for writing, prompts, calculations, conversions and productivity.">
+<meta name="theme-color" content="#07152f">
+<title>WORLD ONE — Free AI & Everyday Tools</title>
 <style>
-:root{--bg:#071225;--panel:#101f3b;--panel2:#142746;--text:#eef4ff;--muted:#a9bad5;--accent:#5ce1d2;--blue:#73a7ff;--line:#263b5e}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#122a4e 0,#071225 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:26px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}.logo{font-weight:900;font-size:clamp(28px,7vw,44px);letter-spacing:2px}.logo span{color:var(--accent)}header p{color:var(--muted);margin:5px auto 16px;max-width:650px}
-.wrap{max-width:1050px;margin:auto;padding:20px 15px 45px}.top{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.search{width:min(100%,550px);padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#0b1930;color:var(--text);font-size:16px}.select,button{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}.select{padding:10px}
-h2{font-size:22px;margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#0c1930);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:145px}.card h3{margin:0 0 7px;font-size:18px}.card p{color:var(--muted);margin:0 0 12px;font-size:14px}.card .go{display:inline-block;text-decoration:none;color:#071225;background:var(--accent);font-weight:700;padding:8px 12px;border-radius:9px}
-.tool{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:16px;margin-top:12px}.tool input,.tool textarea,.tool select{width:100%;margin:7px 0;padding:12px;border-radius:9px;border:1px solid var(--line);background:#09172d;color:var(--text);font:inherit}.tool textarea{min-height:130px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{font-size:20px;color:var(--accent);font-weight:700;min-height:28px;overflow-wrap:anywhere}.small{color:var(--muted);font-size:13px}footer{text-align:center;color:var(--muted);padding:25px 10px;border-top:1px solid var(--line)}.hidden{display:none!important}
-@media(max-width:520px){.row{grid-template-columns:1fr}.tool{padding:13px}}
+:root{--bg:#07152f;--panel:#102447;--panel2:#0c1d3b;--text:#f3f7ff;--muted:#b8c7df;--accent:#48d6c8;--accent2:#8aa8ff;--line:#294064}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#173766 0,#07152f 48%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:24px 16px 18px;max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:1.6rem}.brand span{color:var(--accent)}
+select,input,textarea,button{font:inherit;border-radius:12px;border:1px solid var(--line);background:#081a36;color:var(--text);padding:11px 13px}
+select{max-width:100%}main{max-width:1150px;margin:auto;padding:0 16px 45px}
+.hero{padding:32px 24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#10294b,#0b1d3b);box-shadow:0 18px 50px #0003}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:0 0 14px}.hero p{color:var(--muted);max-width:720px}
+.search{width:100%;margin:22px 0 8px}
+section{margin-top:30px}h2{font-size:1.5rem;margin:0 0 15px}h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:18px}
+.card p{color:var(--muted);margin:6px 0 14px}.btn{display:inline-block;text-decoration:none;color:#06172b;background:var(--accent);font-weight:750;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}.btn.secondary{background:var(--accent2)}
+.tool{background:var(--panel2);border:1px solid var(--line);padding:18px;border-radius:18px}
+.tool textarea{width:100%;min-height:110px;resize:vertical}.tool input{width:100%;margin:5px 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1;min-width:120px}
+small,.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 16px;color:var(--muted);text-align:center}
+a{color:var(--accent2)}.hidden{display:none}
+.notice{font-size:.9rem;color:var(--muted);margin-top:12px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">WORLD <span>ONE</span></div>
-<p id="tagline">Un univers numérique simple : outils utiles, ressources et intelligence artificielle.</p>
-<div class="top">
-<input class="search" id="search" placeholder="Rechercher un outil…" aria-label="Rechercher un outil">
-<select class="select" id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select>
-</div>
+  <div class="brand">WORLD <span>ONE</span></div>
+  <label for="language"><span class="muted">Language / Langue</span>
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option>
+      <option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option>
+      <option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option>
+      <option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option>
+      <option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option>
+      <option value="bn">বাংলা</option><option value="ur">اردو</option><option value="pl">Polski</option>
+      <option value="sv">Svenska</option><option value="ro">Română</option>
+    </select>
+  </label>
 </header>
-<main class="wrap">
-<h2 id="aiTitle">Assistants IA</h2>
-<div class="grid" id="aiGrid">
-<article class="card" data-key="chatgpt rédaction idées assistant"><h3>ChatGPT</h3><p>Écrire, réfléchir, apprendre et organiser ses projets.</p><a class="go" href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ↗</a></article>
-<article class="card" data-key="gemini google assistant recherche"><h3>Google Gemini</h3><p>Assistant IA pour les questions, idées et tâches quotidiennes.</p><a class="go" href="https://gemini.google.com/" target="_blank" rel="noopener">Ouvrir ↗</a></article>
-<article class="card" data-key="copilot microsoft assistant"><h3>Microsoft Copilot</h3><p>Assistant pour rédiger, explorer et créer.</p><a class="go" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Ouvrir ↗</a></article>
-<article class="card" data-key="perplexity recherche sources"><h3>Perplexity</h3><p>Explorer le Web et consulter des réponses accompagnées de sources.</p><a class="go" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Ouvrir ↗</a></article>
-</div>
-<h2 id="toolsTitle">Outils gratuits intégrés</h2>
-<div class="grid">
-<article class="card" data-key="calculatrice calcul math"><h3>🧮 Calculatrice</h3><p>Effectue rapidement un calcul simple.</p><a class="go" href="#calc">Utiliser</a></article>
-<article class="card" data-key="convertisseur unités longueur poids température"><h3>🔁 Convertisseur</h3><p>Convertir longueur, poids et température.</p><a class="go" href="#convert">Utiliser</a></article>
-<article class="card" data-key="bloc notes texte écrire sauvegarder"><h3>📝 Bloc-notes</h3><p>Écrire et sauvegarder des notes sur cet appareil.</p><a class="go" href="#notes">Utiliser</a></article>
-<article class="card" data-key="générateur idée prompt intelligence artificielle"><h3>✨ Créateur de prompt</h3><p>Préparer une consigne claire pour un assistant IA.</p><a class="go" href="#prompt">Utiliser</a></article>
-</div>
-<section class="tool" id="calc"><h2>Calculatrice</h2><input id="expression" placeholder="Exemple : (25 + 7) * 3" inputmode="decimal"><button id="calculate">Calculer</button><div class="result" id="calcResult"></div><p class="small">Calculs de base avec +, −, ×, ÷ et parenthèses. N’utilise pas de fonctions inconnues.</p></section>
-<section class="tool" id="convert"><h2>Convertisseur</h2><div class="row"><select id="kind"><option value="length">Longueur</option><option value="weight">Poids</option><option value="temp">Température</option></select><input id="amount" type="number" value="1" step="any"></div><div class="row"><select id="from"></select><select id="to"></select></div><button id="convertBtn">Convertir</button><div class="result" id="convertResult"></div></section>
-<section class="tool" id="notes"><h2>Bloc-notes privé</h2><textarea id="note" placeholder="Écris ta note ici…"></textarea><div class="top"><button id="saveNote">Sauvegarder sur cet appareil</button><button id="clearNote">Effacer</button></div><p class="small" id="noteStatus">Les notes restent dans le stockage local de ce navigateur, pas sur un serveur.</p></section>
-<section class="tool" id="prompt"><h2>Créateur de prompt IA</h2><input id="topic" placeholder="Sujet ou tâche (ex. créer un article de blog)"><div class="row"><select id="style"><option>Simple et clair</option><option>Professionnel</option><option>Créatif</option><option>Étape par étape pour débutant</option></select><select id="format"><option>Réponse structurée</option><option>Liste à puces</option><option>Tableau</option><option>Guide détaillé</option></select></div><button id="makePrompt">Créer la consigne</button><textarea id="promptResult" placeholder="Ta consigne apparaîtra ici…"></textarea><button id="copyPrompt">Copier la consigne</button></section>
-<h2 id="aboutTitle">À propos de WORLD ONE</h2><p id="aboutText" class="small">WORLD ONE rassemble des outils pratiques et des liens vers des services en ligne. Les services externes peuvent nécessiter un compte ou proposer des limites gratuites. WORLD ONE n’est pas affilié à ces services.</p>
+<main>
+  <div class="hero">
+    <h1 id="heroTitle">Your world of free AI & everyday tools</h1>
+    <p id="heroText">Discover helpful AI services and simple browser-based tools for writing, planning, learning and everyday tasks — all in one place.</p>
+    <input class="search" id="search" type="search" placeholder="Search tools…" aria-label="Search tools">
+    <small id="searchHint">Search the tools below by name or description.</small>
+  </div>
+
+  <section>
+    <h2 id="aiHeading">AI assistants</h2>
+    <div class="grid searchable">
+      <article class="card" data-words="chatgpt assistant chat writing answers"><h3>ChatGPT</h3><p>Ask questions, brainstorm, write and learn with an AI assistant.</p><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a></article>
+      <article class="card" data-words="gemini google assistant research writing"><h3>Google Gemini</h3><p>Explore ideas, get help with writing and work through questions.</p><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini ↗</a></article>
+      <article class="card" data-words="copilot microsoft assistant productivity"><h3>Microsoft Copilot</h3><p>Get help with everyday questions, ideas and productivity tasks.</p><a class="btn" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Open Copilot ↗</a></article>
+      <article class="card" data-words="perplexity search answers sources research"><h3>Perplexity</h3><p>Explore topics and discover answers with web-source references.</p><a class="btn" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Open Perplexity ↗</a></article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="toolsHeading">Free practical tools</h2>
+    <div class="grid">
+      <article class="tool"><h3>Prompt builder</h3><p class="muted">Create a clearer instruction to give an AI.</p>
+        <input id="promptRole" placeholder="Role (e.g. expert teacher)">
+        <input id="promptTask" placeholder="What should the AI do?">
+        <input id="promptStyle" placeholder="Style or audience (optional)">
+        <button class="btn" onclick="makePrompt()">Create prompt</button>
+        <textarea id="promptOutput" placeholder="Your prompt will appear here…" readonly></textarea>
+        <button class="btn secondary" onclick="copyText('promptOutput')">Copy prompt</button>
+      </article>
+      <article class="tool"><h3>Text counter</h3><p class="muted">Count words and characters in your text.</p>
+        <textarea id="countText" placeholder="Paste or type your text here…"></textarea>
+        <p id="countResult">Words: 0 · Characters: 0</p>
+      </article>
+      <article class="tool"><h3>Quick calculator</h3><p class="muted">Enter a basic arithmetic expression, such as 25*4+10.</p>
+        <input id="calcInput" placeholder="Example: (25 + 10) * 2">
+        <button class="btn" onclick="calculate()">Calculate</button>
+        <p id="calcResult" aria-live="polite">Result appears here.</p>
+        <small>Only numbers and basic arithmetic operators are accepted.</small>
+      </article>
+      <article class="tool"><h3>Unit converter</h3><p class="muted">Convert kilometres/miles, kilograms/pounds or Celsius/Fahrenheit.</p>
+        <input id="convertValue" type="number" placeholder="Value">
+        <select id="convertType"><option value="km">Kilometres → miles</option><option value="mi">Miles → kilometres</option><option value="kg">Kilograms → pounds</option><option value="lb">Pounds → kilograms</option><option value="c">°C → °F</option><option value="f">°F → °C</option></select>
+        <button class="btn" onclick="convertUnit()">Convert</button><p id="convertResult">Result appears here.</p>
+      </article>
+      <article class="tool"><h3>Private browser notes</h3><p class="muted">Notes stay in this browser on this device. They are not synced.</p>
+        <textarea id="notes" placeholder="Write a note…"></textarea>
+        <button class="btn" onclick="saveNotes()">Save on this device</button><small id="noteStatus">Not saved yet.</small>
+      </article>
+      <article class="card" data-words="translate language translation multilingual"><h3>Translate text</h3><p>Open Google Translate to translate text across many languages.</p><a class="btn" href="https://translate.google.com/" target="_blank" rel="noopener">Open Translator ↗</a></article>
+    </div>
+  </section>
+  <section>
+    <h2 id="tipsHeading">Use AI more effectively</h2>
+    <div class="grid">
+      <article class="card"><h3>Be specific</h3><p>Explain your goal, audience, context and the format you want.</p></article>
+      <article class="card"><h3>Check important facts</h3><p>AI can make mistakes. Verify important information with reliable sources.</p></article>
+      <article class="card"><h3>Protect your privacy</h3><p>Do not paste passwords, private documents or sensitive personal information into public AI services.</p></article>
+    </div>
+    <p class="notice">WORLD ONE links to independent third-party services. Their availability, terms and privacy policies may change. This website does not provide direct AI model access or guarantee AI-generated results.</p>
+  </section>
 </main>
-<footer>WORLD ONE · Outils numériques accessibles · <span id="year"></span></footer>
+<footer>
+  <p><strong>WORLD ONE</strong> — useful tools, one simple starting point.</p>
+  <p>Independent project · Free tools · Use responsibly</p>
+</footer>
 <script>
-const units={length:{m:1,km:1000,cm:.01,mm:.001,ft:.3048,mi:1609.344},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125}};
-const labels={length:{m:"Mètre (m)",km:"Kilomètre (km)",cm:"Centimètre (cm)",mm:"Millimètre (mm)",ft:"Pied (ft)",mi:"Mile (mi)"},weight:{kg:"Kilogramme (kg)",g:"Gramme (g)",mg:"Milligramme (mg)",lb:"Livre (lb)",oz:"Once (oz)"},temp:{C:"Celsius (°C)",F:"Fahrenheit (°F)",K:"Kelvin (K)"}};
-function fillUnits(){let k=document.getElementById('kind').value;['from','to'].forEach((id,i)=>{let s=document.getElementById(id);s.innerHTML='';Object.entries(labels[k]).forEach(([v,n])=>s.add(new Option(n,v)));s.selectedIndex=i?1:0;});}
-document.getElementById('kind').addEventListener('change',fillUnits);fillUnits();
-document.getElementById('convertBtn').onclick=()=>{let k=kind.value,x=Number(amount.value),a=from.value,b=to.value;if(!Number.isFinite(x)){convertResult.textContent='Entre un nombre valide.';return;}let y;if(k==='temp'){let c=a==='C'?x:a==='F'?(x-32)*5/9:x-273.15;y=b==='C'?c:b==='F'?c*9/5+32:c+273.15;}else y=x*units[k][a]/units[k][b];convertResult.textContent=y.toLocaleString(undefined,{maximumFractionDigits:8})+' '+b;};
-document.getElementById('calculate').onclick=()=>{let s=expression.value.trim();if(!s||!/^[0-9+\-*/().%\s]+$/.test(s)){calcResult.textContent='Expression non valide.';return;}try{let r=Function('"use strict";return ('+s+')')();calcResult.textContent=Number.isFinite(r)?r.toLocaleString():'Résultat non valide';}catch(e){calcResult.textContent='Vérifie ton calcul.';}};
-const note=document.getElementById('note');try{note.value=localStorage.getItem('worldone_note')||'';}catch(e){}
-document.getElementById('saveNote').onclick=()=>{try{localStorage.setItem('worldone_note',note.value);noteStatus.textContent='Note sauvegardée sur cet appareil.';}catch(e){noteStatus.textContent='Sauvegarde locale indisponible dans ce navigateur.';}};
-document.getElementById('clearNote').onclick=()=>{note.value='';try{localStorage.removeItem('worldone_note');}catch(e){}noteStatus.textContent='Note effacée.';};
-document.getElementById('makePrompt').onclick=()=>{let t=topic.value.trim();promptResult.value=t?`Agis comme un assistant compétent. Aide-moi à traiter ce sujet : ${t}. Style : ${style.value}. Format : ${format.value}. Donne une réponse claire, utile et adaptée à un débutant. Si une information manque, précise tes hypothèses.`:'Entre d’abord un sujet.';};
-document.getElementById('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(promptResult.value);alert('Consigne copiée !');}catch(e){promptResult.select();document.execCommand('copy');alert('Essaie de copier le texte sélectionné.');}};
-document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',!c.dataset.key.toLowerCase().includes(q)&&!c.innerText.toLowerCase().includes(q)));});
-const translations={en:{tagline:"A simple digital universe: useful tools, resources and AI.",aiTitle:"AI assistants",toolsTitle:"Built-in free tools",aboutTitle:"About WORLD ONE",aboutText:"WORLD ONE brings together practical tools and links to online services. External services may require an account or have free limits. WORLD ONE is not affiliated with them."},ar:{tagline:"عالم رقمي بسيط: أدوات مفيدة وموارد وذكاء اصطناعي.",aiTitle:"مساعدو الذكاء الاصطناعي",toolsTitle:"أدوات مجانية مدمجة",aboutTitle:"حول WORLD ONE",aboutText:"يجمع WORLD ONE أدوات عملية وروابط لخدمات الإنترنت. قد تتطلب الخدمات الخارجية حسابًا أو تفرض حدودًا مجانية. الموقع غير تابع لهذه الخدمات."}};
-document.getElementById('lang').onchange=e=>{let l=e.target.value;if(l==='fr'){document.documentElement.lang='fr';tagline.textContent='Un univers numérique simple : outils utiles, ressources et intelligence artificielle.';aiTitle.textContent='Assistants IA';toolsTitle.textContent='Outils gratuits intégrés';aboutTitle.textContent='À propos de WORLD ONE';aboutText.textContent='WORLD ONE rassemble des outils pratiques et des liens vers des services en ligne. Les services externes peuvent nécessiter un compte ou proposer des limites gratuites. WORLD ONE n’est pas affilié à ces services.';}else{document.documentElement.lang=l;Object.entries(translations[l]).forEach(([id,t])=>document.getElementById(id).textContent=t);}};
-document.getElementById('year').textContent=new Date().getFullYear();
+const translations={
+en:{heroTitle:"Your world of free AI & everyday tools",heroText:"Discover helpful AI services and simple browser-based tools for writing, planning, learning and everyday tasks — all in one place.",aiHeading:"AI assistants",toolsHeading:"Free practical tools",tipsHeading:"Use AI more effectively",searchHint:"Search the tools below by name or description."},
+fr:{heroTitle:"Votre univers d’IA et d’outils gratuits",heroText:"Découvrez des services d’IA et des outils simples pour écrire, organiser, apprendre et faciliter vos tâches quotidiennes.",aiHeading:"Assistants IA",toolsHeading:"Outils pratiques gratuits",tipsHeading:"Mieux utiliser l’IA",searchHint:"Recherchez un outil par son nom ou sa description."},
+ar:{heroTitle:"عالمك من الذكاء الاصطناعي والأدوات المجانية",heroText:"اكتشف خدمات الذكاء الاصطناعي وأدوات بسيطة للكتابة والتنظيم والتعلم والمهام اليومية.",aiHeading:"مساعدو الذكاء الاصطناعي",toolsHeading:"أدوات عملية مجانية",tipsHeading:"استخدم الذكاء الاصطناعي بفعالية",searchHint:"ابحث عن الأدوات حسب الاسم أو الوصف."},
+es:{heroTitle:"Tu mundo de IA y herramientas gratuitas",heroText:"Descubre servicios de IA y herramientas sencillas para escribir, planificar, aprender y realizar tareas diarias.",aiHeading:"Asistentes de IA",toolsHeading:"Herramientas prácticas gratis",tipsHeading:"Usa la IA mejor",searchHint:"Busca herramientas por nombre o descripción."},
+pt:{heroTitle:"Seu mundo de IA e ferramentas gratuitas",heroText:"Descubra serviços de IA e ferramentas simples para escrever, planejar, aprender e realizar tarefas diárias.",aiHeading:"Assistentes de IA",toolsHeading:"Ferramentas práticas gratuitas",tipsHeading:"Use melhor a IA",searchHint:"Pesquise ferramentas pelo nome ou descrição."},
+de:{heroTitle:"Deine Welt kostenloser KI- und Alltagstools",heroText:"Entdecke KI-Dienste und einfache Tools zum Schreiben, Planen, Lernen und für tägliche Aufgaben.",aiHeading:"KI-Assistenten",toolsHeading:"Kostenlose praktische Tools",tipsHeading:"KI effektiver nutzen",searchHint:"Suche Tools nach Namen oder Beschreibung."},
+it:{heroTitle:"Il tuo mondo di IA e strumenti gratuiti",heroText:"Scopri servizi IA e strumenti semplici per scrivere, pianificare, imparare e svolgere attività quotidiane.",aiHeading:"Assistenti IA",toolsHeading:"Strumenti pratici gratuiti",tipsHeading:"Usa meglio l’IA",searchHint:"Cerca strumenti per nome o descrizione."},
+nl:{heroTitle:"Jouw wereld van gratis AI en handige tools",heroText:"Ontdek AI-diensten en eenvoudige tools voor schrijven, plannen, leren en dagelijkse taken.",aiHeading:"AI-assistenten",toolsHeading:"Gratis praktische tools",tipsHeading:"Gebruik AI effectiever",searchHint:"Zoek tools op naam of beschrijving."},
+tr:{heroTitle:"Ücretsiz yapay zekâ ve günlük araçlar dünyan",heroText:"Yazma, planlama, öğrenme ve günlük işler için yapay zekâ hizmetlerini ve basit araçları keşfet.",aiHeading:"Yapay zekâ asistanları",toolsHeading:"Ücretsiz pratik araçlar",tipsHeading:"Yapay zekâyı daha etkili kullan",searchHint:"Araçları adlarına veya açıklamalarına göre ara."},
+ru:{heroTitle:"Мир бесплатного ИИ и полезных инструментов",heroText:"Откройте ИИ-сервисы и простые инструменты для письма, планирования, обучения и повседневных задач.",aiHeading:"ИИ-ассистенты",toolsHeading:"Бесплатные полезные инструменты",tipsHeading:"Используйте ИИ эффективнее",searchHint:"Ищите инструменты по названию или описанию."},
+zh:{heroTitle:"免费人工智能与实用工具世界",heroText:"探索用于写作、计划、学习和日常任务的人工智能服务与简单工具。",aiHeading:"人工智能助手",toolsHeading:"免费实用工具",tipsHeading:"更有效地使用人工智能",searchHint:"按名称或描述搜索工具。"},
+ja:{heroTitle:"無料AIと便利ツールの世界",heroText:"文章作成、計画、学習、日常作業に役立つAIサービスとシンプルなツールを見つけましょう。",aiHeading:"AIアシスタント",toolsHeading:"無料の便利ツール",tipsHeading:"AIをもっと効果的に使う",searchHint:"名前や説明でツールを検索。"},
+ko:{heroTitle:"무료 AI와 실용 도구의 세계",heroText:"글쓰기, 계획, 학습 및 일상 업무에 도움이 되는 AI 서비스와 간단한 도구를 찾아보세요.",aiHeading:"AI 어시스턴트",toolsHeading:"무료 실용 도구",tipsHeading:"AI를 더 효과적으로 사용하기",searchHint:"이름이나 설명으로 도구를 검색하세요."},
+hi:{heroTitle:"मुफ़्त AI और उपयोगी टूल्स की दुनिया",heroText:"लिखने, योजना बनाने, सीखने और रोज़मर्रा के कामों के लिए AI सेवाएँ और आसान टूल खोजें।",aiHeading:"AI सहायक",toolsHeading:"मुफ़्त उपयोगी टूल",tipsHeading:"AI का बेहतर उपयोग करें",searchHint:"नाम या विवरण से टूल खोजें।"},
+id:{heroTitle:"Dunia AI gratis dan alat praktis",heroText:"Temukan layanan AI dan alat sederhana untuk menulis, merencanakan, belajar, dan tugas sehari-hari.",aiHeading:"Asisten AI",toolsHeading:"Alat praktis gratis",tipsHeading:"Gunakan AI dengan lebih efektif",searchHint:"Cari alat berdasarkan nama atau deskripsi."},
+bn:{heroTitle:"বিনামূল্যের AI ও দরকারি টুলের জগৎ",heroText:"লেখা, পরিকল্পনা, শেখা ও দৈনন্দিন কাজের জন্য AI পরিষেবা এবং সহজ টুল খুঁজুন।",aiHeading:"AI সহকারী",toolsHeading:"বিনামূল্যের ব্যবহারিক টুল",tipsHeading:"AI আরও কার্যকরভাবে ব্যবহার করুন",searchHint:"নাম বা বিবরণ দিয়ে টুল খুঁজুন।"},
+ur:{heroTitle:"مفت AI اور مفید ٹولز کی دنیا",heroText:"لکھنے، منصوبہ بندی، سیکھنے اور روزمرہ کاموں کے لیے AI خدمات اور آسان ٹولز دریافت کریں۔",aiHeading:"AI معاونین",toolsHeading:"مفت عملی ٹولز",tipsHeading:"AI کو زیادہ مؤثر طریقے سے استعمال کریں",searchHint:"نام یا وضاحت سے ٹول تلاش کریں۔"},
+pl:{heroTitle:"Świat darmowej AI i praktycznych narzędzi",heroText:"Odkryj usługi AI i proste narzędzia do pisania, planowania, nauki i codziennych zadań.",aiHeading:"Asystenci AI",toolsHeading:"Darmowe praktyczne narzędzia",tipsHeading:"Korzystaj z AI skuteczniej",searchHint:"Szukaj narzędzi według nazwy lub opisu."},
+sv:{heroTitle:"Din värld av gratis AI och vardagsverktyg",heroText:"Upptäck AI-tjänster och enkla verktyg för skrivande, planering, lärande och vardagliga uppgifter.",aiHeading:"AI-assistenter",toolsHeading:"Gratis praktiska verktyg",tipsHeading:"Använd AI mer effektivt",searchHint:"Sök verktyg efter namn eller beskrivning."},
+ro:{heroTitle:"Lumea ta de AI și instrumente gratuite",heroText:"Descoperă servicii AI și instrumente simple pentru scris, planificare, învățare și activități zilnice.",aiHeading:"Asistenți AI",toolsHeading:"Instrumente practice gratuite",tipsHeading:"Folosește AI mai eficient",searchHint:"Caută instrumente după nume sau descriere."}
+};
+document.getElementById('language').addEventListener('change',e=>{
+ const lang=e.target.value,t=translations[lang]||translations.en;
+ document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
+ ['heroTitle','heroText','aiHeading','toolsHeading','tipsHeading','searchHint'].forEach(id=>document.getElementById(id).textContent=t[id]||translations.en[id]);
+});
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hidden',!((c.innerText+' '+(c.dataset.words||'')).toLowerCase().includes(q)))});
+ document.querySelectorAll('.tool').forEach(c=>{c.classList.toggle('hidden',!c.innerText.toLowerCase().includes(q))});
+});
+function makePrompt(){let role=document.getElementById('promptRole').value.trim()||'a helpful expert',task=document.getElementById('promptTask').value.trim()||'help me with my task',style=document.getElementById('promptStyle').value.trim();document.getElementById('promptOutput').value=`Act as ${role}. Please ${task}.${style?' Use this style or audience: '+style+'.':''} Ask a clarifying question if important details are missing, and provide a clear, useful answer.`}
+function copyText(id){let el=document.getElementById(id);el.select();el.setSelectionRange(0,el.value.length);try{document.execCommand('copy')}catch(e){}}
+document.getElementById('countText').addEventListener('input',e=>{let s=e.target.value;let words=s.trim()?s.trim().split(/\s+/).length:0;document.getElementById('countResult').textContent=`Words: ${words} · Characters: ${s.length} · Characters (no spaces): ${s.replace(/\s/g,'').length}`});
+function calculate(){let s=document.getElementById('calcInput').value.trim();if(!/^[0-9+\-*/().%\s]+$/.test(s)){document.getElementById('calcResult').textContent='Please use numbers and basic arithmetic symbols only.';return}try{let result=Function('"use strict";return ('+s+')')();document.getElementById('calcResult').textContent=Number.isFinite(result)?'Result: '+result:'Invalid calculation'}catch(e){document.getElementById('calcResult').textContent='Invalid calculation'}}
+function convertUnit(){let v=Number(document.getElementById('convertValue').value),t=document.getElementById('convertType').value;if(!Number.isFinite(v)){document.getElementById('convertResult').textContent='Enter a valid number.';return}let r={km:v*0.621371,mi:v/0.621371,kg:v*2.20462,lb:v/2.20462,c:v*9/5+32,f:(v-32)*5/9}[t];document.getElementById('convertResult').textContent='Result: '+Number(r.toFixed(4))}
+function saveNotes(){try{localStorage.setItem('worldone-notes',document.getElementById('notes').value);document.getElementById('noteStatus').textContent='Saved in this browser.'}catch(e){document.getElementById('noteStatus').textContent='Could not save notes in this browser.'}}
+try{document.getElementById('notes').value=localStorage.getItem('worldone-notes')||''}catch(e){}
 </script>
 </body>
 </html>
