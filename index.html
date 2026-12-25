@@ -96,9 +96,8 @@ a{color:var(--accent2)}.hidden{display:none}
         <button class="btn secondary" onclick="copyText('promptOutput')">Copy prompt</button>
       </article>
       <article class="tool"><h3>Text counter</h3><p class="muted">Count words and characters in your text.</p>
-        <textarea id="countText" placeholder="Paste or type your text here…" aria-label="Text to count"></textarea>
-        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn secondary" type="button" onclick="clearCounter()">Clear text</button><button class="btn secondary" type="button" onclick="copyText('countText')">Copy text</button></div>
-        <p id="countResult" aria-live="polite">Words: 0 · Characters: 0 · Characters (no spaces): 0</p>
+        <textarea id="countText" placeholder="Paste or type your text here…"></textarea>
+        <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
       <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode. Use the buttons below; your phone keyboard will not open.</p>
         <input id="calcInput" type="text" inputmode="none" readonly autocomplete="off" aria-label="Calculator display" placeholder="Tap the calculator buttons">
@@ -291,16 +290,17 @@ document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Ent
 document.getElementById('search').addEventListener('input',runSearch);
 function makePrompt(){let role=document.getElementById('promptRole').value.trim()||'a helpful expert',task=document.getElementById('promptTask').value.trim()||'help me with my task',style=document.getElementById('promptStyle').value.trim();document.getElementById('promptOutput').value=`Act as ${role}. Please ${task}.${style?' Use this style or audience: '+style+'.':''} Ask a clarifying question if important details are missing, and provide a clear, useful answer.`}
 function copyText(id){let el=document.getElementById(id);el.select();el.setSelectionRange(0,el.value.length);try{document.execCommand('copy')}catch(e){}}
-function updateCounter(){
-  const s=document.getElementById('countText').value;
-  const words=(s.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;
-  const chars=Array.from(s).length;
-  const charsNoSpaces=Array.from(s.replace(/\s/gu,'')).length;
-  document.getElementById('countResult').textContent=`Words: ${words} · Characters: ${chars} · Characters (no spaces): ${charsNoSpaces}`;
+const countText=document.getElementById('countText');
+const countResult=document.getElementById('countResult');
+function updateTextCount(){
+  const s=countText.value;
+  const words=s.trim()?s.trim().split(/\s+/u).length:0;
+  const chars=(typeof Intl!=='undefined'&&Intl.Segmenter)?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)).length:Array.from(s).length;
+  const noSpaces=(typeof Intl!=='undefined'&&Intl.Segmenter)?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s.replace(/\s/gu,''))).length:Array.from(s.replace(/\s/gu,'')).length;
+  countResult.textContent=`Words: ${words} · Characters: ${chars} · Characters (no spaces): ${noSpaces}`;
 }
-function clearCounter(){document.getElementById('countText').value='';updateCounter();}
-document.getElementById('countText').addEventListener('input',updateCounter);
-updateCounter();
+countText.addEventListener('input',updateTextCount);
+updateTextCount();
 function calcInsert(value){const el=document.getElementById('calcInput');if(el)el.value+=value;}
 function calcClear(){const el=document.getElementById('calcInput');if(el)el.value='';const r=document.getElementById('calcResult');if(r)r.textContent='Result appears here.';}
 function calcBackspace(){const el=document.getElementById('calcInput');if(el)el.value=el.value.slice(0,-1);}
