@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WORLD ONE — free online AI shortcuts and practical tools for writing, prompts, calculations, conversions and productivity.">
+<meta name="description" content="WORLD ONE offers free browser-based tools: AI shortcuts, scientific calculator, unit and currency converters, text counter, weather, world clock and translation.">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#07152f">
 <title>WORLD ONE — Free AI & Everyday Tools</title>
 <style>
@@ -67,7 +68,7 @@ a{color:var(--accent2)}.hidden{display:none}
       <button class="btn" type="button" onclick="runSearch()">Search</button>
       <button class="btn secondary" type="button" onclick="clearSearch()">Clear</button>
     </div>
-    <small id="searchHint">Search the tools below by name or description.</small><p class="muted" id="languageNotice">The language selector translates the main headings and currency converter labels; tool descriptions are not fully translated yet.</p>
+    <small id="searchHint">Search the tools below by name or description.</small><p class="muted" id="languageNotice">Language support is partial: main headings and currency labels are translated. Some tool descriptions and controls remain in English.</p>
     <p id="searchStatus" aria-live="polite"></p>
   </div>
   <section>
@@ -159,7 +160,20 @@ a{color:var(--accent2)}.hidden{display:none}
     <button class="btn" onclick="translateWorldText()">Translate</button><p id="translateResult" aria-live="polite">Translation will appear here.</p>
   </article>
 </main>
-<footer><p><strong>WORLD ONE</strong> — useful tools, one simple starting point.</p><p>Independent project · Free tools · Use responsibly</p></footer>
+<section class="tool" id="about-world-one" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About WORLD ONE</h2>
+  <p>WORLD ONE is an independent website that brings together links to third-party AI services and simple browser-based tools for everyday tasks. The site is provided for general information and convenience. It is not affiliated with, sponsored by, or endorsed by the AI providers listed here.</p>
+</section>
+<section class="tool" id="privacy-world-one" aria-labelledby="privacyTitle">
+  <h2 id="privacyTitle">Privacy notice</h2>
+  <p>Text entered into the text counter and calculator is processed in this browser. Private notes are stored locally on this device using browser storage; clearing browser data may erase them. The currency, weather and translation features send the relevant request to their service providers and require an internet connection. Do not enter passwords, payment details or sensitive personal information.</p>
+  <p>This website may use Google AdSense advertising. Google and its partners may use cookies or similar technologies to provide, measure and personalize ads, subject to the settings and consent requirements applicable in your region. You can manage ad personalization through Google's ad settings and your browser settings.</p>
+</section>
+<section class="tool" id="terms-world-one" aria-labelledby="termsTitle">
+  <h2 id="termsTitle">Terms of use</h2>
+  <p>The tools are provided free of charge on an “as is” and “as available” basis. Exchange rates are indicative and are not a bank quote or a promise of the rate available for a transaction. Weather, translations and third-party AI services may be delayed, unavailable or inaccurate. Verify important information independently. You are responsible for how you use the tools and external services.</p>
+</section>
+<footer><p><strong>WORLD ONE</strong> — useful tools, one simple starting point.</p><p>Independent project · Free tools · Use responsibly</p><p><a href="#about-world-one">About</a> · <a href="#privacy-world-one">Privacy</a> · <a href="#terms-world-one">Terms</a> · <a href="https://github.com/adouda19700401-spec/world-one/issues" target="_blank" rel="noopener">Contact / Feedback</a></p></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.8.1/math.min.js"></script>
 <script>
 async function getWorldWeather(){
@@ -175,7 +189,7 @@ async function translateWorldText(){const source=document.getElementById('transl
 </script>
 <script>
 const translations={
-en:{heroTitle:"Your world of free AI & everyday tools",heroText:"Discover helpful AI services and simple browser-based tools for writing, planning, learning and everyday tasks — all in one place.",aiHeading:"AI assistants",toolsHeading:"Free practical tools",tipsHeading:"Use AI more effectively",searchHint:"Search the tools below by name or description.",languageNotice:"The language selector translates the main headings and currency converter labels; tool descriptions are not fully translated yet."},
+en:{heroTitle:"Your world of free AI & everyday tools",heroText:"Discover helpful AI services and simple browser-based tools for writing, planning, learning and everyday tasks — all in one place.",aiHeading:"AI assistants",toolsHeading:"Free practical tools",tipsHeading:"Use AI more effectively",searchHint:"Search the tools below by name or description.",languageNotice:"Language support is partial: main headings and currency labels are translated. Some tool descriptions and controls remain in English."},
 fr:{heroTitle:"Votre univers d’IA et d’outils gratuits",heroText:"Découvrez des services d’IA et des outils simples pour écrire, organiser, apprendre et faciliter vos tâches quotidiennes.",aiHeading:"Assistants IA",toolsHeading:"Outils pratiques gratuits",tipsHeading:"Mieux utiliser l’IA",searchHint:"Recherchez un outil par son nom ou sa description.",languageNotice:"Le sélecteur traduit les titres principaux et les libellés du convertisseur de devises ; les descriptions des outils ne sont pas encore entièrement traduites."},
 ar:{heroTitle:"عالمك من الذكاء الاصطناعي والأدوات المجانية",heroText:"اكتشف خدمات الذكاء الاصطناعي وأدوات بسيطة للكتابة والتنظيم والتعلم والمهام اليومية.",aiHeading:"مساعدو الذكاء الاصطناعي",toolsHeading:"أدوات عملية مجانية",tipsHeading:"استخدم الذكاء الاصطناعي بفعالية",searchHint:"ابحث عن الأدوات حسب الاسم أو الوصف."},
 es:{heroTitle:"Tu mundo de IA y herramientas gratuitas",heroText:"Descubre servicios de IA y herramientas sencillas para escribir, planificar, aprender y realizar tareas diarias.",aiHeading:"Asistentes de IA",toolsHeading:"Herramientas prácticas gratis",tipsHeading:"Usa la IA mejor",searchHint:"Busca herramientas por nombre o descripción."},
@@ -239,7 +253,7 @@ const currencyNames={DZD:'Algerian dinar',EUR:'Euro',USD:'US dollar',GBP:'Britis
 let worldOneRates=null,worldOneRateDate='';
 function fillCurrencySelects(){['currencyFrom','currencyTo'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='';Object.keys(currencyNames).forEach(code=>{const op=document.createElement('option');op.value=code;op.textContent=code+' — '+currencyNames[code];el.appendChild(op);});});const f=document.getElementById('currencyFrom'),t=document.getElementById('currencyTo');if(f)f.value='EUR';if(t)t.value='DZD';}
 async function loadWorldOneRates(){if(worldOneRates&&worldOneRates._cachedAt&&Date.now()-worldOneRates._cachedAt<1800000)return {rates:worldOneRates,time_last_update_utc:worldOneRateDate};const res=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});if(!res.ok)throw new Error('Rate service unavailable');const data=await res.json();if(data.result!=='success'||!data.rates)throw new Error('Rate data unavailable');worldOneRates={...data.rates,_cachedAt:Date.now()};worldOneRateDate=data.time_last_update_utc||data.time_last_update||'';return data;}
-async function convertCurrency(){const amount=Number(document.getElementById('currencyAmount').value),from=document.getElementById('currencyFrom').value,to=document.getElementById('currencyTo').value,out=document.getElementById('currencyResult'),updated=document.getElementById('currencyUpdated');if(document.getElementById('currencyAmount').value.trim()===''||!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid amount (zero or greater).';return;}out.textContent='Loading exchange rate…';try{const data=await loadWorldOneRates(),rates={...data.rates,DZD:140};if(!rates[from]||!rates[to]||!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('Currency not available');const rate=rates[to]/rates[from];if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');const converted=amount*rate;out.textContent=amount.toLocaleString(undefined,{maximumFractionDigits:4})+' '+from+' = '+converted.toLocaleString(undefined,{maximumFractionDigits:4})+' '+to;updated.textContent='Indicative online rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rate table updated: '+worldOneRateDate+'. DZD is set to an approximate reference of 140 DZD per USD, not a live official or parallel-market quote; actual rates may differ.';}catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Other currency rates require internet. DZD uses an approximate 140-per-USD reference; official and parallel-market rates may differ.';}}
+async function convertCurrency(){const amount=Number(document.getElementById('currencyAmount').value),from=document.getElementById('currencyFrom').value,to=document.getElementById('currencyTo').value,out=document.getElementById('currencyResult'),updated=document.getElementById('currencyUpdated');if(document.getElementById('currencyAmount').value.trim()===''||!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid amount (zero or greater).';return;}out.textContent='Loading exchange rate…';try{const data=await loadWorldOneRates(),rates={...data.rates,DZD:140};if(!rates[from]||!rates[to]||!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('Currency not available');const rate=rates[to]/rates[from];if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');const converted=amount*rate;out.textContent=amount.toLocaleString(undefined,{maximumFractionDigits:4})+' '+from+' = '+converted.toLocaleString(undefined,{maximumFractionDigits:4})+' '+to;updated.textContent='Indicative rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rate table updated: '+worldOneRateDate+'. IMPORTANT: DZD is a fixed illustrative reference of 140 DZD per USD, not a live official or parallel-market rate. Do not use it for financial decisions; actual exchange rates may differ substantially.';}catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Other currency rates require internet. DZD uses a fixed illustrative reference of 140 per USD, not a live official or parallel-market quote. Do not use it for financial decisions.';}}
 document.addEventListener('DOMContentLoaded',()=>{const amountField=document.getElementById('currencyAmount');if(amountField)amountField.addEventListener('keydown',event=>{if(event.key==='Enter')convertCurrency();});fillCurrencySelects();const language=document.getElementById('language');if(language)applyCurrencyLanguage(language.value||'en');});
 </script>
 </body>
