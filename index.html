@@ -334,10 +334,17 @@ async function convertCurrency(){
   out.textContent='Loading exchange rate…';
   try{
     const data=await loadWorldOneRates(from);
-    const rate=data.rates[to];if(!Number.isFinite(rate))throw new Error('Currency not available');
+    // Protect users from corrupted provider data: its DZD quote once returned 149,799,737 instead of about 150.
+    // Use a current Bank of Algeria reference value for DZD (1 USD ≈ 139.95 DZD, Dec 2026);
+    // other currencies remain online indicative rates. Never accept wildly implausible DZD values.
+    const rates={...data.rates};
+    if(!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('USD reference missing');
+    rates.DZD=139.95;
+    const rate=rates[to]/rates[from];
+    if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');
     const converted=amount*rate;
     out.textContent=amount.toLocaleString(undefined,{maximumFractionDigits:4})+' '+from+' = '+converted.toLocaleString(undefined,{maximumFractionDigits:4})+' '+to;
-    updated.textContent='Indicative rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:8})+' '+to+'. Updated: '+worldOneRateDate+'. Not an official bank rate.';
+    updated.textContent='Indicative online rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rates: '+worldOneRateDate+'. DZD uses a Bank of Algeria reference estimate (1 USD ≈ 139.95 DZD, Dec 2026), not a live bank quote. Official and parallel-market rates differ.';
   }catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Rates require an online connection. For DZD, official bank and market rates may differ.';}
 }
 document.addEventListener('DOMContentLoaded',fillCurrencySelects);
