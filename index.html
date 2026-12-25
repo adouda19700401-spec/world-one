@@ -99,27 +99,19 @@ a{color:var(--accent2)}.hidden{display:none}
         <textarea id="countText" placeholder="Paste or type your text here…"></textarea>
         <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
-      <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode.</p>
-        <input id="calcInput" type="text" readonly inputmode="none" autocomplete="off" placeholder="Use the calculator buttons below" aria-label="Calculator display" style="caret-color:transparent;user-select:none">
+      <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode. Use the buttons below; your phone keyboard will not open.</p>
+        <input id="calcInput" type="text" inputmode="none" readonly autocomplete="off" aria-label="Calculator display" placeholder="Tap the calculator buttons">
         <div class="calc-keypad" aria-label="Scientific calculator buttons">
           <button type="button" onclick="calcInsert('sin(')">sin</button><button type="button" onclick="calcInsert('cos(')">cos</button><button type="button" onclick="calcInsert('tan(')">tan</button><button type="button" onclick="calcInsert('sqrt(')">√</button>
-          <button type="button" onclick="calcInsert('log(')">log</button><button type="button" onclick="calcInsert('ln(')">ln</button><button type="button" onclick="calcInsert('^')">xʸ</button><button type="button" onclick="calcInsert('π')">π</button>
+          <button type="button" onclick="calcInsert('log(')">log</button><button type="button" onclick="calcInsert('ln(')">ln</button><button type="button" onclick="calcInsert('^')">xʸ</button><button type="button" onclick="calcInsert('pi')">π</button>
           <button type="button" onclick="calcInsert('e')">e</button><button type="button" onclick="calcInsert('(')">(</button><button type="button" onclick="calcInsert(')')">)</button><button type="button" onclick="calcClear()">AC</button>
           <button type="button" onclick="calcInsert('7')">7</button><button type="button" onclick="calcInsert('8')">8</button><button type="button" onclick="calcInsert('9')">9</button><button type="button" onclick="calcInsert('/')">÷</button>
           <button type="button" onclick="calcInsert('4')">4</button><button type="button" onclick="calcInsert('5')">5</button><button type="button" onclick="calcInsert('6')">6</button><button type="button" onclick="calcInsert('*')">×</button>
           <button type="button" onclick="calcInsert('1')">1</button><button type="button" onclick="calcInsert('2')">2</button><button type="button" onclick="calcInsert('3')">3</button><button type="button" onclick="calcInsert('-')">−</button>
           <button type="button" onclick="calcInsert('0')">0</button><button type="button" onclick="calcInsert('.')">.</button><button type="button" onclick="calcBackspace()">⌫</button><button type="button" onclick="calcInsert('+')">+</button>
         </div><label for="calcAngle">Angle mode</label><select id="calcAngle"><option value="deg">Degrees (DEG)</option><option value="rad">Radians (RAD)</option></select>
-        <button class="btn" onclick="calculate()">Calculate</button><p id="calcResult" aria-live="polite">Result appears here.</p>
-          <button type="button" onclick="calcKey('7')">7</button><button type="button" onclick="calcKey('8')">8</button><button type="button" onclick="calcKey('9')">9</button><button type="button" onclick="calcKey('/')">÷</button>
-          <button type="button" onclick="calcKey('4')">4</button><button type="button" onclick="calcKey('5')">5</button><button type="button" onclick="calcKey('6')">6</button><button type="button" onclick="calcKey('*')">×</button>
-          <button type="button" onclick="calcKey('1')">1</button><button type="button" onclick="calcKey('2')">2</button><button type="button" onclick="calcKey('3')">3</button><button type="button" onclick="calcKey('-')">−</button>
-          <button type="button" onclick="calcKey('0')">0</button><button type="button" onclick="calcKey('.')">.</button><button type="button" onclick="calcKey('(')">(</button><button type="button" onclick="calcKey('+')">+</button>
-          <button type="button" onclick="calcKey(')')">)</button><button type="button" onclick="calcBackspace()">⌫</button><button type="button" onclick="calcClear()">C</button><button type="button" class="equals" onclick="calculate()">=</button>
-        </div>
-        <button class="btn" onclick="calculate()">Calculate</button>
-        <p id="calcResult" aria-live="polite">Result appears here.</p>
-        <small>Use the on-screen calculator keys. Your phone keyboard stays closed.</small>
+        <button class="btn" type="button" onclick="calculate()">= Calculate</button><p id="calcResult" aria-live="polite">Result appears here.</p>
+        <small>Calculator buttons only. The phone keyboard is disabled for this display.</small>
       </article>
       <article class="tool"><h3>Unit converter</h3><p class="muted">Convert kilometres/miles, kilograms/pounds or Celsius/Fahrenheit.</p>
         <input id="convertValue" type="number" placeholder="Value">
@@ -275,42 +267,22 @@ document.getElementById('search').addEventListener('input',runSearch);
 function makePrompt(){let role=document.getElementById('promptRole').value.trim()||'a helpful expert',task=document.getElementById('promptTask').value.trim()||'help me with my task',style=document.getElementById('promptStyle').value.trim();document.getElementById('promptOutput').value=`Act as ${role}. Please ${task}.${style?' Use this style or audience: '+style+'.':''} Ask a clarifying question if important details are missing, and provide a clear, useful answer.`}
 function copyText(id){let el=document.getElementById(id);el.select();el.setSelectionRange(0,el.value.length);try{document.execCommand('copy')}catch(e){}}
 document.getElementById('countText').addEventListener('input',e=>{let s=e.target.value;let words=s.trim()?s.trim().split(/\s+/).length:0;document.getElementById('countResult').textContent=`Words: ${words} · Characters: ${s.length} · Characters (no spaces): ${s.replace(/\s/g,'').length}`});
-function calcKey(k){const el=document.getElementById('calcInput');el.value+=k;el.focus()}
-function calcBackspace(){const el=document.getElementById('calcInput');el.value=el.value.slice(0,-1);el.focus()}
-function calcClear(){document.getElementById('calcInput').value='';document.getElementById('calcResult').textContent='Result appears here.'}
-function calculate(){let s=document.getElementById('calcInput').value.trim();if(!/^[0-9+\-*/().%\s]+$/.test(s)){document.getElementById('calcResult').textContent='Please use numbers and basic arithmetic symbols only.';return}try{let result=Function('"use strict";return ('+s+')')();document.getElementById('calcResult').textContent=Number.isFinite(result)?'Result: '+result:'Invalid calculation'}catch(e){document.getElementById('calcResult').textContent='Invalid calculation'}}
-function convertUnit(){let v=Number(document.getElementById('convertValue').value),t=document.getElementById('convertType').value;if(!Number.isFinite(v)){document.getElementById('convertResult').textContent='Enter a valid number.';return}let r={km:v*0.621371,mi:v/0.621371,kg:v*2.20462,lb:v/2.20462,c:v*9/5+32,f:(v-32)*5/9}[t];document.getElementById('convertResult').textContent='Result: '+Number(r.toFixed(4))}
-function saveNotes(){try{localStorage.setItem('worldone-notes',document.getElementById('notes').value);document.getElementById('noteStatus').textContent='Saved in this browser.'}catch(e){document.getElementById('noteStatus').textContent='Could not save notes in this browser.'}}
-try{document.getElementById('notes').value=localStorage.getItem('worldone-notes')||''}catch(e){}
-
-// WORLD ONE scientific calculator
-function calcInsert(value){const el=document.getElementById('calcInput');if(!el)return;el.value+=value;}
+function calcInsert(value){const el=document.getElementById('calcInput');if(el)el.value+=value;}
 function calcClear(){const el=document.getElementById('calcInput');if(el)el.value='';const r=document.getElementById('calcResult');if(r)r.textContent='Result appears here.';}
-function calcBackspace(){const el=document.getElementById('calcInput');if(el){el.value=el.value.slice(0,-1);}}
+function calcBackspace(){const el=document.getElementById('calcInput');if(el)el.value=el.value.slice(0,-1);}
 function calculate(){
-  const input=document.getElementById('calcInput').value.trim();
-  const result=document.getElementById('calcResult');
-  if(!input){result.textContent='Enter a calculation first.';return;}
+  const input=document.getElementById('calcInput').value.trim(),result=document.getElementById('calcResult');
+  if(!input){result.textContent='Enter a calculation using the buttons.';return;}
   try{
-    // Math.js parser prevents arbitrary JavaScript execution.
-    if(typeof math==='undefined'){result.textContent='Scientific engine could not load. Check your internet connection and reload.';return;}
+    if(typeof math==='undefined'){result.textContent='Scientific engine unavailable. Check your connection and reload.';return;}
     const angle=document.getElementById('calcAngle').value;
-    let expr=input.replace(/π/g,'pi').replace(/√\(/g,'sqrt(');
     const toRad=x=>angle==='deg'?x*Math.PI/180:x;
-    const scope={
-      sin:x=>Math.sin(toRad(x)), cos:x=>Math.cos(toRad(x)), tan:x=>Math.tan(toRad(x)),
-      asin:x=>angle==='deg'?Math.asin(x)*180/Math.PI:Math.asin(x),
-      acos:x=>angle==='deg'?Math.acos(x)*180/Math.PI:Math.acos(x),
-      atan:x=>angle==='deg'?Math.atan(x)*180/Math.PI:Math.atan(x),
-      log:x=>Math.log10(x), ln:x=>Math.log(x), sqrt:x=>Math.sqrt(x),
-      abs:x=>Math.abs(x), factorial:x=>math.factorial(x)
-    };
-    const parsed=math.parse(expr);
-    const compiled=parsed.compile();
-    let val=compiled.evaluate(scope);
-    if(!Number.isFinite(val))throw new Error('Result is not a finite number');
+    const scope={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x),abs:x=>Math.abs(x)};
+    let expr=input.replace(/π/g,'pi');
+    const val=math.evaluate(expr,scope);
+    if(typeof val!=='number'||!Number.isFinite(val))throw new Error('Invalid result');
     result.textContent='Result: '+math.format(val,{precision:12});
-  }catch(e){result.textContent='Calculation error. Check parentheses and function syntax.';}
+  }catch(e){result.textContent='Calculation error. Check the expression, parentheses, or angle mode.';}
 }
 // Currency list and rates through a public exchange-rate endpoint. This is an indicative online rate.
 const currencyNames={DZD:'Algerian dinar',EUR:'Euro',USD:'US dollar',GBP:'British pound',CAD:'Canadian dollar',AUD:'Australian dollar',CHF:'Swiss franc',JPY:'Japanese yen',CNY:'Chinese yuan',MAD:'Moroccan dirham',TND:'Tunisian dinar',SAR:'Saudi riyal',AED:'UAE dirham',TRY:'Turkish lira',INR:'Indian rupee',EGP:'Egyptian pound',KWD:'Kuwaiti dinar',QAR:'Qatari riyal',SEK:'Swedish krona',NOK:'Norwegian krone',DKK:'Danish krone',ZAR:'South African rand',BRL:'Brazilian real',MXN:'Mexican peso',SGD:'Singapore dollar',NZD:'New Zealand dollar'};
