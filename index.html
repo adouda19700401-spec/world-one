@@ -100,7 +100,7 @@ a{color:var(--accent2)}.hidden{display:none}
         <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
       <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode.</p>
-        <input id="calcInput" inputmode="decimal" placeholder="Example: (25 + 10) * 2">
+        <input id="calcInput" type="text" readonly inputmode="none" autocomplete="off" placeholder="Use the calculator buttons below" aria-label="Calculator display" style="caret-color:transparent;user-select:none">
         <div class="calc-keypad" aria-label="Scientific calculator buttons">
           <button type="button" onclick="calcInsert('sin(')">sin</button><button type="button" onclick="calcInsert('cos(')">cos</button><button type="button" onclick="calcInsert('tan(')">tan</button><button type="button" onclick="calcInsert('sqrt(')">√</button>
           <button type="button" onclick="calcInsert('log(')">log</button><button type="button" onclick="calcInsert('ln(')">ln</button><button type="button" onclick="calcInsert('^')">xʸ</button><button type="button" onclick="calcInsert('π')">π</button>
@@ -119,7 +119,7 @@ a{color:var(--accent2)}.hidden{display:none}
         </div>
         <button class="btn" onclick="calculate()">Calculate</button>
         <p id="calcResult" aria-live="polite">Result appears here.</p>
-        <small>Use the keypad or type an expression. Only basic arithmetic is accepted.</small>
+        <small>Use the on-screen calculator keys. Your phone keyboard stays closed.</small>
       </article>
       <article class="tool"><h3>Unit converter</h3><p class="muted">Convert kilometres/miles, kilograms/pounds or Celsius/Fahrenheit.</p>
         <input id="convertValue" type="number" placeholder="Value">
@@ -284,9 +284,9 @@ function saveNotes(){try{localStorage.setItem('worldone-notes',document.getEleme
 try{document.getElementById('notes').value=localStorage.getItem('worldone-notes')||''}catch(e){}
 
 // WORLD ONE scientific calculator
-function calcInsert(value){const el=document.getElementById('calcInput');if(!el)return;el.value+=value;el.focus();}
+function calcInsert(value){const el=document.getElementById('calcInput');if(!el)return;el.value+=value;}
 function calcClear(){const el=document.getElementById('calcInput');if(el)el.value='';const r=document.getElementById('calcResult');if(r)r.textContent='Result appears here.';}
-function calcBackspace(){const el=document.getElementById('calcInput');if(el){el.value=el.value.slice(0,-1);el.focus();}}
+function calcBackspace(){const el=document.getElementById('calcInput');if(el){el.value=el.value.slice(0,-1);}}
 function calculate(){
   const input=document.getElementById('calcInput').value.trim();
   const result=document.getElementById('calcResult');
