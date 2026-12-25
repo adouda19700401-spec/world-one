@@ -1,22 +1,411 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Global Skills World — free practical learning, digital skills, languages, quizzes and guides to help everyone grow.">
-<meta name="robots" content="index,follow"><meta name="theme-color" content="#07152f">
-<title>Global Skills World | Learn. Grow. Succeed.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="google-adsense-account" content="ca-pub-6488923474748203">
+
+<meta name="description" content="Global Skills World : guides gratuits, compétences numériques, apprentissage des langues, intelligence artificielle, commerce en ligne et développement personnel pour tous.">
+
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#07152f">
+
+<title>Global Skills World | Free Learning for Everyone</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6488923474748203" crossorigin="anonymous"></script>
+
 <style>
-:root{--bg:#07152f;--panel:#102343;--gold:#f4c66a;--cyan:#65d9e8;--white:#f5f8ff;--muted:#b8c7df;--line:#284369}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0,#173b68 0,transparent 35%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}header{position:sticky;top:0;z-index:10;background:#07152feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:21px;font-weight:850;letter-spacing:.3px}.logo span{color:var(--gold)}nav a{color:var(--muted);text-decoration:none;margin:0 9px;font-size:14px}nav a:hover{color:var(--gold)}select,input,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 12px;background:#0b1c38;color:white}main{max-width:1150px;margin:auto;padding:25px 20px}.hero{padding:65px 0 45px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:14px 0 20px}h1 span{color:var(--gold)}.lead{font-size:18px;color:var(--muted);max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;text-decoration:none;background:linear-gradient(135deg,var(--gold),#ffe4a3);color:#15213a;font-weight:800;padding:12px 18px;border-radius:11px}.btn.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}.globe{min-height:280px;border-radius:25px;border:1px solid #31557b;background:linear-gradient(145deg,#173b68,#0c1e3b);display:flex;align-items:center;justify-content:center;font-size:clamp(100px,20vw,180px);box-shadow:0 20px 60px #0004}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 45px}.stat,.card,.feature{background:linear-gradient(145deg,var(--panel),#0b1b35);border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{display:block;color:var(--gold);font-size:23px}.stat span{color:var(--muted);font-size:13px}section{padding:30px 0}h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.searchbar input{flex:1;min-width:200px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{transition:.2s}.card:hover{transform:translateY(-4px);border-color:#5b8bb8}.emoji{font-size:30px}.card h3{margin:8px 0}.card p{color:var(--muted);font-size:14px}.card a{color:var(--cyan);text-decoration:none;font-weight:700}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.feature h3{color:var(--gold)}.quiz{background:linear-gradient(135deg,#173b68,#102343);border:1px solid #31557b;border-radius:20px;padding:25px}.quiz button{cursor:pointer;margin:5px}.quiz button:hover{border-color:var(--gold)}#quizResult{color:var(--gold);font-weight:700}footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:13px}footer a{color:var(--cyan);margin:0 8px}@media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:35px}.globe{min-height:180px}.grid{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{width:100%}}@media(max-width:480px){.grid{grid-template-columns:1fr}.nav{justify-content:center}.logo{width:100%;text-align:center}nav a{margin:0 5px}}
-</style></head>
-<body><header><div class="nav"><div class="logo">GLOBAL <span>SKILLS</span> WORLD</div><nav><a href="#learn">Learn</a><a href="#skills">Skills</a><a href="#quiz">Quiz</a><a href="#about">About</a></nav><select id="language" aria-label="Choose language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option></select></div></header>
-<main><div class="hero"><div><div class="eyebrow" data-i="eyebrow">Knowledge for everyone • Free learning</div><h1 data-i="title">Learn more.<br><span>Go further.</span></h1><p class="lead" data-i="lead">Discover practical guides, digital skills, language learning and simple tools to build your future — wherever you are in the world.</p><div class="actions"><a class="btn" href="#learn" data-i="start">Explore learning</a><a class="btn secondary" href="#quiz" data-i="challenge">Try a quick quiz</a></div></div><div class="globe" aria-label="Global learning">🌐</div></div>
-<div class="stats"><div class="stat"><strong>100% Free</strong><span data-i="stat1">Open learning resources</span></div><div class="stat"><strong>Worldwide</strong><span data-i="stat2">Made for every learner</span></div><div class="stat"><strong>Any device</strong><span data-i="stat3">Mobile-friendly experience</span></div></div>
-<section id="learn"><h2 data-i="learnTitle">Explore learning paths</h2><p class="sub" data-i="learnSub">Choose a topic and take your next step.</p><div class="searchbar"><input id="search" placeholder="Search topics..." aria-label="Search topics"><button onclick="filterCards()" data-i="searchBtn">Search</button></div><div class="grid" id="cards">
-<article class="card" data-key="digital technology computer internet"><div class="emoji">💻</div><h3>Digital Basics</h3><p>Understand the internet, online safety, useful apps and essential computer skills.</p><a href="#skills">Start learning →</a></article><article class="card" data-key="business entrepreneurship money online"><div class="emoji">🚀</div><h3>Online Business</h3><p>Explore business ideas, planning, content creation and responsible digital work.</p><a href="#skills">Explore guides →</a></article><article class="card" data-key="languages english french spanish communication"><div class="emoji">🗣️</div><h3>Learn Languages</h3><p>Build vocabulary, practice daily and improve communication step by step.</p><a href="#skills">Practice →</a></article><article class="card" data-key="productivity time planning focus"><div class="emoji">⏱️</div><h3>Productivity</h3><p>Organize your time, set goals and create simple routines that work.</p><a href="#skills">Get organized →</a></article><article class="card" data-key="ai artificial intelligence prompts creativity"><div class="emoji">🤖</div><h3>AI & Creativity</h3><p>Learn what AI can do, how to write better prompts and use it thoughtfully.</p><a href="#skills">Discover AI →</a></article><article class="card" data-key="wellbeing health habits learning confidence"><div class="emoji">🌱</div><h3>Personal Growth</h3><p>Develop useful habits, confidence, critical thinking and lifelong learning.</p><a href="#skills">Grow daily →</a></article></div></section>
-<section id="skills"><h2>Build useful skills</h2><p class="sub">Simple starting points for a stronger digital future.</p><div class="feature-grid"><div class="feature"><h3>01 / Learn safely online</h3><p>Use strong passwords, recognize suspicious messages, protect private information and check sources before trusting them.</p></div><div class="feature"><h3>02 / Make a learning plan</h3><p>Choose one goal, practice for 15 minutes a day, keep track of progress and review what you learned each week.</p></div><div class="feature"><h3>03 / Use AI responsibly</h3><p>Ask clear questions, verify important answers, protect personal data and use AI as a helper—not a substitute for your judgment.</p></div><div class="feature"><h3>04 / Start a digital project</h3><p>Identify a real problem, research your audience, make a small useful first version and improve it using feedback.</p></div></div></section>
-<section id="quiz"><h2>Quick knowledge challenge</h2><p class="sub">One small question to get you thinking.</p><div class="quiz"><h3>What is the safest response to an unexpected message asking for your password?</h3><button onclick="answer(false)">Reply and provide it</button><button onclick="answer(true)">Do not share it; verify through the official service</button><button onclick="answer(false)">Click every link in the message</button><p id="quizResult"></p></div></section><section id="about"><h2>Knowledge opens doors</h2><p class="sub">Global Skills World is an independent learning project designed to make practical knowledge easier to discover. Our goal is to share clear, accessible educational content and encourage people everywhere to keep learning.</p></section></main>
-<footer>© 2026 Global Skills World · Learn. Grow. Succeed.<br><br><a href="#about">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><p>Educational information only. Always verify important information with trusted sources.</p></footer>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#07152f;
+color:white;
+line-height:1.7
+}
+header{
+padding:18px;
+background:#0c2045;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+border-bottom:1px solid #294674
+}
+.logo{font-size:25px;font-weight:bold;color:#53d7ff}
+select,input,button{
+padding:12px;
+border-radius:8px;
+border:1px solid #294674;
+background:#10254b;
+color:white;
+font-size:16px
+}
+button{
+background:#087be0;
+cursor:pointer;
+border:none;
+font-weight:bold
+}
+button:hover{background:#12a5ff}
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+padding:15px;
+background:#091a38
+}
+nav a{color:#7cdbff;text-decoration:none}
+.hero{
+padding:65px 20px;
+text-align:center;
+background:linear-gradient(135deg,#07152f,#124c89)
+}
+.hero h1{font-size:38px;line-height:1.3}
+.hero p{max-width:750px;margin:auto;color:#d4e5fa}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+h2{color:#58d9ff}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px
+}
+.card{
+background:#10254b;
+padding:22px;
+border:1px solid #294674;
+border-radius:14px;
+margin-bottom:20px
+}
+.card h3{color:#6bdcff}
+.card p{color:#c6d8f2}
+.search{
+display:flex;
+gap:8px;
+max-width:550px;
+margin:25px auto
+}
+.search input{flex:1;min-width:0}
+.result{
+background:#07152f;
+padding:15px;
+border-radius:8px;
+margin-top:10px
+}
+.quiz button{display:block;width:100%;margin:10px 0;text-align:left}
+footer{
+background:#091a38;
+padding:30px;
+text-align:center;
+color:#b4c8e5
+}
+footer a{color:#67d8ff}
+.adbox{
+text-align:center;
+padding:15px;
+margin:25px auto;
+max-width:970px;
+min-height:90px
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">GLOBAL SKILLS WORLD 🌍</div>
+<select id="language" aria-label="Language">
+<option value="fr">Français</option>
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="es">Español</option>
+<option value="pt">Português</option>
+<option value="de">Deutsch</option>
+</select>
+</header>
+
+<nav>
+<a href="#learn">Learning</a>
+<a href="#skills">Skills</a>
+<a href="#quiz">Quiz</a>
+<a href="#about">About</a>
+<a href="#privacy">Privacy</a>
+</nav>
+
+<section class="hero">
+<h1 id="title">Le savoir pour tous.<br>Apprenez. Progressez. Réussissez.</h1>
+<p id="intro">
+Découvrez des guides pratiques, des compétences numériques,
+des méthodes d'apprentissage des langues et des outils simples
+pour construire votre avenir, partout dans le monde.
+</p>
+<div class="search">
+<input id="search" placeholder="Rechercher un guide ou une compétence..." oninput="filterCards()">
+<button onclick="filterCards()">Rechercher</button>
+</div>
+<a href="#learn"><button>Explorer l'apprentissage</button></a>
+</section>
+
+<div class="adbox">
+<!-- AdSense : annonce automatique -->
+</div>
+
+<main class="container">
+
+<section id="learn">
+<h2>🌐 Explorer les parcours d'apprentissage</h2>
+<p>Choisissez un sujet et commencez à apprendre gratuitement.</p>
+
+<div class="grid" id="cards">
+
+<div class="card" data-search="internet informatique sécurité numérique">
+<h3>💻 Notions de base du numérique</h3>
+<p>Comprendre Internet, les applications, la sécurité en ligne et les compétences informatiques essentielles.</p>
+<a href="#digital"><button>Commencer →</button></a>
+</div>
+
+<div class="card" data-search="commerce business entreprise en ligne">
+<h3>🚀 Commerce en ligne</h3>
+<p>Découvrez les idées commerciales, la création de contenu, les projets numériques et les méthodes pour développer une activité.</p>
+<a href="#business"><button>Explorer →</button></a>
+</div>
+
+<div class="card" data-search="anglais français langues vocabulaire">
+<h3>🗣️ Apprendre les langues</h3>
+<p>Développez votre vocabulaire, pratiquez chaque jour et améliorez votre communication.</p>
+<a href="#languages"><button>Apprendre →</button></a>
+</div>
+
+<div class="card" data-search="productivité temps organisation objectifs">
+<h3>⏱️ Productivité</h3>
+<p>Organisez votre temps, fixez des objectifs et créez des habitudes efficaces.</p>
+<a href="#productivity"><button>Découvrir →</button></a>
+</div>
+
+<div class="card" data-search="intelligence artificielle ia créativité prompts">
+<h3>🤖 Intelligence artificielle</h3>
+<p>Apprenez à utiliser l'IA, rédiger de meilleures instructions et vérifier ses réponses.</p>
+<a href="#ai"><button>Découvrir →</button></a>
+</div>
+
+<div class="card" data-search="développement personnel confiance habitudes">
+<h3>🌱 Développement personnel</h3>
+<p>Développez votre confiance, votre esprit critique et votre goût d'apprendre.</p>
+<a href="#personal"><button>Progresser →</button></a>
+</div>
+
+</div>
+</section>
+
+<section id="digital">
+<h2>💻 Guide des compétences numériques</h2>
+<div class="card">
+<h3>Apprendre à utiliser Internet en toute sécurité</h3>
+<p>Internet permet de communiquer, apprendre, travailler et accéder à des services. Pour l'utiliser efficacement, il faut connaître les risques et adopter de bonnes habitudes.</p>
+<h3>1. Protégez vos comptes</h3>
+<p>Utilisez un mot de passe différent pour chaque compte important. Privilégiez les mots de passe longs et activez la double authentification lorsque c'est possible.</p>
+<h3>2. Reconnaissez les messages suspects</h3>
+<p>Un message qui réclame votre mot de passe, votre code bancaire ou qui vous menace d'une fermeture immédiate peut être frauduleux. Ne cliquez pas automatiquement sur ses liens.</p>
+<h3>3. Vérifiez les informations</h3>
+<p>Comparez les informations avec plusieurs sources fiables. Vérifiez la date, l'auteur et l'origine du contenu avant de le partager.</p>
+<h3>4. Protégez votre vie privée</h3>
+<p>Ne publiez pas votre adresse personnelle, vos documents privés ou vos données bancaires. Vérifiez les permissions des applications.</p>
+</div>
+</section>
+
+<section id="business">
+<h2>🚀 Guide pour démarrer un projet en ligne</h2>
+<div class="card">
+<h3>Créer un projet numérique étape par étape</h3>
+<p>Un projet en ligne commence par une idée utile et un besoin réel. Il n'est pas nécessaire de construire une grande plateforme dès le premier jour.</p>
+<h3>Étape 1 : Trouvez un besoin</h3>
+<p>Identifiez un problème que des personnes rencontrent et réfléchissez à une solution simple.</p>
+<h3>Étape 2 : Définissez votre public</h3>
+<p>Comprenez les besoins des personnes que vous souhaitez aider. Étudiez les solutions existantes et ce qui pourrait être amélioré.</p>
+<h3>Étape 3 : Créez une première version</h3>
+<p>Commencez avec une page, un guide, un service ou un petit outil. Testez-le sur téléphone et ordinateur.</p>
+<h3>Étape 4 : Améliorez votre contenu</h3>
+<p>Publiez des informations originales, utiles et claires. Écoutez les retours et corrigez les problèmes.</p>
+<h3>Étape 5 : Développez votre visibilité</h3>
+<p>Travaillez le référencement naturel, les réseaux sociaux et la qualité de votre site. La réussite demande du temps et ne garantit pas des revenus immédiats.</p>
+</div>
+</section>
+
+<section id="languages">
+<h2>🗣️ Guide d'apprentissage des langues</h2>
+<div class="card">
+<h3>Apprendre une langue avec une routine quotidienne</h3>
+<p>La régularité est souvent plus efficace que de longues séances occasionnelles.</p>
+<h3>Une méthode simple en 15 minutes</h3>
+<p>5 minutes : apprenez cinq nouveaux mots.</p>
+<p>5 minutes : écoutez une courte conversation et répétez les phrases.</p>
+<p>5 minutes : écrivez quelques phrases et relisez-les.</p>
+<h3>Conseils pour progresser</h3>
+<p>Utilisez la langue chaque jour. Répétez les mots difficiles. Lisez des textes adaptés à votre niveau et n'ayez pas peur de faire des erreurs.</p>
+<p>Vous pouvez compléter votre apprentissage avec des dictionnaires et des outils de traduction en ligne.</p>
+<a href="https://translate.google.com/" target="_blank" rel="noopener"><button>Ouvrir un outil de traduction</button></a>
+</div>
+</section>
+
+<section id="productivity">
+<h2>⏱️ Guide de productivité</h2>
+<div class="card">
+<h3>Organisez votre journée</h3>
+<p>La productivité ne consiste pas à travailler sans arrêt. Elle consiste à consacrer son temps aux tâches qui comptent vraiment.</p>
+<h3>1. Choisissez trois priorités</h3>
+<p>Chaque matin, identifiez les trois tâches les plus importantes de la journée.</p>
+<h3>2. Divisez les grandes tâches</h3>
+<p>Transformez les projets difficiles en petites actions concrètes. Commencez par une étape réalisable.</p>
+<h3>3. Réduisez les distractions</h3>
+<p>Coupez les notifications inutiles pendant les périodes de concentration.</p>
+<h3>4. Faites des pauses</h3>
+<p>Alternez les périodes de travail et les pauses courtes. Prenez le temps de vous reposer.</p>
+<h3>5. Évaluez vos progrès</h3>
+<p>Le soir, vérifiez ce que vous avez accompli et préparez votre prochaine journée.</p>
+</div>
+</section>
+
+<section id="ai">
+<h2>🤖 Guide d'intelligence artificielle</h2>
+<div class="card">
+<h3>Comment utiliser l'IA efficacement</h3>
+<p>L'intelligence artificielle peut aider à apprendre, rédiger, organiser des idées et résoudre certains problèmes. Ses réponses peuvent toutefois contenir des erreurs.</p>
+<h3>Rédigez une bonne instruction</h3>
+<p>Précisez votre objectif, le contexte, le résultat attendu et le format souhaité.</p>
+<p><strong>Exemple :</strong> Explique-moi les bases d'Internet en français simple. Donne cinq conseils pratiques pour un débutant et termine par un petit quiz.</p>
+<h3>Vérifiez les réponses importantes</h3>
+<p>Comparez les informations sensibles ou importantes avec des sources fiables.</p>
+<h3>Protégez vos données</h3>
+<p>Ne partagez pas vos mots de passe, informations bancaires ou documents confidentiels avec un outil d'IA.</p>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener"><button>Découvrir ChatGPT</button></a>
+</div>
+</section>
+
+<section id="personal">
+<h2>🌱 Développement personnel</h2>
+<div class="card">
+<h3>Construire des habitudes positives</h3>
+<p>Le développement personnel consiste à apprendre, réfléchir, progresser et mieux organiser sa vie.</p>
+<h3>Commencez petit</h3>
+<p>Choisissez une habitude simple : lire dix minutes, marcher, apprendre quelques mots ou préparer votre journée.</p>
+<h3>Restez régulier</h3>
+<p>Les petites actions répétées peuvent produire des progrès durables.</p>
+<h3>Développez votre esprit critique</h3>
+<p>Posez des questions, examinez les preuves et acceptez de revoir votre opinion lorsque de nouvelles informations fiables apparaissent.</p>
+</div>
+</section>
+
+<div class="adbox">
+<!-- AdSense : emplacement publicitaire -->
+</div>
+
+<section id="quiz">
+<h2>🧠 Quiz de connaissances</h2>
+<div class="card quiz">
+<h3>Quelle est la réponse la plus sûre à un message inattendu demandant votre mot de passe ?</h3>
+<button onclick="answer(0)">A. Répondre immédiatement avec son mot de passe</button>
+<button onclick="answer(1)">B. Ne pas le partager et vérifier auprès du service officiel</button>
+<button onclick="answer(2)">C. Cliquer sur tous les liens du message</button>
+<div id="quizresult" class="result">Choisissez une réponse pour découvrir l'explication.</div>
+</div>
+</section>
+
+<section id="about">
+<h2>À propos de Global Skills World</h2>
+<div class="card">
+<p>Global Skills World est un projet éducatif indépendant destiné à rendre le savoir et les compétences pratiques accessibles à tous.</p>
+<p>Nous proposons des guides d'apprentissage, des ressources numériques, des conseils pratiques et des contenus pour développer de nouvelles compétences.</p>
+<p>Notre ambition est de favoriser l'apprentissage continu, la créativité et l'autonomie numérique à travers le monde.</p>
+</div>
+</section>
+
+<section id="privacy">
+<h2>Politique de confidentialité</h2>
+<div class="card">
+<p>Global Skills World propose des ressources éducatives et des guides accessibles en ligne.</p>
+<p>Les outils et interactions de cette page fonctionnent dans votre navigateur et ne nécessitent pas la création d'un compte.</p>
+<p>Le site peut utiliser des services publicitaires comme Google AdSense, qui peuvent employer des cookies ou technologies similaires selon les paramètres et les consentements applicables.</p>
+<p>Les services externes disposent de leurs propres politiques de confidentialité.</p>
+<p>Les visiteurs peuvent consulter les paramètres de confidentialité et de publicité de Google pour gérer leurs choix.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 GLOBAL SKILLS WORLD</p>
+<p>Le savoir pour tous • Apprendre. Progresser. Réussir.</p>
+<a href="#about">À propos</a> |
+<a href="#privacy">Confidentialité</a> |
+<a href="contact.html">Contact</a>
+<p>Contenu éducatif général. Vérifiez les informations importantes auprès de sources fiables.</p>
+</footer>
+
 <script>
-const translations={en:{eyebrow:"Knowledge for everyone • Free learning",title:"Learn more.<br><span>Go further.</span>",lead:"Discover practical guides, digital skills, language learning and simple tools to build your future — wherever you are in the world.",start:"Explore learning",challenge:"Try a quick quiz",learnTitle:"Explore learning paths",learnSub:"Choose a topic and take your next step.",searchBtn:"Search",stat1:"Open learning resources",stat2:"Made for every learner",stat3:"Mobile-friendly experience"},fr:{eyebrow:"Le savoir pour tous • Apprendre gratuitement",title:"Apprenez plus.<br><span>Allez plus loin.</span>",lead:"Découvrez des guides pratiques, des compétences numériques, des langues et des outils simples pour construire votre avenir, partout dans le monde.",start:"Explorer les cours",challenge:"Faire un petit quiz",learnTitle:"Parcours d’apprentissage",learnSub:"Choisissez un thème et avancez à votre rythme.",searchBtn:"Rechercher",stat1:"Ressources gratuites",stat2:"Pour tous les apprenants",stat3:"Adapté au mobile"},ar:{eyebrow:"المعرفة للجميع • تعلم مجاني",title:"تعلم أكثر.<br><span>تقدم أبعد.</span>",lead:"اكتشف أدلة عملية ومهارات رقمية وتعلم اللغات وأدوات بسيطة لبناء مستقبلك أينما كنت.",start:"اكتشف التعلم",challenge:"اختبر معلوماتك",learnTitle:"مسارات التعلم",learnSub:"اختر موضوعًا وابدأ خطوتك التالية.",searchBtn:"بحث",stat1:"موارد تعليمية مجانية",stat2:"لكل المتعلمين",stat3:"مناسب للهاتف"},es:{eyebrow:"Conocimiento para todos • Aprendizaje gratis",title:"Aprende más.<br><span>Llega más lejos.</span>",lead:"Descubre guías prácticas, habilidades digitales, idiomas y herramientas sencillas para construir tu futuro.",start:"Explorar aprendizaje",challenge:"Prueba un quiz",learnTitle:"Rutas de aprendizaje",learnSub:"Elige un tema y da tu siguiente paso.",searchBtn:"Buscar",stat1:"Recursos gratuitos",stat2:"Para cada estudiante",stat3:"Compatible con móvil"},pt:{eyebrow:"Conhecimento para todos • Aprendizagem grátis",title:"Aprenda mais.<br><span>Vá mais longe.</span>",lead:"Descubra guias práticos, competências digitais, idiomas e ferramentas simples para construir o seu futuro.",start:"Explorar aprendizagem",challenge:"Fazer um quiz",learnTitle:"Caminhos de aprendizagem",learnSub:"Escolha um tema e dê o próximo passo.",searchBtn:"Pesquisar",stat1:"Recursos gratuitos",stat2:"Para todos",stat3:"Compatível com celular"},de:{eyebrow:"Wissen für alle • Kostenlos lernen",title:"Lerne mehr.<br><span>Geh weiter.</span>",lead:"Entdecke praktische Anleitungen, digitale Fähigkeiten, Sprachen und einfache Tools für deine Zukunft.",start:"Lernen entdecken",challenge:"Quiz ausprobieren",learnTitle:"Lernpfade entdecken",learnSub:"Wähle ein Thema und mach den nächsten Schritt.",searchBtn:"Suchen",stat1:"Kostenlose Ressourcen",stat2:"Für alle Lernenden",stat3:"Mobilfreundlich"}};
-document.getElementById('language').addEventListener('change',e=>{let t=translations[e.target.value]||translations.en;document.documentElement.lang=e.target.value;for(let el of document.querySelectorAll('[data-i]'))el.innerHTML=t[el.dataset.i]||translations.en[el.dataset.i];document.body.dir=e.target.value==='ar'?'rtl':'ltr'});function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#cards .card').forEach(c=>c.style.display=(c.innerText+' '+c.dataset.key).toLowerCase().includes(q)?'':'none')}document.getElementById('search').addEventListener('input',filterCards);function answer(ok){document.getElementById('quizResult').textContent=ok?'Correct! Never share your password and verify requests using official channels.':'Not quite. Never share your password; verify the request through the official service.'}
-</script></body></html>
+function filterCards(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#cards .card").forEach(c=>{
+c.style.display=c.dataset.search.includes(q)?"block":"none";
+});
+}
+
+function answer(n){
+let r=document.getElementById("quizresult");
+if(n===1){
+r.innerHTML="✅ Bonne réponse ! Ne partagez jamais votre mot de passe. Vérifiez toute demande auprès du service officiel.";
+}else{
+r.innerHTML="❌ Mauvaise réponse. Ne partagez jamais votre mot de passe et vérifiez les demandes auprès du service officiel.";
+}
+}
+
+const languages={
+fr:{
+title:"Le savoir pour tous.<br>Apprenez. Progressez. Réussissez.",
+intro:"Découvrez des guides pratiques, des compétences numériques, des méthodes d'apprentissage des langues et des outils simples pour construire votre avenir, partout dans le monde.",
+search:"Rechercher un guide ou une compétence..."
+},
+en:{
+title:"Knowledge for everyone.<br>Learn. Grow. Succeed.",
+intro:"Discover practical guides, digital skills, language learning methods and simple tools to build your future anywhere in the world.",
+search:"Search for a guide or skill..."
+},
+es:{
+title:"Conocimiento para todos.<br>Aprende. Crece. Triunfa.",
+intro:"Descubre guías prácticas, habilidades digitales, idiomas y herramientas para construir tu futuro en cualquier lugar del mundo.",
+search:"Buscar una guía o habilidad..."
+},
+pt:{
+title:"Conhecimento para todos.<br>Aprenda. Cresça. Vença.",
+intro:"Descubra guias práticos, habilidades digitais, idiomas e ferramentas para construir seu futuro em qualquer lugar do mundo.",
+search:"Pesquisar guia ou habilidade..."
+},
+de:{
+title:"Wissen für alle.<br>Lernen. Wachsen. Erfolgreich sein.",
+intro:"Entdecken Sie praktische Leitfäden, digitale Fähigkeiten, Sprachen und Werkzeuge für Ihre Zukunft.",
+search:"Leitfaden oder Fähigkeit suchen..."
+},
+ar:{
+title:"المعرفة للجميع.<br>تعلم. تطور. انجح.",
+intro:"اكتشف أدلة عملية ومهارات رقمية وطرق تعلم اللغات وأدوات بسيطة لبناء مستقبلك في أي مكان في العالم.",
+search:"ابحث عن دليل أو مهارة..."
+}
+};
+
+document.getElementById("language").addEventListener("change",function(){
+let l=this.value;
+let t=languages[l]||languages.en;
+document.getElementById("title").innerHTML=t.title;
+document.getElementById("intro").textContent=t.intro;
+document.getElementById("search").placeholder=t.search;
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+});
+</script>
+
+</body>
+</html>
