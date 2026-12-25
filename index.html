@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,9 +21,9 @@ section{margin:42px 0;scroll-margin-top:95px}.section-head{display:flex;justify-
 </head>
 <body>
 <header><div class="nav">
-<a class="brand" href="#">UN <span>MONDIAL</span></a>
+<a class="brand notranslate" translate="no" href="#">UN <span>MONDIAL</span></a>
 <nav aria-label="Navigation principale"><a href="#tools">Outils</a><a href="#ai">Services d'IA</a><a href="#about">À propos</a><a href="#privacy">Confidentialité</a></nav>
-<select class="lang" id="language" aria-label="Choisir la langue">
+<select class="lang" id="language" translate="no" aria-label="Choisir la langue">
 <option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="ro">Română</option>
 </select></div></header>
 <main>
@@ -46,17 +46,17 @@ section{margin:42px 0;scroll-margin-top:95px}.section-head{display:flex;justify-
 <button class="secondary" onclick="calcAdd('4')">4</button><button class="secondary" onclick="calcAdd('5')">5</button><button class="secondary" onclick="calcAdd('6')">6</button><button class="secondary" onclick="calcAdd('*')">×</button>
 <button class="secondary" onclick="calcAdd('1')">1</button><button class="secondary" onclick="calcAdd('2')">2</button><button class="secondary" onclick="calcAdd('3')">3</button><button class="secondary" onclick="calcAdd('-')">−</button>
 <button class="secondary" onclick="calcAdd('0')">0</button><button class="secondary" onclick="calcAdd('.')">.</button><button class="secondary" onclick="calcBack()">⌫</button><button class="secondary" onclick="calcAdd('+')">+</button></div>
-<label for="angleMode">Mode d'angle</label><select id="angleMode"><option value="deg">Degrés (DEG)</option><option value="rad">Radians (RAD)</option></select><button style="margin-top:12px;width:100%" onclick="calculate()">= Calculer</button><div class="result" id="calcResult" aria-live="polite">Résultat : —</div><small>Clavier du téléphone désactivé pour cet affichage.</small></article>
+<label for="angleMode">Mode d'angle</label><select id="angleMode" translate="no"><option value="deg">Degrés (DEG)</option><option value="rad">Radians (RAD)</option></select><button style="margin-top:12px;width:100%" onclick="calculate()">= Calculer</button><div class="result" id="calcResult" aria-live="polite">Résultat : —</div><small>Clavier du téléphone désactivé pour cet affichage.</small></article>
 
 <article class="tool" data-search="devises monnaie devise euro dollar dinar dzd change"><div class="symbol">¤</div><h3>Convertisseur de devises</h3><p>Conversion basée sur les taux de référence récupérés en ligne.</p>
 <label for="currencyAmount">Montant</label><input id="currencyAmount" type="number" min="0" step="any" value="100">
-<div class="row2"><div><label for="currencyFrom">De</label><select id="currencyFrom"></select></div><div><label for="currencyTo">À</label><select id="currencyTo"></select></div></div>
+<div class="row2"><div><label for="currencyFrom">De</label><select id="currencyFrom" translate="no"></select></div><div><label for="currencyTo">À</label><select id="currencyTo" translate="no"></select></div></div>
 <div class="inline-buttons"><button onclick="convertCurrency()">Convertir</button><button class="secondary" onclick="swapCurrency()">Échanger</button></div><div class="result" id="currencyResult" aria-live="polite">Saisissez un montant puis appuyez sur Convertir.</div><p class="note">Taux indicatifs, non garantis. Ils peuvent différer des taux bancaires, du marché parallèle ou des taux appliqués en Algérie. Source : ExchangeRate-API Open Access.</p></article>
 
 <article class="tool" data-search="convertisseur unités longueur poids température"><div class="symbol">⇄</div><h3>Convertisseur d'unités</h3><p>Convertissez les unités de longueur, de poids et de température.</p>
-<label for="unitCategory">Catégorie</label><select id="unitCategory" onchange="refreshUnits()"><option value="length">Longueur</option><option value="weight">Poids / masse</option><option value="temperature">Température</option></select>
+<label for="unitCategory">Catégorie</label><select id="unitCategory" translate="no" onchange="refreshUnits()"><option value="length">Longueur</option><option value="weight">Poids / masse</option><option value="temperature">Température</option></select>
 <label for="unitAmount">Valeur</label><input id="unitAmount" type="number" value="1" step="any">
-<div class="row2"><div><label for="unitFrom">De</label><select id="unitFrom"></select></div><div><label for="unitTo">À</label><select id="unitTo"></select></div></div>
+<div class="row2"><div><label for="unitFrom">De</label><select id="unitFrom" translate="no"></select></div><div><label for="unitTo">À</label><select id="unitTo" translate="no"></select></div></div>
 <button style="margin-top:12px" onclick="convertUnits()">Convertir</button><div class="result" id="unitResult" aria-live="polite">Votre conversion apparaîtra ici.</div></article>
 
 <article class="tool" data-search="compteur texte mots caractères lignes"><div class="symbol">¶</div><h3>Compteur de texte</h3><p>Comptez les mots, caractères et lignes.</p><label for="textCounter">Votre texte</label><textarea id="textCounter" placeholder="Écrivez ou collez votre texte…" oninput="countText()"></textarea><div class="stats"><div><strong id="wordCount">0</strong><small>mots</small></div><div><strong id="charCount">0</strong><small>caractères</small></div><div><strong id="lineCount">0</strong><small>lignes</small></div></div><div class="inline-buttons"><button class="secondary" onclick="document.getElementById('textCounter').value='';countText()">Effacer</button><button class="secondary" onclick="copyText('textCounter')">Copier le texte</button></div></article>
