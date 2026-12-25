@@ -247,10 +247,34 @@ pl:{heroTitle:"Świat darmowej AI i praktycznych narzędzi",heroText:"Odkryj us�
 sv:{heroTitle:"Din värld av gratis AI och vardagsverktyg",heroText:"Upptäck AI-tjänster och enkla verktyg för skrivande, planering, lärande och vardagliga uppgifter.",aiHeading:"AI-assistenter",toolsHeading:"Gratis praktiska verktyg",tipsHeading:"Använd AI mer effektivt",searchHint:"Sök verktyg efter namn eller beskrivning."},
 ro:{heroTitle:"Lumea ta de AI și instrumente gratuite",heroText:"Descoperă servicii AI și instrumente simple pentru scris, planificare, învățare și activități zilnice.",aiHeading:"Asistenți AI",toolsHeading:"Instrumente practice gratuite",tipsHeading:"Folosește AI mai eficient",searchHint:"Caută instrumente după nume sau descriere."}
 };
+const currencyUiTranslations={
+ en:['Amount','From','To','Convert currencies','Choose currencies and tap Convert.','Indicative online rates; not an official bank quote.'],
+ fr:['Montant','De','À','Convertir des devises','Choisissez les devises puis appuyez sur Convertir.','Taux indicatifs en ligne ; pas un cours bancaire officiel.'],
+ es:['Cantidad','De','A','Convertir monedas','Elige las monedas y pulsa Convertir.','Tipos indicativos en línea; no son cotizaciones bancarias oficiales.'],
+ pt:['Valor','De','Para','Converter moedas','Escolha as moedas e toque em Converter.','Taxas indicativas online; não são cotações bancárias oficiais.'],
+ de:['Betrag','Von','Nach','Währungen umrechnen','Währungen auswählen und auf Umrechnen tippen.','Ungefähre Onlinekurse, keine offiziellen Bankkurse.'],
+ it:['Importo','Da','A','Converti valute','Scegli le valute e premi Converti.','Tassi online indicativi, non quotazioni bancarie ufficiali.'],
+ nl:['Bedrag','Van','Naar','Valuta omrekenen','Kies valuta en tik op Omrekenen.','Indicatieve onlinekoersen, geen officiële bankkoersen.'],
+ tr:['Tutar','Kaynak','Hedef','Para birimi dönüştür','Para birimlerini seçip Dönüştür’e basın.','Gösterge niteliğinde çevrimiçi kur; resmi banka kuru değildir.'],
+ ru:['Сумма','Из','В','Конвертировать валюты','Выберите валюты и нажмите «Конвертировать».','Ориентировочный онлайн-курс, не официальный банковский.'],
+ zh:['金额','从','到','货币换算','选择货币并点击换算。','在线参考汇率，并非银行官方报价。'],
+ ja:['金額','変換元','変換先','通貨換算','通貨を選択して換算を押してください。','参考オンラインレートで、銀行公式レートではありません。'],
+ ko:['금액','변환 전','변환 후','통화 변환','통화를 선택하고 변환을 누르세요.','참고용 온라인 환율이며 공식 은행 환율이 아닙니다.'],
+ hi:['राशि','से','में','मुद्रा बदलें','मुद्राएँ चुनें और बदलें दबाएँ।','संकेतात्मक ऑनलाइन दर, आधिकारिक बैंक दर नहीं।'],
+ id:['Jumlah','Dari','Ke','Konversi mata uang','Pilih mata uang lalu tekan Konversi.','Kurs online indikatif, bukan kurs resmi bank.'],
+ bn:['পরিমাণ','থেকে','তে','মুদ্রা রূপান্তর','মুদ্রা বেছে রূপান্তর চাপুন।','আনুমানিক অনলাইন হার, সরকারি ব্যাংক হার নয়।'],
+ ur:['رقم','سے','کو','کرنسی تبدیل کریں','کرنسیاں منتخب کرکے تبدیل کریں دبائیں۔','اشاریاتی آن لائن شرح، سرکاری بینک شرح نہیں۔'],
+ pl:['Kwota','Z','Na','Przelicz waluty','Wybierz waluty i kliknij Przelicz.','Orientacyjny kurs online, nie oficjalny kurs bankowy.'],
+ sv:['Belopp','Från','Till','Växla valuta','Välj valutor och tryck på Växla.','Ungefärlig onlinekurs, inte officiell bankkurs.'],
+ ro:['Suma','Din','În','Conversie valutară','Alege valutele și apasă Convertire.','Curs online orientativ, nu curs bancar oficial.'],
+ ar:['المبلغ','من','إلى','تحويل العملات','اختر العملات واضغط تحويل.','سعر تقريبي عبر الإنترنت وليس سعرًا مصرفيًا رسميًا.']
+};
+function applyCurrencyLanguage(lang){const v=currencyUiTranslations[lang]||currencyUiTranslations.en;const tool=document.getElementById('currency-tool');if(!tool)return;const labels=tool.querySelectorAll('label');if(labels[0])labels[0].textContent=v[0];if(labels[1])labels[1].textContent=v[1];if(labels[2])labels[2].textContent=v[2];const btn=tool.querySelector('button');if(btn)btn.textContent=v[3];const result=document.getElementById('currencyResult');if(result&&!result.textContent.includes('='))result.textContent=v[4];const updated=document.getElementById('currencyUpdated');if(updated)updated.textContent=v[5];}
 document.getElementById('language').addEventListener('change',e=>{
  const lang=e.target.value,t=translations[lang]||translations.en;
  document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
  ['heroTitle','heroText','aiHeading','toolsHeading','tipsHeading','searchHint'].forEach(id=>document.getElementById(id).textContent=t[id]||translations.en[id]);
+ applyCurrencyLanguage(lang);
 });
 function runSearch(){
  const q=document.getElementById('search').value.toLowerCase().trim();
@@ -311,7 +335,7 @@ async function convertCurrency(){
     // other currencies remain online indicative rates. Never accept wildly implausible DZD values.
     const rates={...data.rates};
     if(!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('USD reference missing');
-    rates.DZD=139.95;
+    rates.DZD=139.95; // Indicative DZD reference only; exchange API rates are live for other currencies.
     const rate=rates[to]/rates[from];
     if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');
     const converted=amount*rate;
@@ -319,7 +343,7 @@ async function convertCurrency(){
     updated.textContent='Indicative online rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rates: '+worldOneRateDate+'. DZD uses a Bank of Algeria reference estimate (1 USD ≈ 139.95 DZD, Dec 2026), not a live bank quote. Official and parallel-market rates differ.';
   }catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Rates require an online connection. For DZD, official bank and market rates may differ.';}
 }
-document.addEventListener('DOMContentLoaded',fillCurrencySelects);
+document.addEventListener('DOMContentLoaded',()=>{fillCurrencySelects();applyCurrencyLanguage(document.getElementById('language').value||'en');});
 
 
 </script>
