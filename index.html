@@ -27,6 +27,14 @@ small,.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:
 a{color:var(--accent2)}.hidden{display:none}
 .notice{font-size:.9rem;color:var(--muted);margin-top:12px}
 </style>
+
+<style>
+.calc-keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.calc-keypad button{min-height:42px;border:1px solid #2c7895;border-radius:10px;background:#10283d;color:#e9faff;font-weight:600}
+#currency-tool label,#calcAngle+label{display:block;margin:10px 0 5px}
+#currency-tool input,#currency-tool select,#calcAngle{width:100%;padding:12px;border-radius:10px;border:1px solid #39758b;background:#0b1b2b;color:#f2fbff;margin-bottom:8px}
+</style>
+
 </head>
 <body>
 <header>
@@ -81,9 +89,18 @@ a{color:var(--accent2)}.hidden{display:none}
         <textarea id="countText" placeholder="Paste or type your text here…"></textarea>
         <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
-      <article class="tool"><h3>Quick calculator</h3><p class="muted">Enter a basic arithmetic expression, such as 25*4+10.</p>
+      <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode.</p>
         <input id="calcInput" inputmode="decimal" placeholder="Example: (25 + 10) * 2">
-        <div class="calc-keypad" aria-label="Calculator keypad">
+        <div class="calc-keypad" aria-label="Scientific calculator buttons">
+          <button type="button" onclick="calcInsert('sin(')">sin</button><button type="button" onclick="calcInsert('cos(')">cos</button><button type="button" onclick="calcInsert('tan(')">tan</button><button type="button" onclick="calcInsert('sqrt(')">√</button>
+          <button type="button" onclick="calcInsert('log(')">log</button><button type="button" onclick="calcInsert('ln(')">ln</button><button type="button" onclick="calcInsert('^')">xʸ</button><button type="button" onclick="calcInsert('π')">π</button>
+          <button type="button" onclick="calcInsert('e')">e</button><button type="button" onclick="calcInsert('(')">(</button><button type="button" onclick="calcInsert(')')">)</button><button type="button" onclick="calcClear()">AC</button>
+          <button type="button" onclick="calcInsert('7')">7</button><button type="button" onclick="calcInsert('8')">8</button><button type="button" onclick="calcInsert('9')">9</button><button type="button" onclick="calcInsert('/')">÷</button>
+          <button type="button" onclick="calcInsert('4')">4</button><button type="button" onclick="calcInsert('5')">5</button><button type="button" onclick="calcInsert('6')">6</button><button type="button" onclick="calcInsert('*')">×</button>
+          <button type="button" onclick="calcInsert('1')">1</button><button type="button" onclick="calcInsert('2')">2</button><button type="button" onclick="calcInsert('3')">3</button><button type="button" onclick="calcInsert('-')">−</button>
+          <button type="button" onclick="calcInsert('0')">0</button><button type="button" onclick="calcInsert('.')">.</button><button type="button" onclick="calcBackspace()">⌫</button><button type="button" onclick="calcInsert('+')">+</button>
+        </div><label for="calcAngle">Angle mode</label><select id="calcAngle"><option value="deg">Degrees (DEG)</option><option value="rad">Radians (RAD)</option></select>
+        <button class="btn" onclick="calculate()">Calculate</button><p id="calcResult" aria-live="polite">Result appears here.</p>
           <button type="button" onclick="calcKey('7')">7</button><button type="button" onclick="calcKey('8')">8</button><button type="button" onclick="calcKey('9')">9</button><button type="button" onclick="calcKey('/')">÷</button>
           <button type="button" onclick="calcKey('4')">4</button><button type="button" onclick="calcKey('5')">5</button><button type="button" onclick="calcKey('6')">6</button><button type="button" onclick="calcKey('*')">×</button>
           <button type="button" onclick="calcKey('1')">1</button><button type="button" onclick="calcKey('2')">2</button><button type="button" onclick="calcKey('3')">3</button><button type="button" onclick="calcKey('-')">−</button>
@@ -98,6 +115,17 @@ a{color:var(--accent2)}.hidden{display:none}
         <input id="convertValue" type="number" placeholder="Value">
         <select id="convertType"><option value="km">Kilometres → miles</option><option value="mi">Miles → kilometres</option><option value="kg">Kilograms → pounds</option><option value="lb">Pounds → kilograms</option><option value="c">°C → °F</option><option value="f">°F → °C</option></select>
         <button class="btn" onclick="convertUnit()">Convert</button><p id="convertResult">Result appears here.</p>
+      </article>
+
+      <article class="tool" id="currency-tool">
+        <h3>🌐 Currency converter</h3>
+        <p class="muted">Convert Algerian dinars (DZD), euros (EUR), US dollars (USD), British pounds (GBP), Canadian dollars (CAD), Swiss francs (CHF), and more. Rates are fetched online and can vary by source and time.</p>
+        <label for="currencyAmount">Amount</label><input id="currencyAmount" type="number" min="0" step="any" value="100">
+        <label for="currencyFrom">From</label><select id="currencyFrom"></select>
+        <label for="currencyTo">To</label><select id="currencyTo"></select>
+        <button class="btn" onclick="convertCurrency()">Convert currencies</button>
+        <p id="currencyResult" aria-live="polite">Choose currencies and tap Convert.</p>
+        <p id="currencyUpdated" class="muted">Exchange rates are indicative, not a bank or official transaction quote.</p>
       </article>
       <article class="tool"><h3>Private browser notes</h3><p class="muted">Notes stay in this browser on this device. They are not synced.</p>
         <textarea id="notes" placeholder="Write a note…"></textarea>
@@ -120,6 +148,7 @@ a{color:var(--accent2)}.hidden{display:none}
   <p><strong>WORLD ONE</strong> — useful tools, one simple starting point.</p>
   <p>Independent project · Free tools · Use responsibly</p>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.8.1/math.min.js"></script>
 <script>
 const translations={
 en:{heroTitle:"Your world of free AI & everyday tools",heroText:"Discover helpful AI services and simple browser-based tools for writing, planning, learning and everyday tasks — all in one place.",aiHeading:"AI assistants",toolsHeading:"Free practical tools",tipsHeading:"Use AI more effectively",searchHint:"Search the tools below by name or description."},
@@ -170,6 +199,67 @@ function calculate(){let s=document.getElementById('calcInput').value.trim();if(
 function convertUnit(){let v=Number(document.getElementById('convertValue').value),t=document.getElementById('convertType').value;if(!Number.isFinite(v)){document.getElementById('convertResult').textContent='Enter a valid number.';return}let r={km:v*0.621371,mi:v/0.621371,kg:v*2.20462,lb:v/2.20462,c:v*9/5+32,f:(v-32)*5/9}[t];document.getElementById('convertResult').textContent='Result: '+Number(r.toFixed(4))}
 function saveNotes(){try{localStorage.setItem('worldone-notes',document.getElementById('notes').value);document.getElementById('noteStatus').textContent='Saved in this browser.'}catch(e){document.getElementById('noteStatus').textContent='Could not save notes in this browser.'}}
 try{document.getElementById('notes').value=localStorage.getItem('worldone-notes')||''}catch(e){}
+
+// WORLD ONE scientific calculator
+function calcInsert(value){const el=document.getElementById('calcInput');if(!el)return;el.value+=value;el.focus();}
+function calcClear(){const el=document.getElementById('calcInput');if(el)el.value='';const r=document.getElementById('calcResult');if(r)r.textContent='Result appears here.';}
+function calcBackspace(){const el=document.getElementById('calcInput');if(el){el.value=el.value.slice(0,-1);el.focus();}}
+function calculate(){
+  const input=document.getElementById('calcInput').value.trim();
+  const result=document.getElementById('calcResult');
+  if(!input){result.textContent='Enter a calculation first.';return;}
+  try{
+    // Math.js parser prevents arbitrary JavaScript execution.
+    if(typeof math==='undefined'){result.textContent='Scientific engine could not load. Check your internet connection and reload.';return;}
+    const angle=document.getElementById('calcAngle').value;
+    let expr=input.replace(/π/g,'pi').replace(/\b√\(/g,'sqrt(').replace(/\^/g,'^');
+    const angle=document.getElementById('calcAngle').value;
+    const toRad=x=>angle==='deg'?x*Math.PI/180:x;
+    const scope={
+      sin:x=>Math.sin(toRad(x)), cos:x=>Math.cos(toRad(x)), tan:x=>Math.tan(toRad(x)),
+      asin:x=>angle==='deg'?Math.asin(x)*180/Math.PI:Math.asin(x),
+      acos:x=>angle==='deg'?Math.acos(x)*180/Math.PI:Math.acos(x),
+      atan:x=>angle==='deg'?Math.atan(x)*180/Math.PI:Math.atan(x),
+      log:x=>Math.log10(x), ln:x=>Math.log(x), sqrt:x=>Math.sqrt(x),
+      abs:x=>Math.abs(x), factorial:x=>math.factorial(x)
+    };
+    const parsed=math.parse(expr);
+    const compiled=parsed.compile();
+    let val=compiled.evaluate(scope);
+    if(!Number.isFinite(val))throw new Error('Result is not a finite number');
+    result.textContent='Result: '+math.format(val,{precision:12});
+  }catch(e){result.textContent='Calculation error. Check parentheses and function syntax.';}
+}
+// Currency list and rates through a public exchange-rate endpoint. This is an indicative online rate.
+const currencyNames={DZD:'Algerian dinar',EUR:'Euro',USD:'US dollar',GBP:'British pound',CAD:'Canadian dollar',AUD:'Australian dollar',CHF:'Swiss franc',JPY:'Japanese yen',CNY:'Chinese yuan',MAD:'Moroccan dirham',TND:'Tunisian dinar',SAR:'Saudi riyal',AED:'UAE dirham',TRY:'Turkish lira',INR:'Indian rupee',EGP:'Egyptian pound',KWD:'Kuwaiti dinar',QAR:'Qatari riyal',SEK:'Swedish krona',NOK:'Norwegian krone',DKK:'Danish krone',ZAR:'South African rand',BRL:'Brazilian real',MXN:'Mexican peso',SGD:'Singapore dollar',NZD:'New Zealand dollar'};
+let worldOneRates=null,worldOneRateDate='';
+function fillCurrencySelects(){
+  ['currencyFrom','currencyTo'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='';Object.keys(currencyNames).forEach(code=>{const op=document.createElement('option');op.value=code;op.textContent=code+' — '+currencyNames[code];el.appendChild(op);});});
+  const f=document.getElementById('currencyFrom'),t=document.getElementById('currencyTo');if(f)f.value='EUR';if(t)t.value='DZD';
+}
+async function loadWorldOneRates(base){
+  const res=await fetch('https://open.er-api.com/v6/latest/'+encodeURIComponent(base),{cache:'no-store'});
+  if(!res.ok)throw new Error('Rate service unavailable');
+  const data=await res.json();
+  if(data.result!=='success'||!data.rates)throw new Error('Rate data unavailable');
+  worldOneRates=data.rates;worldOneRateDate=data.time_last_update_utc||data.time_last_update||'';
+  return data;
+}
+async function convertCurrency(){
+  const amount=Number(document.getElementById('currencyAmount').value),from=document.getElementById('currencyFrom').value,to=document.getElementById('currencyTo').value;
+  const out=document.getElementById('currencyResult'),updated=document.getElementById('currencyUpdated');
+  if(!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid non-negative amount.';return;}
+  out.textContent='Loading exchange rate…';
+  try{
+    const data=await loadWorldOneRates(from);
+    const rate=data.rates[to];if(!Number.isFinite(rate))throw new Error('Currency not available');
+    const converted=amount*rate;
+    out.textContent=amount.toLocaleString(undefined,{maximumFractionDigits:4})+' '+from+' = '+converted.toLocaleString(undefined,{maximumFractionDigits:4})+' '+to;
+    updated.textContent='Indicative rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:8})+' '+to+'. Updated: '+worldOneRateDate+'. Not an official bank rate.';
+  }catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Rates require an online connection. For DZD, official bank and market rates may differ.';}
+}
+document.addEventListener('DOMContentLoaded',fillCurrencySelects);
+
 </script>
 </body>
 </html>
