@@ -329,25 +329,29 @@ function fillCurrencySelects(){
   const f=document.getElementById('currencyFrom'),t=document.getElementById('currencyTo');if(f)f.value='EUR';if(t)t.value='DZD';
 }
 async function loadWorldOneRates(){
-  // Fetch a stable USD-based table, then apply a clearly labelled approximate DZD reference.
+  // Reuse the downloaded table for 30 minutes to avoid unnecessary requests.
+  if(worldOneRates && worldOneRates._cachedAt && Date.now()-worldOneRates._cachedAt<1800000){
+    return {rates:worldOneRates,time_last_update_utc:worldOneRateDate};
+  }
   const res=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
   if(!res.ok)throw new Error('Rate service unavailable');
   const data=await res.json();
   if(data.result!=='success'||!data.rates)throw new Error('Rate data unavailable');
-  worldOneRates=data.rates;worldOneRateDate=data.time_last_update_utc||data.time_last_update||'';
+  worldOneRates={...data.rates,_cachedAt:Date.now()};
+  worldOneRateDate=data.time_last_update_utc||data.time_last_update||'';
   return data;
 }
 async function convertCurrency(){
   const amount=Number(document.getElementById('currencyAmount').value),from=document.getElementById('currencyFrom').value,to=document.getElementById('currencyTo').value;
   const out=document.getElementById('currencyResult'),updated=document.getElementById('currencyUpdated');
-  if(!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid non-negative amount.';return;}
+  if(document.getElementById('currencyAmount').value.trim()===''||!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid amount (zero or greater).';return;}
   out.textContent='Loading exchange rate…';
   try{
     const data=await loadWorldOneRates();
     // USD-based online rates for other currencies; DZD is an approximate fixed reference only.
     // Official and parallel-market DZD rates differ; this is not a bank or cash-market quote.
     const rates={...data.rates,DZD:140};
-    if(!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('USD reference missing');
+    if(!rates[from]||!rates[to]||!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('Currency not available');
     const rate=rates[to]/rates[from];
     if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');
     const converted=amount*rate;
@@ -355,7 +359,15 @@ async function convertCurrency(){
     updated.textContent='Indicative online rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rate table updated: '+worldOneRateDate+'. DZD is set to an approximate reference of 140 DZD per USD, not a live official or parallel-market quote; actual rates may differ.';
   }catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Other currency rates require internet. DZD uses an approximate 140-per-USD reference; official and parallel-market rates may differ.';}
 }
-document.addEventListener('DOMContentLoaded',()=>{fillCurrencySelects();applyCurrencyLanguage(document.getElementById('language').value||'en');});
+document.addEventListener('DOMContentLoaded',()=>{
+  const amountField=document.getElementById('currencyAmount');
+  if(amountField)amountField.addEventListener('keydown',event=>{
+    if(event.key==='Enter')convertCurrency();
+  });
+  fillCurrencySelects();
+  const language=document.getElementById('language');
+  if(language)applyCurrencyLanguage(language.value||'en');
+});
 
 
 </script>
