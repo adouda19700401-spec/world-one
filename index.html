@@ -1,218 +1,154 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WORLD ONE — free AI shortcuts and practical online tools for calculations, conversions, writing, weather and productivity.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WORLD ONE réunit des outils gratuits : calculatrice scientifique, convertisseurs, météo, traduction et services d'intelligence artificielle.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#07152e">
+<meta name="theme-color" content="#07152f">
 <meta name="google-adsense-account" content="ca-pub-6488923474748203">
-<title>WORLD ONE — Free AI & Everyday Tools</title>
+<title>WORLD ONE — Outils gratuits et services d'IA</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6488923474748203" crossorigin="anonymous"></script>
 <style>
-:root{--bg:#07152e;--panel:#102344;--panel2:#142b50;--text:#f4f7ff;--muted:#b8c7df;--accent:#57d6c4;--accent2:#7ca8ff;--line:rgba(255,255,255,.12);--shadow:0 18px 45px rgba(0,0,0,.22)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,#173967 0,transparent 34%),linear-gradient(145deg,#061329,#0a1d3b 55%,#07152e);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(5,17,37,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;font-size:1.45rem;letter-spacing:.4px;color:white}.brand span{color:var(--accent)}.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.navlinks a{color:var(--muted);font-size:.93rem}
-select,input,textarea,button{font:inherit}select,input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#081a35;color:var(--text);outline:none}select:focus,input:focus,textarea:focus{border-color:var(--accent)}button,.btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#8ce8d7);color:#062033;font-weight:800;cursor:pointer}button:hover,.btn:hover{filter:brightness(1.08);text-decoration:none}button.secondary{background:#203b63;color:white;border:1px solid var(--line)}button:disabled{opacity:.55;cursor:not-allowed}
-.hero{padding:76px 0 48px;text-align:center}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.08;margin:14px auto;max-width:900px}.hero p{max-width:720px;margin:18px auto;color:var(--muted);font-size:1.08rem}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}.language{width:auto;max-width:190px}
-.searchbar{display:flex;gap:10px;max-width:650px;margin:28px auto 0}.searchbar input{flex:1}.section{padding:34px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.section h2{font-size:1.8rem;margin:0}.section-head p{margin:4px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:linear-gradient(155deg,rgba(21,47,84,.96),rgba(12,32,61,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.card h3{margin:5px 0 8px;font-size:1.12rem}.card p{color:var(--muted);margin:0 0 14px;font-size:.94rem}.tool-icon{font-size:1.55rem}.tool{scroll-margin-top:95px}.tool label{display:block;margin:12px 0 6px;color:var(--muted);font-size:.9rem}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result{margin-top:12px;padding:12px;border-radius:11px;background:rgba(87,214,196,.1);border:1px solid rgba(87,214,196,.25);min-height:46px;overflow-wrap:anywhere}.hint{font-size:.82rem;color:var(--muted);margin-top:9px}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.keypad button{padding:12px 4px;background:#203b63;color:white;border:1px solid var(--line)}.keypad button.op{background:#245b68}.keypad button.equal{background:var(--accent);color:#062033}.tool-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.tool-actions button{flex:1}.wide{grid-column:span 2}.empty{display:none;color:var(--muted);padding:20px;text-align:center}.pill{display:inline-block;font-size:.75rem;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent);margin-bottom:7px}
-footer{border-top:1px solid var(--line);margin-top:45px;padding:28px 0 40px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footlinks{display:flex;gap:16px;flex-wrap:wrap}
-.notice{font-size:.84rem;color:var(--muted)}.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}.nav{align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{gap:13px}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}.hero{padding:52px 0 32px}.searchbar{flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}.row2,.row3{grid-template-columns:1fr}.language{max-width:100%;width:100%}}
+:root{color-scheme:dark;--bg:#07152f;--panel:#102344;--panel2:#142b50;--line:#29466e;--text:#f3f7ff;--muted:#b8c8df;--accent:#67d5ff;--accent2:#9c8cff;--good:#83e6b2;--bad:#ff9b9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#17345e 0,#07152f 48%);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:var(--accent)}button,input,select,textarea{font:inherit}button,.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,#4fc8f5,#9b8cff);color:#07152f;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.secondary{background:#203b61;color:var(--text);border:1px solid var(--line)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:#07152feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.08em;color:white;text-decoration:none}.brand span{color:var(--accent)}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.94rem}.lang{background:var(--panel);color:white;border:1px solid var(--line);padding:8px;border-radius:10px;max-width:100%}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{text-align:center;padding:55px 15px 48px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}.hero h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.12;margin:12px auto;max-width:850px}.hero p{max-width:760px;margin:18px auto;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+section{margin:42px 0;scroll-margin-top:95px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.section-head h2{margin:0;font-size:1.7rem}.section-head p{margin:4px 0 0;color:var(--muted)}.search{width:min(100%,360px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.tool,.service,.info{background:linear-gradient(145deg,#12294b,#0d1f3c);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}.tool h3,.service h3{margin:4px 0 7px;font-size:1.2rem}.tool p,.service p,.info p{color:var(--muted);margin:0 0 14px}.symbol{font-size:1.4rem;color:var(--accent)}label{display:block;font-size:.92rem;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#081a35;color:white;min-width:0}textarea{min-height:105px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{margin:13px 0 0;padding:12px;border-radius:10px;background:#081a35;border:1px solid var(--line);overflow-wrap:anywhere}.muted,small{color:var(--muted)}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.keypad button{padding:10px 4px}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.stats strong{display:block;font-size:1.35rem}.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.service a{margin-top:4px}.inline-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.note{font-size:.85rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 20px;color:var(--muted);text-align:center}footer a{margin:0 8px}.hidden{display:none!important}
+@media(max-width:620px){.nav{justify-content:center}.hero{padding-top:35px}main{padding-left:14px;padding-right:14px}.row2{grid-template-columns:1fr}.section-head{align-items:stretch}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#" aria-label="WORLD ONE home">WORLD <span>ONE</span></a>
-<nav class="navlinks" aria-label="Main navigation">
-<a href="#tools">Tools</a><a href="#ai">AI services</a><a href="#about">About</a><a href="#privacy">Privacy</a>
-<select class="language" id="language" aria-label="Choose language">
-<option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="ro">Română</option>
-</select>
-</nav></div></header>
-
+<header><div class="nav">
+<a class="brand" href="#">UN <span>MONDIAL</span></a>
+<nav aria-label="Navigation principale"><a href="#tools">Outils</a><a href="#ai">Services d'IA</a><a href="#about">À propos</a><a href="#privacy">Confidentialité</a></nav>
+<select class="lang" id="language" aria-label="Choisir la langue">
+<option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="ro">Română</option>
+</select></div></header>
 <main>
-<section class="hero wrap">
-<div class="eyebrow">One world. Useful tools.</div>
-<h1 id="heroTitle">Your world of free AI and everyday tools</h1>
-<p id="heroText">Discover helpful AI services and simple browser-based tools for writing, learning, calculations, conversions and productivity. No account needed for the tools on this page.</p>
-<div class="hero-actions"><a class="btn" href="#tools" id="exploreBtn">Explore the tools</a><a class="btn" style="background:#203b63;color:white;border:1px solid var(--line)" href="#ai" id="aiBtn">Explore AI services</a></div>
-<div class="searchbar"><input id="searchTools" type="search" placeholder="Search tools..." aria-label="Search tools"><button type="button" onclick="filterTools()" id="searchBtn">Search</button></div>
-</section>
-
-<section class="section wrap" id="ai">
-<div class="section-head"><div><h2 id="aiHeading">AI services</h2><p>Open trusted AI platforms in a new tab.</p></div></div>
-<div class="grid">
-<article class="card"><div class="tool-icon">✦</div><h3>ChatGPT</h3><p>Ask questions, write, learn and explore ideas with AI.</p><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></article>
-<article class="card"><div class="tool-icon">✧</div><h3>Google Gemini</h3><p>Explore Google's AI assistant for research and creativity.</p><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a></article>
-<article class="card"><div class="tool-icon">◈</div><h3>Microsoft Copilot</h3><p>Get help with ideas, explanations and everyday tasks.</p><a class="btn" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Open Copilot ↗</a></article>
-<article class="card"><div class="tool-icon">⌕</div><h3>Perplexity</h3><p>Explore web-assisted answers and discover sources.</p><a class="btn" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Open Perplexity ↗</a></article>
-</div>
-</section>
-
-<section class="section wrap" id="tools">
-<div class="section-head"><div><h2 id="toolsHeading">Free everyday tools</h2><p id="toolsSub">Simple tools that work directly in your browser.</p></div><span class="pill" id="toolCount">10 tools</span></div>
+<div class="hero"><div class="eyebrow">Un seul monde. Des outils utiles.</div><h1>Votre univers d'IA gratuite et d'outils du quotidien</h1><p>Découvrez des services d'IA et des outils pratiques pour écrire, apprendre, calculer, convertir et gagner du temps. Les outils de cette page sont accessibles directement depuis votre navigateur.</p><div class="actions"><a class="btn" href="#tools">Explorer les outils</a><a class="btn secondary" href="#ai">Explorer les services d'IA</a></div></div>
+<section id="ai"><div class="section-head"><div><h2>Services d'IA</h2><p>Ouvrez les plateformes dans un nouvel onglet.</p></div></div><div class="service-grid">
+<article class="service"><div class="symbol">✦</div><h3>ChatGPT</h3><p>Posez des questions, écrivez, apprenez et explorez des idées.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Ouvrir ChatGPT ↗</a></article>
+<article class="service"><div class="symbol">✧</div><h3>Google Gemini</h3><p>Explorez l'assistant IA de Google pour la recherche et la créativité.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Ouvrir Gemini ↗</a></article>
+<article class="service"><div class="symbol">◈</div><h3>Microsoft Copilot</h3><p>Obtenez de l'aide pour vos idées et vos tâches quotidiennes.</p><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Ouvrir Copilot ↗</a></article>
+<article class="service"><div class="symbol">⌕</div><h3>Perplexity</h3><p>Explorez des réponses issues du Web et consultez leurs sources.</p><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Ouvrir Perplexity ↗</a></article>
+</div></section>
+<section id="tools"><div class="section-head"><div><h2>Outils gratuits du quotidien</h2><p>Des outils simples qui fonctionnent dans votre navigateur.</p></div><input class="search" id="toolSearch" type="search" placeholder="Rechercher un outil…" aria-label="Rechercher un outil"></div>
 <div class="grid" id="toolGrid">
-<article class="card tool" data-search="scientific calculator maths trigonometry"><div class="tool-icon">∑</div><h3>Scientific calculator</h3><p>Calculate expressions, powers, roots and trigonometric functions.</p>
-<label for="calcInput">Expression</label><input id="calcInput" type="text" inputmode="none" readonly autocomplete="off" placeholder="Use the buttons below" aria-label="Calculator display">
-<div class="keypad" aria-label="Calculator buttons">
-<button type="button" onclick="calcInsert('sin(')">sin</button><button type="button" onclick="calcInsert('cos(')">cos</button><button type="button" onclick="calcInsert('tan(')">tan</button><button type="button" onclick="calcInsert('sqrt(')">√</button>
-<button type="button" onclick="calcInsert('log(')">log</button><button type="button" onclick="calcInsert('ln(')">ln</button><button type="button" onclick="calcInsert('^')">xʸ</button><button type="button" onclick="calcInsert('pi')">π</button>
-<button type="button" onclick="calcInsert('e')">e</button><button type="button" onclick="calcInsert('(')">(</button><button type="button" onclick="calcInsert(')')">)</button><button type="button" onclick="calcClear()">AC</button>
-<button type="button" onclick="calcInsert('7')">7</button><button type="button" onclick="calcInsert('8')">8</button><button type="button" onclick="calcInsert('9')">9</button><button class="op" type="button" onclick="calcInsert('/')">÷</button>
-<button type="button" onclick="calcInsert('4')">4</button><button type="button" onclick="calcInsert('5')">5</button><button type="button" onclick="calcInsert('6')">6</button><button class="op" type="button" onclick="calcInsert('*')">×</button>
-<button type="button" onclick="calcInsert('1')">1</button><button type="button" onclick="calcInsert('2')">2</button><button type="button" onclick="calcInsert('3')">3</button><button class="op" type="button" onclick="calcInsert('-')">−</button>
-<button type="button" onclick="calcInsert('0')">0</button><button type="button" onclick="calcInsert('.')">.</button><button type="button" onclick="calcBackspace()">⌫</button><button class="op" type="button" onclick="calcInsert('+')">+</button>
-</div>
-<label for="calcAngle">Angle mode</label><select id="calcAngle"><option value="deg">Degrees (DEG)</option><option value="rad">Radians (RAD)</option></select>
-<div class="tool-actions"><button type="button" onclick="calculate()">= Calculate</button></div><div class="result" id="calcResult" aria-live="polite">Your result will appear here.</div><div class="hint">Calculator keypad only. The phone keyboard is disabled.</div></article>
+<article class="tool" data-search="calculatrice scientifique calculer mathématiques"><div class="symbol">∑</div><h3>Calculatrice scientifique</h3><p>Calculs, puissances, racines et fonctions trigonométriques.</p>
+<label for="calcInput">Expression</label><input id="calcInput" type="text" inputmode="none" readonly placeholder="Utilisez les boutons ci-dessous" aria-label="Expression de la calculatrice">
+<div class="keypad">
+<button class="secondary" onclick="calcAdd('sin(')">sin</button><button class="secondary" onclick="calcAdd('cos(')">cos</button><button class="secondary" onclick="calcAdd('tan(')">tan</button><button class="secondary" onclick="calcAdd('sqrt(')">√</button>
+<button class="secondary" onclick="calcAdd('log10(')">log</button><button class="secondary" onclick="calcAdd('log(')">ln</button><button class="secondary" onclick="calcAdd('^')">xʸ</button><button class="secondary" onclick="calcAdd('pi')">π</button>
+<button class="secondary" onclick="calcAdd('e')">e</button><button class="secondary" onclick="calcAdd('(')">(</button><button class="secondary" onclick="calcAdd(')')">)</button><button class="secondary" onclick="calcClear()">AC</button>
+<button class="secondary" onclick="calcAdd('7')">7</button><button class="secondary" onclick="calcAdd('8')">8</button><button class="secondary" onclick="calcAdd('9')">9</button><button class="secondary" onclick="calcAdd('/')">÷</button>
+<button class="secondary" onclick="calcAdd('4')">4</button><button class="secondary" onclick="calcAdd('5')">5</button><button class="secondary" onclick="calcAdd('6')">6</button><button class="secondary" onclick="calcAdd('*')">×</button>
+<button class="secondary" onclick="calcAdd('1')">1</button><button class="secondary" onclick="calcAdd('2')">2</button><button class="secondary" onclick="calcAdd('3')">3</button><button class="secondary" onclick="calcAdd('-')">−</button>
+<button class="secondary" onclick="calcAdd('0')">0</button><button class="secondary" onclick="calcAdd('.')">.</button><button class="secondary" onclick="calcBack()">⌫</button><button class="secondary" onclick="calcAdd('+')">+</button></div>
+<label for="angleMode">Mode d'angle</label><select id="angleMode"><option value="deg">Degrés (DEG)</option><option value="rad">Radians (RAD)</option></select><button style="margin-top:12px;width:100%" onclick="calculate()">= Calculer</button><div class="result" id="calcResult" aria-live="polite">Résultat : —</div><small>Clavier du téléphone désactivé pour cet affichage.</small></article>
 
-<article class="card tool" data-search="currency money exchange converter usd eur dzd gbp"><div class="tool-icon">¤</div><h3>Currency converter</h3><p>Convert between currencies using the latest available reference rates.</p>
-<label for="currencyAmount">Amount</label><input id="currencyAmount" type="number" min="0" step="any" value="1">
-<div class="row2"><div><label for="currencyFrom">From</label><select id="currencyFrom"><option>USD</option><option>EUR</option><option>DZD</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option><option>CHF</option><option> CNY</option><option>MAD</option><option>TND</option></select></div><div><label for="currencyTo">To</label><select id="currencyTo"><option>EUR</option><option>USD</option><option>DZD</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option><option>CHF</option><option>CNY</option><option>MAD</option><option>TND</option></select></div></div>
-<div class="tool-actions"><button type="button" onclick="convertCurrency()">Convert</button><button class="secondary" type="button" onclick="swapCurrencies()">Swap</button></div><div class="result" id="currencyResult" aria-live="polite">Enter an amount and select currencies.</div><div class="hint">Indicative online reference rates only. They may differ from bank, cash-market or official transaction rates.</div></article>
+<article class="tool" data-search="devises monnaie devise euro dollar dinar dzd change"><div class="symbol">¤</div><h3>Convertisseur de devises</h3><p>Conversion basée sur les taux de référence récupérés en ligne.</p>
+<label for="currencyAmount">Montant</label><input id="currencyAmount" type="number" min="0" step="any" value="100">
+<div class="row2"><div><label for="currencyFrom">De</label><select id="currencyFrom"></select></div><div><label for="currencyTo">À</label><select id="currencyTo"></select></div></div>
+<div class="inline-buttons"><button onclick="convertCurrency()">Convertir</button><button class="secondary" onclick="swapCurrency()">Échanger</button></div><div class="result" id="currencyResult" aria-live="polite">Saisissez un montant puis appuyez sur Convertir.</div><p class="note">Taux indicatifs, non garantis. Ils peuvent différer des taux bancaires, du marché parallèle ou des taux appliqués en Algérie. Source : ExchangeRate-API Open Access.</p></article>
 
-<article class="card tool" data-search="unit converter length weight temperature distance"><div class="tool-icon">⇄</div><h3>Unit converter</h3><p>Convert common length, weight and temperature units.</p>
-<label for="unitType">Category</label><select id="unitType" onchange="updateUnitOptions()"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select>
-<label for="unitAmount">Amount</label><input id="unitAmount" type="number" step="any" value="1">
-<div class="row2"><div><label for="unitFrom">From</label><select id="unitFrom"></select></div><div><label for="unitTo">To</label><select id="unitTo"></select></div></div>
-<div class="tool-actions"><button type="button" onclick="convertUnit()">Convert</button></div><div class="result" id="unitResult" aria-live="polite">Your conversion will appear here.</div></article>
+<article class="tool" data-search="convertisseur unités longueur poids température"><div class="symbol">⇄</div><h3>Convertisseur d'unités</h3><p>Convertissez les unités de longueur, de poids et de température.</p>
+<label for="unitCategory">Catégorie</label><select id="unitCategory" onchange="refreshUnits()"><option value="length">Longueur</option><option value="weight">Poids / masse</option><option value="temperature">Température</option></select>
+<label for="unitAmount">Valeur</label><input id="unitAmount" type="number" value="1" step="any">
+<div class="row2"><div><label for="unitFrom">De</label><select id="unitFrom"></select></div><div><label for="unitTo">À</label><select id="unitTo"></select></div></div>
+<button style="margin-top:12px" onclick="convertUnits()">Convertir</button><div class="result" id="unitResult" aria-live="polite">Votre conversion apparaîtra ici.</div></article>
 
-<article class="card tool" data-search="text counter words characters sentences"><div class="tool-icon">¶</div><h3>Text counter</h3><p>Count words, characters and lines in your text.</p>
-<label for="counterText">Your text</label><textarea id="counterText" rows="5" placeholder="Type or paste your text here..." oninput="countText()"></textarea>
-<div class="row3"><div class="result"><strong id="wordCount">0</strong><br><small>Words</small></div><div class="result"><strong id="charCount">0</strong><br><small>Characters</small></div><div class="result"><strong id="lineCount">0</strong><br><small>Lines</small></div></div>
-<div class="tool-actions"><button class="secondary" type="button" onclick="clearText()">Clear text</button><button type="button" onclick="copyText()">Copy text</button></div></article>
+<article class="tool" data-search="compteur texte mots caractères lignes"><div class="symbol">¶</div><h3>Compteur de texte</h3><p>Comptez les mots, caractères et lignes.</p><label for="textCounter">Votre texte</label><textarea id="textCounter" placeholder="Écrivez ou collez votre texte…" oninput="countText()"></textarea><div class="stats"><div><strong id="wordCount">0</strong><small>mots</small></div><div><strong id="charCount">0</strong><small>caractères</small></div><div><strong id="lineCount">0</strong><small>lignes</small></div></div><div class="inline-buttons"><button class="secondary" onclick="document.getElementById('textCounter').value='';countText()">Effacer</button><button class="secondary" onclick="copyText('textCounter')">Copier le texte</button></div></article>
 
-<article class="card tool" data-search="prompt generator ai writing ideas"><div class="tool-icon">✎</div><h3>AI prompt builder</h3><p>Create a clear prompt to use with your favorite AI assistant.</p>
-<label for="promptRole">What should the AI act as?</label><input id="promptRole" placeholder="Example: a patient English teacher">
-<label for="promptTask">What do you want to do?</label><textarea id="promptTask" rows="3" placeholder="Describe your task..."></textarea>
-<label for="promptStyle">Preferred style</label><select id="promptStyle"><option>Clear and simple</option><option>Detailed and professional</option><option>Creative and engaging</option><option>Step by step</option></select>
-<div class="tool-actions"><button type="button" onclick="buildPrompt()">Create prompt</button><button class="secondary" type="button" onclick="copyPrompt()">Copy</button></div><div class="result" id="promptResult" aria-live="polite">Your prompt will appear here.</div></article>
+<article class="tool" data-search="générateur prompt invite intelligence artificielle"><div class="symbol">✎</div><h3>Générateur de prompts IA</h3><p>Créez une consigne claire pour votre assistant IA.</p><label for="promptRole">Rôle de l'IA</label><input id="promptRole" placeholder="Ex. professeur, rédacteur, conseiller…"><label for="promptTask">Que voulez-vous faire ?</label><textarea id="promptTask" placeholder="Décrivez votre objectif…"></textarea><label for="promptStyle">Style souhaité</label><select id="promptStyle"><option>Clair et simple</option><option>Détaillé et professionnel</option><option>Créatif et attrayant</option><option>Étape par étape</option></select><button style="margin-top:12px" onclick="makePrompt()">Créer une invite</button><div class="result" id="promptResult" aria-live="polite">Votre invite apparaîtra ici.</div><button class="secondary" style="margin-top:10px" onclick="copyResult('promptResult')">Copier</button></article>
 
-<article class="card tool" data-search="weather forecast temperature city"><div class="tool-icon">☼</div><h3>Weather lookup</h3><p>Check current weather conditions for a city.</p>
-<label for="weatherCity">City</label><input id="weatherCity" placeholder="Example: Algiers, London, Paris">
-<div class="tool-actions"><button type="button" onclick="getWeather()">Check weather</button><button class="secondary" type="button" onclick="useMyLocation()">Use my location</button></div><div class="result" id="weatherResult" aria-live="polite">Enter a city to see the weather.</div><div class="hint">Weather data provided by Open-Meteo.</div></article>
+<article class="tool" data-search="météo température prévisions ville"><div class="symbol">☼</div><h3>Recherche météo</h3><p>Consultez la météo actuelle d'une ville.</p><label for="weatherCity">Ville</label><input id="weatherCity" placeholder="Ex. Alger, Oran, Paris"><div class="inline-buttons"><button onclick="getWeather()">Consulter la météo</button><button class="secondary" onclick="weatherByLocation()">Ma position</button></div><div class="result" id="weatherResult" aria-live="polite">Saisissez le nom d'une ville.</div><small>Données fournies par Open-Meteo.</small></article>
 
-<article class="card tool" data-search="world clock time cities timezone"><div class="tool-icon">◷</div><h3>World clock</h3><p>See the current local time in selected cities.</p>
-<label for="clockCity">Choose a city</label><select id="clockCity"><option value="Africa/Algiers">Algiers</option><option value="Europe/Paris">Paris</option><option value="Europe/London">London</option><option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Tokyo">Tokyo</option><option value="Asia/Kolkata">New Delhi</option><option value="Australia/Sydney">Sydney</option></select>
-<div class="result" id="clockResult" aria-live="polite">--:--:--</div></article>
+<article class="tool" data-search="horloge mondiale heure villes fuseaux"><div class="symbol">◷</div><h3>Horloge mondiale</h3><p>Consultez l'heure locale dans différentes villes.</p><label for="clockCity">Choisissez une ville</label><select id="clockCity"><option value="Africa/Algiers">Alger</option><option value="Europe/Paris">Paris</option><option value="Europe/London">Londres</option><option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="Asia/Dubai">Dubaï</option><option value="Asia/Tokyo">Tokyo</option><option value="Asia/Kolkata">New Delhi</option><option value="Australia/Sydney">Sydney</option></select><div class="result" id="clockResult" aria-live="polite"></div></article>
 
-<article class="card tool" data-search="translator translate languages text"><div class="tool-icon">文</div><h3>Quick translator</h3><p>Translate short text between many languages.</p>
-<label for="translateText">Text to translate</label><textarea id="translateText" rows="3" placeholder="Enter text..."></textarea>
-<div class="row2"><div><label for="translateFrom">From</label><select id="translateFrom"><option value="auto">Auto detect</option><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="de">German</option><option value="pt">Portuguese</option></select></div><div><label for="translateTo">To</label><select id="translateTo"><option value="fr">French</option><option value="en">English</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="de">German</option><option value="pt">Portuguese</option></select></div></div>
-<div class="tool-actions"><button type="button" onclick="translateTextNow()">Translate</button></div><div class="result" id="translateResult" aria-live="polite">Your translation will appear here.</div><div class="hint">Translation service availability and quality may vary.</div></article>
+<article class="tool" data-search="traducteur traduction langues"><div class="symbol">文</div><h3>Traducteur rapide</h3><p>Traduisez des textes courts entre plusieurs langues.</p><label for="translateText">Texte à traduire</label><textarea id="translateText" placeholder="Saisissez votre texte…"></textarea><div class="row2"><div><label for="translateFrom">De</label><select id="translateFrom"><option value="auto">Détection automatique</option><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="pt">Portugais</option></select></div><div><label for="translateTo">À</label><select id="translateTo"><option value="fr">Français</option><option value="en">Anglais</option><option value="ar">Arabe</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="pt">Portugais</option></select></div></div><button style="margin-top:12px" onclick="translateText()">Traduire</button><div class="result" id="translateResult" aria-live="polite">Votre traduction apparaîtra ici.</div><small>La disponibilité et la qualité peuvent varier selon le service externe.</small></article>
 
-<article class="card tool" data-search="private notes browser notepad save locally"><div class="tool-icon">▤</div><h3>Private notes</h3><p>Write notes saved only in this browser on this device.</p>
-<label for="notesText">Your notes</label><textarea id="notesText" rows="5" placeholder="Your notes..."></textarea>
-<div class="tool-actions"><button type="button" onclick="saveNotes()">Save on this device</button><button class="secondary" type="button" onclick="clearNotes()">Clear</button></div><div class="result" id="notesResult" aria-live="polite">Notes are not uploaded to this website.</div></article>
+<article class="tool" data-search="notes privées bloc notes mémos"><div class="symbol">▤</div><h3>Notes privées</h3><p>Vos notes restent enregistrées dans ce navigateur sur cet appareil.</p><label for="privateNotes">Vos notes</label><textarea id="privateNotes" placeholder="Écrivez vos notes ici…"></textarea><div class="inline-buttons"><button onclick="saveNotes()">Enregistrer sur cet appareil</button><button class="secondary" onclick="clearNotes()">Effacer</button></div><div class="result" id="notesStatus" aria-live="polite">Les notes ne sont pas envoyées à ce site.</div></article>
 
-<article class="card tool" data-search="language translation google translate"><div class="tool-icon">🌐</div><h3>Google Translate</h3><p>Translate web pages, text and documents with Google's service.</p><a class="btn" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Open Google Translate ↗</a></article>
-</div>
-<div class="empty" id="noResults">No tools found. Try another search.</div>
-</section>
+<article class="tool" data-search="google traduction translate"><div class="symbol">🌐</div><h3>Google Traduction</h3><p>Traduisez des pages Web, des textes et des documents avec Google.</p><a class="btn" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Ouvrir Google Traduction ↗</a></article>
+</div></section>
 
-<section class="section wrap" id="about"><div class="card"><h2>About WORLD ONE</h2><p>WORLD ONE brings together useful AI services and simple online tools in one accessible place. The tools are designed to work in your browser, with no account required for basic use. External services have their own terms, privacy policies and availability.</p></div></section>
-<section class="section wrap" id="privacy"><div class="card"><h2>Privacy notice</h2><p>WORLD ONE does not ask you to create an account to use the tools on this page. Private notes are stored locally in your browser using device storage. Some tools send requests to external providers to retrieve exchange rates, weather information or translations. Those providers may process the information needed to answer your request under their own privacy policies. Avoid entering confidential or sensitive information.</p><p>Advertising may be provided by Google AdSense, subject to Google's policies and consent requirements where applicable. You can learn more in Google's privacy information.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy ↗</a></div></section>
-<section class="section wrap" id="terms"><div class="card"><h2>Terms of use</h2><p>WORLD ONE tools are provided for general information and convenience. Results, exchange rates, translations and weather information may be delayed, incomplete or inaccurate. Verify important information with an appropriate official or professional source. Use external services at your own discretion.</p><p>Do not use this website for emergencies or as a substitute for professional advice.</p></div></section>
+<section id="about" class="info"><h2>À propos de WORLD ONE</h2><p>WORLD ONE rassemble des services d'IA et des outils en ligne pratiques sur une plateforme accessible. Certains outils fonctionnent localement dans votre navigateur ; d'autres utilisent des services externes.</p></section>
+<section id="privacy" class="info"><h2>Avis de confidentialité</h2><p>WORLD ONE ne demande pas de compte pour utiliser les outils présentés. Les notes sont stockées localement dans le navigateur de votre appareil. Les outils de devises, météo et traduction communiquent avec leurs fournisseurs respectifs. Évitez de saisir des informations confidentielles. Les services externes appliquent leurs propres politiques de confidentialité.</p><p>Des publicités peuvent être diffusées par Google AdSense, sous réserve de l'approbation du site et des exigences de Google.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politique de confidentialité de Google ↗</a></section>
+<section id="terms" class="info"><h2>Conditions d'utilisation</h2><p>Les outils sont fournis à titre informatif et pratique. Les taux de change, traductions et informations météo peuvent être retardés, incomplets ou inexacts. Vérifiez les informations importantes auprès d'une source officielle ou professionnelle. N'utilisez pas ce site en cas d'urgence ni comme substitut à un avis professionnel.</p></section>
 </main>
-
-<footer><div class="wrap foot"><div>© <span id="year"></span> WORLD ONE. All rights reserved.</div><div class="footlinks"><a href="#about">About</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="https://github.com/adouda19700401-spec/world-one/issues" target="_blank" rel="noopener noreferrer">Contact / Feedback</a></div></div></footer>
-
+<footer>© 2026 WORLD ONE. Tous droits réservés. <div><a href="#about">À propos</a><a href="#privacy">Confidentialité</a><a href="#terms">Conditions</a><a href="https://github.com/adouda19700401-spec/world-one/issues" target="_blank" rel="noopener noreferrer">Contact / Commentaires</a></div></footer>
 <script>
 const $=id=>document.getElementById(id);
-function calcInsert(v){$('calcInput').value+=$('calcInput').value && /[0-9)]$/.test($('calcInput').value) && /^(sin|cos|tan|sqrt|log|ln|pi|e|\()/.test(v) ? '*'+v : v;}
-function calcClear(){$('calcInput').value='';$('calcResult').textContent='Your result will appear here.';}
-function calcBackspace(){$('calcInput').value=$('calcInput').value.slice(0,-1);}
+function calcAdd(v){$('calcInput').value+=v}
+function calcClear(){$('calcInput').value='';$('calcResult').textContent='Résultat : —'}
+function calcBack(){$('calcInput').value=$('calcInput').value.slice(0,-1)}
 function calculate(){
- const exp=$('calcInput').value.trim();if(!exp){$('calcResult').textContent='Enter an expression using the buttons.';return;}
- if(!/^[0-9+\-*/().,^a-zA-Z ]+$/.test(exp)){ $('calcResult').textContent='Invalid expression.';return;}
- const angle=$('calcAngle').value;
- const toRad=x=>angle==='deg'?x*Math.PI/180:x;
- const fromRad=x=>angle==='deg'?x*180/Math.PI:x;
- const funcs={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),sqrt:Math.sqrt,log:Math.log10,ln:Math.log,abs:Math.abs};
+ let s=$('calcInput').value.trim(); if(!s){$('calcResult').textContent='Entrez une expression.';return}
  try{
-  let normalized=exp.replace(/\^/g,'**').replace(/\bpi\b/gi,'Math.PI').replace(/\be\b/g,'Math.E');
-  normalized=normalized.replace(/\b(sin|cos|tan|sqrt|log|ln|abs)\s*\(/g,(_,f)=>'F.'+f+'(');
-  const value=Function('F','return ('+normalized+')')(funcs);
-  if(typeof value!=='number'||!Number.isFinite(value))throw Error('not finite');
-  $('calcResult').textContent='Result: '+Number(value.toPrecision(12));
- }catch(e){$('calcResult').textContent='Check the expression and try again.';}
+  if(!/^[0-9+\-*/().,^a-zA-Z_ ]+$/.test(s))throw Error('Expression non autorisée');
+  s=s.replace(/\bpi\b/gi,'Math.PI').replace(/\be\b/g,'Math.E').replace(/\^/g,'**').replace(/\bsqrt\(/g,'Math.sqrt(').replace(/\blog10\(/g,'Math.log10(').replace(/\blog\(/g,'Math.log(');
+  const mode=$('angleMode').value;
+  s=s.replace(/\bsin\(/g,mode==='deg'?'Math.sin((Math.PI/180)*(':'Math.sin(').replace(/\bcos\(/g,mode==='deg'?'Math.cos((Math.PI/180)*(':'Math.cos(').replace(/\btan\(/g,mode==='deg'?'Math.tan((Math.PI/180)*(':'Math.tan(');
+  const value=Function('"use strict";return ('+s+')')();
+  if(typeof value!=='number'||!Number.isFinite(value))throw Error('Résultat non défini');
+  $('calcResult').textContent='Résultat : '+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:10}).format(value);
+ }catch(e){$('calcResult').textContent='Expression invalide. Vérifiez les parenthèses et les opérations.'}
 }
-const unitSets={
+const currencies=['USD','EUR','DZD','GBP','CAD','AUD','JPY','CHF','CNY','MAD','TND','SAR','AED','TRY','INR'];
+function fillCurrencies(){for(const id of ['currencyFrom','currencyTo']){$(id).innerHTML=currencies.map(c=>`<option value="${c}">${c}</option>`).join('')};$('currencyFrom').value='EUR';$('currencyTo').value='DZD'}
+fillCurrencies();
+async function convertCurrency(){
+ const amount=Number($('currencyAmount').value),from=$('currencyFrom').value,to=$('currencyTo').value,out=$('currencyResult');
+ if(!Number.isFinite(amount)||amount<0){out.textContent='Entrez un montant valide.';return}
+ out.textContent='Récupération des taux de change…';
+ try{
+  const res=await fetch('https://open.er-api.com/v6/latest/'+encodeURIComponent(from),{cache:'no-store'});
+  if(!res.ok)throw Error('Service indisponible');
+  const data=await res.json();
+  if(data.result!=='success'||!data.rates||typeof data.rates[to]!=='number')throw Error('Taux indisponible');
+  const rate=data.rates[to],converted=amount*rate;
+  if(!Number.isFinite(converted))throw Error('Calcul impossible');
+  const formatted=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4}).format(converted);
+  const rateFormatted=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:8}).format(rate);
+  const date=data.time_last_update_utc||'date non communiquée';
+  out.textContent=`${new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4}).format(amount)} ${from} = ${formatted} ${to} (1 ${from} = ${rateFormatted} ${to}). Mise à jour : ${date}.`;
+ }catch(e){out.textContent='Impossible de récupérer un taux fiable pour le moment. Vérifiez votre connexion puis réessayez.'}
+}
+function swapCurrency(){const a=$('currencyFrom').value;$('currencyFrom').value=$('currencyTo').value;$('currencyTo').value=a;convertCurrency()}
+const unitDefs={
  length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},
- weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125},
+ weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125,t:1000},
  temperature:{C:'C',F:'F',K:'K'}
 };
-function updateUnitOptions(){
- const type=$('unitType').value,keys=Object.keys(unitSets[type]);
- $('unitFrom').innerHTML='';$('unitTo').innerHTML='';
- keys.forEach(k=>{$('unitFrom').add(new Option(k,k));$('unitTo').add(new Option(k,k));});
- if(type==='length')$('unitTo').value='km';if(type==='weight')$('unitTo').value='lb';if(type==='temperature')$('unitTo').value='F';
+function refreshUnits(){const cat=$('unitCategory').value,units=Object.keys(unitDefs[cat]);$('unitFrom').innerHTML=units.map(x=>`<option>${x}</option>`).join('');$('unitTo').innerHTML=units.map(x=>`<option>${x}</option>`).join('');$('unitFrom').value=units[0];$('unitTo').value=units[1]||units[0];$('unitResult').textContent='Votre conversion apparaîtra ici.'}
+refreshUnits();
+function convertUnits(){
+ const cat=$('unitCategory').value,from=$('unitFrom').value,to=$('unitTo').value,n=Number($('unitAmount').value);if(!Number.isFinite(n)){$('unitResult').textContent='Entrez une valeur valide.';return}
+ let v;
+ if(cat==='temperature'){let c=from==='C'?n:from==='F'?(n-32)*5/9:n-273.15;v=to==='C'?c:to==='F'?c*9/5+32:c+273.15}
+ else v=n*unitDefs[cat][from]/unitDefs[cat][to];
+ $('unitResult').textContent=`${new Intl.NumberFormat('fr-FR',{maximumFractionDigits:8}).format(n)} ${from} = ${new Intl.NumberFormat('fr-FR',{maximumFractionDigits:8}).format(v)} ${to}`;
 }
-function convertUnit(){
- const n=Number($('unitAmount').value),type=$('unitType').value,from=$('unitFrom').value,to=$('unitTo').value;
- if(!Number.isFinite(n)){$('unitResult').textContent='Enter a valid number.';return;}
- let result;
- if(type==='temperature'){
-  let c=from==='C'?n:from==='F'?(n-32)*5/9:n-273.15;
-  result=to==='C'?c:to==='F'?c*9/5+32:c+273.15;
- }else result=n*unitSets[type][from]/unitSets[type][to];
- $('unitResult').textContent=n+' '+from+' = '+Number(result.toPrecision(10))+' '+to;
-}
-async function convertCurrency(){
- const amount=Number($('currencyAmount').value),from=$('currencyFrom').value.trim(),to=$('currencyTo').value;
- if(!Number.isFinite(amount)||amount<0){$('currencyResult').textContent='Enter a valid positive amount.';return;}
- $('currencyResult').textContent='Loading exchange rates...';
- try{
-  const r=await fetch('https://open.er-api.com/v6/latest/'+encodeURIComponent(from));
-  if(!r.ok)throw Error('Network error');const d=await r.json();
-  if(d.result!=='success'||!d.rates[to])throw Error('Rate unavailable');
-  $('currencyResult').textContent=amount+' '+from+' = '+(amount*d.rates[to]).toLocaleString(undefined,{maximumFractionDigits:4})+' '+to+' (reference rate; '+(d.time_last_update_utc||'latest available')+')';
- }catch(e){$('currencyResult').textContent='Could not load rates. Check your connection and try again.';}
-}
-function swapCurrencies(){const a=$('currencyFrom').value;$('currencyFrom').value=$('currencyTo').value;$('currencyTo').value=a;}
-function countText(){const t=$('counterText').value;$('wordCount').textContent=(t.trim().match(/\S+/g)||[]).length;$('charCount').textContent=t.length;$('lineCount').textContent=t.length?t.split(/\r\n|\r|\n/).length:0;}
-function clearText(){$('counterText').value='';countText();}
-async function copyText(){try{await navigator.clipboard.writeText($('counterText').value);$('charCount').textContent=$('counterText').value.length;}catch(e){alert('Copy is not available in this browser.');}}
-let builtPrompt='';
-function buildPrompt(){const role=$('promptRole').value.trim()||'a helpful expert',task=$('promptTask').value.trim();if(!task){$('promptResult').textContent='Describe your task first.';return;}builtPrompt='Act as '+role+'. Help me with this task: '+task+'. Style: '+$('promptStyle').value+'. Give a clear, useful answer and explain the steps when needed.';$('promptResult').textContent=builtPrompt;}
-async function copyPrompt(){if(!builtPrompt)buildPrompt();if(!builtPrompt)return;try{await navigator.clipboard.writeText(builtPrompt);$('promptResult').textContent='Prompt copied: '+builtPrompt;}catch(e){$('promptResult').textContent=builtPrompt;}}
-async function geocode(city){
- const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=en&format=json';
- const r=await fetch(u);const d=await r.json();if(!d.results||!d.results.length)throw Error('City not found');return d.results[0];
-}
-async function weatherAt(lat,lon,name){
- const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto';
- const r=await fetch(u);const d=await r.json();const c=d.current;if(!c)throw Error('Weather unavailable');
- $('weatherResult').textContent=name+': '+c.temperature_2m+'°C, feels like '+c.apparent_temperature+'°C, humidity '+c.relative_humidity_2m+'%, wind '+c.wind_speed_10m+' km/h.';
-}
-async function getWeather(){const city=$('weatherCity').value.trim();if(!city){$('weatherResult').textContent='Enter a city name.';return;}$('weatherResult').textContent='Loading weather...';try{const p=await geocode(city);await weatherAt(p.latitude,p.longitude,p.name+(p.country?', '+p.country:''));}catch(e){$('weatherResult').textContent='Could not find weather for that city. Try another name.';}}
-function useMyLocation(){if(!navigator.geolocation){$('weatherResult').textContent='Location is not available in this browser.';return;}$('weatherResult').textContent='Getting your location...';navigator.geolocation.getCurrentPosition(p=>weatherAt(p.coords.latitude,p.coords.longitude,'Your location').catch(()=>{$('weatherResult').textContent='Could not load weather.';}),()=>{$('weatherResult').textContent='Location permission was not granted.';});}
-function updateClock(){const zone=$('clockCity').value;$('clockResult').textContent=new Intl.DateTimeFormat(undefined,{timeZone:zone,dateStyle:'full',timeStyle:'medium'}).format(new Date());}
-$('clockCity').addEventListener('change',updateClock);setInterval(updateClock,1000);
-function saveNotes(){try{localStorage.setItem('worldOneNotes',$('notesText').value);$('notesResult').textContent='Saved in this browser on this device.';}catch(e){$('notesResult').textContent='Could not save notes in this browser.';}}
-function clearNotes(){if(confirm('Clear your saved notes on this device?')){localStorage.removeItem('worldOneNotes');$('notesText').value='';$('notesResult').textContent='Notes cleared from this browser.';}}
-async function translateTextNow(){
- const text=$('translateText').value.trim();if(!text){$('translateResult').textContent='Enter text to translate.';return;}
- const from=$('translateFrom').value,to=$('translateTo').value;$('translateResult').textContent='Translating...';
- try{const u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(from+'|'+to);const r=await fetch(u);const d=await r.json();if(!d.responseData||!d.responseData.translatedText)throw Error('No translation');$('translateResult').textContent=d.responseData.translatedText;}catch(e){$('translateResult').textContent='Translation unavailable right now. Please try again later.';}
-}
-function filterTools(){const q=$('searchTools').value.toLowerCase().trim();let count=0;document.querySelectorAll('#toolGrid .tool').forEach(card=>{const show=!q||(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.classList.toggle('hidden',!show);if(show)count++;});$('noResults').style.display=count?'none':'block';$('toolCount').textContent=count+' tools';}
-$('searchTools').addEventListener('keydown',e=>{if(e.key==='Enter')filterTools();});
-const translations={
- fr:{heroTitle:'Votre univers d’IA gratuite et d’outils du quotidien',heroText:'Découvrez des services d’IA utiles et des outils simples pour écrire, apprendre, calculer, convertir et gagner du temps.',exploreBtn:'Découvrir les outils',aiBtn:'Découvrir les services IA',searchBtn:'Rechercher',toolsHeading:'Outils gratuits du quotidien',toolsSub:'Des outils simples qui fonctionnent directement dans votre navigateur.',aiHeading:'Services d’intelligence artificielle'},
- es:{heroTitle:'Tu mundo de IA gratuita y herramientas cotidianas',heroText:'Descubre servicios de IA y herramientas sencillas para escribir, aprender, calcular y convertir.',exploreBtn:'Explorar herramientas',aiBtn:'Explorar servicios de IA',searchBtn:'Buscar',toolsHeading:'Herramientas gratuitas',toolsSub:'Herramientas sencillas que funcionan en tu navegador.',aiHeading:'Servicios de IA'},
- pt:{heroTitle:'Seu mundo de IA gratuita e ferramentas diárias',heroText:'Descubra serviços de IA e ferramentas simples para escrever, aprender, calcular e converter.',exploreBtn:'Explorar ferramentas',aiBtn:'Explorar serviços de IA',searchBtn:'Pesquisar',toolsHeading:'Ferramentas gratuitas',toolsSub:'Ferramentas simples que funcionam no navegador.',aiHeading:'Serviços de IA'},
- de:{heroTitle:'Deine Welt kostenloser KI- und Alltagstools',heroText:'Entdecke KI-Dienste und einfache Werkzeuge zum Schreiben, Lernen, Rechnen und Umrechnen.',exploreBtn:'Tools entdecken',aiBtn:'KI-Dienste entdecken',searchBtn:'Suchen',toolsHeading:'Kostenlose Alltagstools',toolsSub:'Einfache Tools direkt im Browser.',aiHeading:'KI-Dienste'},
- it:{heroTitle:'Il tuo mondo di IA gratuita e strumenti quotidiani',heroText:'Scopri servizi IA e strumenti semplici per scrivere, imparare, calcolare e convertire.',exploreBtn:'Esplora strumenti',aiBtn:'Esplora servizi IA',searchBtn:'Cerca',toolsHeading:'Strumenti gratuiti',toolsSub:'Strumenti semplici direttamente nel browser.',aiHeading:'Servizi IA'},
- ar:{heroTitle:'عالمك من أدوات الذكاء الاصطناعي المجانية والأدوات اليومية',heroText:'اكتشف خدمات الذكاء الاصطناعي وأدوات بسيطة للكتابة والتعلم والحساب والتحويل.',exploreBtn:'استكشف الأدوات',aiBtn:'استكشف خدمات الذكاء الاصطناعي',searchBtn:'بحث',toolsHeading:'أدوات يومية مجانية',toolsSub:'أدوات بسيطة تعمل مباشرة في المتصفح.',aiHeading:'خدمات الذكاء الاصطناعي'}
-};
-$('language').addEventListener('change',e=>{const lang=e.target.value,t=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'||lang==='ur'?'rtl':'ltr';['heroTitle','heroText','exploreBtn','aiBtn','searchBtn','toolsHeading','toolsSub','aiHeading'].forEach(k=>{if(t[k])$(k).textContent=t[k];});});
-try{$('notesText').value=localStorage.getItem('worldOneNotes')||'';}catch(e){}
-$('year').textContent=new Date().getFullYear();updateUnitOptions();updateClock();countText();filterTools();
+function countText(){let t=$('textCounter').value;$('wordCount').textContent=(t.trim().match(/\S+/g)||[]).length;$('charCount').textContent=t.length;$('lineCount').textContent=t.length?t.split(/\r\n|\r|\n/).length:0}
+function copyText(id){$(id).select?.();navigator.clipboard?.writeText($(id).value).then(()=>{}).catch(()=>{})}
+function copyResult(id){navigator.clipboard?.writeText($(id).textContent).catch(()=>{})}
+function makePrompt(){let role=$('promptRole').value.trim()||'assistant compétent',task=$('promptTask').value.trim();if(!task){$('promptResult').textContent='Décrivez votre objectif avant de créer une invite.';return}$('promptResult').textContent=`Agis comme ${role}. Aide-moi à réaliser la tâche suivante : ${task}. Réponds dans un style ${$('promptStyle').value.toLowerCase()}. Donne une réponse claire, utile et structurée.`}
+async function getWeatherByName(city){
+ const out=$('weatherResult');out.textContent='Recherche de la ville…';
+ try{const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=fr&format=json');const gd=await g.json();if(!gd.results?.length)throw Error('Ville introuvable');const p=gd.results[0];const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&timezone=auto`);const d=await r.json();const c=d.current;out.textContent=`${p.name}${p.country?`, ${p.country}`:''} : ${c.temperature_2m} °C (ressenti ${c.apparent_temperature} °C), humidité ${c.relative_humidity_2m} %, vent ${c.wind_speed_10m} km/h.`}catch(e){out.textContent='Météo indisponible. Vérifiez le nom de la ville ou réessayez.'}}
+function getWeather(){const c=$('weatherCity').value.trim();if(!c){$('weatherResult').textContent='Saisissez le nom d’une ville.';return}getWeatherByName(c)}
+function weatherByLocation(){if(!navigator.geolocation){$('weatherResult').textContent='La géolocalisation n’est pas disponible.';return}$('weatherResult').textContent='Recherche de votre position…';navigator.geolocation.getCurrentPosition(async pos=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&timezone=auto`);const d=await r.json(),c=d.current;$('weatherResult').textContent=`Votre position : ${c.temperature_2m} °C (ressenti ${c.apparent_temperature} °C), humidité ${c.relative_humidity_2m} %, vent ${c.wind_speed_10m} km/h.`}catch(e){$('weatherResult').textContent='Impossible de récupérer la météo.'}},()=>{$('weatherResult').textContent='Autorisez la localisation dans votre navigateur puis réessayez.'})}
+function updateClock(){const zone=$('clockCity').value;$('clockResult').textContent=new Intl.DateTimeFormat('fr-FR',{dateStyle:'full',timeStyle:'medium',timeZone:zone}).format(new Date())}
+setInterval(updateClock,1000);$('clockCity').addEventListener('change',updateClock);updateClock();
+async function translateText(){const text=$('translateText').value.trim(),from=$('translateFrom').value,to=$('translateTo').value,out=$('translateResult');if(!text){out.textContent='Saisissez un texte à traduire.';return}out.textContent='Traduction en cours…';try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent((from==='auto'?'en':from)+'|'+to);const r=await fetch(url);const d=await r.json();if(d.responseStatus!==200)throw Error();out.textContent=d.responseData.translatedText||'Traduction indisponible.'}catch(e){out.textContent='Le service de traduction est temporairement indisponible. Réessayez plus tard.'}}
+$('privateNotes').value=localStorage.getItem('worldOnePrivateNotes')||'';
+function saveNotes(){try{localStorage.setItem('worldOnePrivateNotes',$('privateNotes').value);$('notesStatus').textContent='Notes enregistrées sur cet appareil.'}catch(e){$('notesStatus').textContent='Enregistrement impossible dans ce navigateur.'}}
+function clearNotes(){if(confirm('Effacer toutes les notes enregistrées sur cet appareil ?')){$('privateNotes').value='';localStorage.removeItem('worldOnePrivateNotes');$('notesStatus').textContent='Notes effacées.'}}
+$('toolSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#toolGrid .tool').forEach(card=>card.classList.toggle('hidden',!((card.dataset.search+' '+card.innerText).toLowerCase().includes(q))))});
+const translations={en:{tools:'Tools',ai:'AI services',about:'About',privacy:'Privacy',hero:'Your world of free AI and everyday tools',intro:'Discover useful AI services and simple online tools to write, learn, calculate, convert and improve your productivity.',explore:'Explore tools'},fr:{}};
+$('language').addEventListener('change',e=>{const lang=e.target.value;if(lang==='fr')return;if(lang==='en'){document.querySelector('nav a[href="#tools"]').textContent='Tools';document.querySelector('nav a[href="#ai"]').textContent='AI services';document.querySelector('nav a[href="#about"]').textContent='About';document.querySelector('nav a[href="#privacy"]').textContent='Privacy';document.querySelector('.hero h1').textContent=translations.en.hero;document.querySelector('.hero p').textContent=translations.en.intro;document.querySelector('.actions a').textContent=translations.en.explore}else{alert('La traduction complète de cette langue sera ajoutée dans une prochaine version. Le contenu principal reste actuellement en français.')}});
 </script>
 </body>
 </html>
