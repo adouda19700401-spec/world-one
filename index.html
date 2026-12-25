@@ -27,15 +27,12 @@ small,.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:
 a{color:var(--accent2)}.hidden{display:none}
 .notice{font-size:.9rem;color:var(--muted);margin-top:12px}
 </style>
-
 <style>
 .calc-keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
 .calc-keypad button{min-height:42px;border:1px solid #2c7895;border-radius:10px;background:#10283d;color:#e9faff;font-weight:600}
 #currency-tool label,#calcAngle+label{display:block;margin:10px 0 5px}
 #currency-tool input,#currency-tool select,#calcAngle{width:100%;padding:12px;border-radius:10px;border:1px solid #39758b;background:#0b1b2b;color:#f2fbff;margin-bottom:8px}
 </style>
-
-
 <style>
 .world-clock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}
 .clock-city{background:#10283d;border:1px solid #2c7895;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px}
@@ -44,10 +41,7 @@ a{color:var(--accent2)}.hidden{display:none}
 #world-weather input,#world-translate textarea,#world-translate select{width:100%;padding:12px;border-radius:10px;border:1px solid #39758b;background:#0b1b2b;color:#f2fbff;margin:7px 0}
 #world-translate label,#world-weather label{display:block;margin-top:10px}
 </style>
-
-
-    <!-- Google AdSense site verification / publisher script -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6488923474748203" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6488923474748203" crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
@@ -76,7 +70,6 @@ a{color:var(--accent2)}.hidden{display:none}
     <small id="searchHint">Search the tools below by name or description.</small><p class="muted" id="languageNotice">The language selector translates the main headings and currency converter labels; tool descriptions are not fully translated yet.</p>
     <p id="searchStatus" aria-live="polite"></p>
   </div>
-
   <section>
     <h2 id="aiHeading">AI assistants</h2>
     <div class="grid searchable">
@@ -86,7 +79,6 @@ a{color:var(--accent2)}.hidden{display:none}
       <article class="card" data-words="perplexity search answers sources research"><h3>Perplexity</h3><p>Explore topics and discover answers with web-source references.</p><a class="btn" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Open Perplexity ↗</a></article>
     </div>
   </section>
-
   <section>
     <h2 id="toolsHeading">Free practical tools</h2>
     <div class="grid">
@@ -121,7 +113,6 @@ a{color:var(--accent2)}.hidden{display:none}
         <select id="convertType"><option value="km">Kilometres → miles</option><option value="mi">Miles → kilometres</option><option value="kg">Kilograms → pounds</option><option value="lb">Pounds → kilograms</option><option value="c">°C → °F</option><option value="f">°F → °C</option></select>
         <button class="btn" onclick="convertUnit()">Convert</button><p id="convertResult">Result appears here.</p>
       </article>
-
       <article class="tool" id="currency-tool">
         <h3>🌐 Currency converter</h3>
         <p class="muted">Convert Algerian dinars (DZD), euros (EUR), US dollars (USD), British pounds (GBP), Canadian dollars (CAD), Swiss francs (CHF), and more. Rates are fetched online and can vary by source and time.</p>
@@ -148,84 +139,39 @@ a{color:var(--accent2)}.hidden{display:none}
     </div>
     <p class="notice">WORLD ONE links to independent third-party services. Their availability, terms and privacy policies may change. This website does not provide direct AI model access or guarantee AI-generated results.</p>
   </section>
+  <article class="tool" id="world-weather">
+    <h3>🌦️ World weather</h3><p class="muted">Get current weather for a city anywhere in the world. Powered by Open-Meteo; location search and weather data need internet access.</p>
+    <label for="weatherCity">City or place</label><input id="weatherCity" type="text" placeholder="Paris, Tokyo, Algiers…" autocomplete="off">
+    <button class="btn" onclick="getWorldWeather()">Show weather</button><p id="weatherResult" aria-live="polite">Enter a city to see its current weather.</p>
+  </article>
+  <article class="tool" id="world-clock">
+    <h3>🕒 World clock</h3><p class="muted">See the current local time in major cities around the world.</p><div id="worldClockGrid" class="world-clock-grid"></div>
+  </article>
+  <article class="tool" id="world-translate">
+    <h3>🌍 Quick translator</h3><p class="muted">Translate short text between many languages. Online translation service; avoid entering private or sensitive information.</p>
+    <label for="translateText">Text to translate</label><textarea id="translateText" rows="4" placeholder="Write or paste your text…"></textarea>
+    <label for="translateFrom">From</label><select id="translateFrom">
+      <option value="auto">Detect language</option><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="tr">Turkish</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="pl">Polish</option><option value="sv">Swedish</option><option value="ro">Romanian</option>
+    </select>
+    <label for="translateTo">Translate into</label><select id="translateTo">
+      <option value="en">English</option><option value="fr" selected>French</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="tr">Turkish</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="pl">Polish</option><option value="sv">Swedish</option><option value="ro">Romanian</option>
+    </select>
+    <button class="btn" onclick="translateWorldText()">Translate</button><p id="translateResult" aria-live="polite">Translation will appear here.</p>
+  </article>
 </main>
-
-      <article class="tool" id="world-weather">
-        <h3>🌦️ World weather</h3>
-        <p class="muted">Get current weather for a city anywhere in the world. Powered by Open-Meteo; location search and weather data need internet access.</p>
-        <label for="weatherCity">City or place</label>
-        <input id="weatherCity" type="text" placeholder="Paris, Tokyo, Algiers…" autocomplete="off">
-        <button class="btn" onclick="getWorldWeather()">Show weather</button>
-        <p id="weatherResult" aria-live="polite">Enter a city to see its current weather.</p>
-      </article>
-
-      <article class="tool" id="world-clock">
-        <h3>🕒 World clock</h3>
-        <p class="muted">See the current local time in major cities around the world.</p>
-        <div id="worldClockGrid" class="world-clock-grid"></div>
-      </article>
-
-      <article class="tool" id="world-translate">
-        <h3>🌍 Quick translator</h3>
-        <p class="muted">Translate short text between many languages. Online translation service; avoid entering private or sensitive information.</p>
-        <label for="translateText">Text to translate</label>
-        <textarea id="translateText" rows="4" placeholder="Write or paste your text…"></textarea>
-        <label for="translateFrom">From</label>
-        <select id="translateFrom">
-          <option value="auto">Detect language</option><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="tr">Turkish</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="pl">Polish</option><option value="sv">Swedish</option><option value="ro">Romanian</option>
-        </select>
-        <label for="translateTo">Translate into</label>
-        <select id="translateTo">
-          <option value="en">English</option><option value="fr" selected>French</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="tr">Turkish</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="pl">Polish</option><option value="sv">Swedish</option><option value="ro">Romanian</option>
-        </select>
-        <button class="btn" onclick="translateWorldText()">Translate</button>
-        <p id="translateResult" aria-live="polite">Translation will appear here.</p>
-      </article>
-
-<footer>
-  <p><strong>WORLD ONE</strong> — useful tools, one simple starting point.</p>
-  <p>Independent project · Free tools · Use responsibly</p>
-</footer>
+<footer><p><strong>WORLD ONE</strong> — useful tools, one simple starting point.</p><p>Independent project · Free tools · Use responsibly</p></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.8.1/math.min.js"></script>
 <script>
-// WORLD ONE world weather: geocode a city, then retrieve current conditions.
 async function getWorldWeather(){
-  const city=document.getElementById('weatherCity').value.trim(),out=document.getElementById('weatherResult');
-  if(!city){out.textContent='Please enter a city or place.';return;}
-  out.textContent='Searching weather…';
-  try{
-    const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=en&format=json');
-    const gd=await geo.json();if(!gd.results||!gd.results.length)throw new Error('Place not found');
-    const p=gd.results[0];
-    const wx=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto');
-    const wd=await wx.json(),c=wd.current;
-    const descriptions={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Moderate drizzle',55:'Dense drizzle',61:'Slight rain',63:'Moderate rain',65:'Heavy rain',71:'Slight snow',73:'Moderate snow',75:'Heavy snow',80:'Rain showers',81:'Moderate rain showers',82:'Violent rain showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Severe thunderstorm with hail'};
-    out.textContent=p.name+(p.country?', '+p.country:'')+' — '+(descriptions[c.weather_code]||'Weather conditions')+'; '+c.temperature_2m+'°C (feels like '+c.apparent_temperature+'°C); humidity '+c.relative_humidity_2m+'%; wind '+c.wind_speed_10m+' km/h. Local observation time: '+c.time+'.';
-  }catch(e){out.textContent='Weather unavailable for this place right now. Check the spelling or connection and retry.';}
+ const city=document.getElementById('weatherCity').value.trim(),out=document.getElementById('weatherResult');
+ if(!city){out.textContent='Please enter a city or place.';return;}out.textContent='Searching weather…';
+ try{const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=en&format=json');const gd=await geo.json();if(!gd.results||!gd.results.length)throw new Error('Place not found');const p=gd.results[0];const wx=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto');const wd=await wx.json(),c=wd.current;const descriptions={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Moderate drizzle',55:'Dense drizzle',61:'Slight rain',63:'Moderate rain',65:'Heavy rain',71:'Slight snow',73:'Moderate snow',75:'Heavy snow',80:'Rain showers',81:'Moderate rain showers',82:'Violent rain showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Severe thunderstorm with hail'};out.textContent=p.name+(p.country?', '+p.country:'')+' — '+(descriptions[c.weather_code]||'Weather conditions')+'; '+c.temperature_2m+'°C (feels like '+c.apparent_temperature+'°C); humidity '+c.relative_humidity_2m+'%; wind '+c.wind_speed_10m+' km/h. Local observation time: '+c.time+'.';}
+ catch(e){out.textContent='Weather unavailable for this place right now. Check the spelling or connection and retry.';}
 }
-// WORLD ONE live world clock, updated each second.
 const worldClockCities=[['Algiers','Africa/Algiers'],['London','Europe/London'],['Paris','Europe/Paris'],['New York','America/New_York'],['Los Angeles','America/Los_Angeles'],['Dubai','Asia/Dubai'],['Tokyo','Asia/Tokyo'],['Beijing','Asia/Shanghai'],['Delhi','Asia/Kolkata'],['Sydney','Australia/Sydney'],['São Paulo','America/Sao_Paulo'],['Istanbul','Europe/Istanbul']];
-function updateWorldClocks(){
- const grid=document.getElementById('worldClockGrid');if(!grid)return;
- grid.innerHTML=worldClockCities.map(([city,tz])=>'<div class="clock-city"><strong>'+city+'</strong><span>'+new Intl.DateTimeFormat(undefined,{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+'</span><small>'+new Intl.DateTimeFormat(undefined,{timeZone:tz,dateStyle:'medium'}).format(new Date())+'</small></div>').join('');
-}
-setInterval(updateWorldClocks,1000);
-document.addEventListener('DOMContentLoaded',updateWorldClocks);
-// WORLD ONE translation via MyMemory public translation API.
-async function translateWorldText(){
- const source=document.getElementById('translateText').value.trim(),from=document.getElementById('translateFrom').value,to=document.getElementById('translateTo').value,out=document.getElementById('translateResult');
- if(!source){out.textContent='Enter text to translate first.';return;}
- if(from===to){out.textContent=source;return;}
- out.textContent='Translating…';
- try{
-  const pair=(from==='auto'?'autodetect':from)+'|'+to;
-  const res=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(source)+'&langpair='+encodeURIComponent(pair));
-  const data=await res.json();
-  if(data.responseStatus!==200)throw new Error('Translation service error');
-  out.textContent=data.responseData.translatedText+' (automatic translation; may need proofreading)';
- }catch(e){out.textContent='Translation service unavailable. Check internet access and try again.';}
-}
-
+function updateWorldClocks(){const grid=document.getElementById('worldClockGrid');if(!grid)return;grid.innerHTML=worldClockCities.map(([city,tz])=>'<div class="clock-city"><strong>'+city+'</strong><span>'+new Intl.DateTimeFormat(undefined,{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+'</span><small>'+new Intl.DateTimeFormat(undefined,{timeZone:tz,dateStyle:'medium'}).format(new Date())+'</small></div>').join('');}
+setInterval(updateWorldClocks,1000);document.addEventListener('DOMContentLoaded',updateWorldClocks);
+async function translateWorldText(){const source=document.getElementById('translateText').value.trim(),from=document.getElementById('translateFrom').value,to=document.getElementById('translateTo').value,out=document.getElementById('translateResult');if(!source){out.textContent='Enter text to translate first.';return;}if(from===to){out.textContent=source;return;}out.textContent='Translating…';try{const pair=(from==='auto'?'autodetect':from)+'|'+to;const res=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(source)+'&langpair='+encodeURIComponent(pair));const data=await res.json();if(data.responseStatus!==200)throw new Error('Translation service error');out.textContent=data.responseData.translatedText+' (automatic translation; may need proofreading)';}catch(e){out.textContent='Translation service unavailable. Check internet access and try again.';}}
 </script>
 <script>
 const translations={
@@ -251,125 +197,50 @@ sv:{heroTitle:"Din värld av gratis AI och vardagsverktyg",heroText:"Upptäck AI
 ro:{heroTitle:"Lumea ta de AI și instrumente gratuite",heroText:"Descoperă servicii AI și instrumente simple pentru scris, planificare, învățare și activități zilnice.",aiHeading:"Asistenți AI",toolsHeading:"Instrumente practice gratuite",tipsHeading:"Folosește AI mai eficient",searchHint:"Caută instrumente după nume sau descriere."}
 };
 const currencyUiTranslations={
- en:['Amount','From','To','Convert currencies','Choose currencies and tap Convert.','Indicative online rates; not an official bank quote.'],
- fr:['Montant','De','À','Convertir des devises','Choisissez les devises puis appuyez sur Convertir.','Taux indicatifs en ligne ; pas un cours bancaire officiel.'],
- es:['Cantidad','De','A','Convertir monedas','Elige las monedas y pulsa Convertir.','Tipos indicativos en línea; no son cotizaciones bancarias oficiales.'],
- pt:['Valor','De','Para','Converter moedas','Escolha as moedas e toque em Converter.','Taxas indicativas online; não são cotações bancárias oficiais.'],
- de:['Betrag','Von','Nach','Währungen umrechnen','Währungen auswählen und auf Umrechnen tippen.','Ungefähre Onlinekurse, keine offiziellen Bankkurse.'],
- it:['Importo','Da','A','Converti valute','Scegli le valute e premi Converti.','Tassi online indicativi, non quotazioni bancarie ufficiali.'],
- nl:['Bedrag','Van','Naar','Valuta omrekenen','Kies valuta en tik op Omrekenen.','Indicatieve onlinekoersen, geen officiële bankkoersen.'],
- tr:['Tutar','Kaynak','Hedef','Para birimi dönüştür','Para birimlerini seçip Dönüştür’e basın.','Gösterge niteliğinde çevrimiçi kur; resmi banka kuru değildir.'],
- ru:['Сумма','Из','В','Конвертировать валюты','Выберите валюты и нажмите «Конвертировать».','Ориентировочный онлайн-курс, не официальный банковский.'],
- zh:['金额','从','到','货币换算','选择货币并点击换算。','在线参考汇率，并非银行官方报价。'],
- ja:['金額','変換元','変換先','通貨換算','通貨を選択して換算を押してください。','参考オンラインレートで、銀行公式レートではありません。'],
- ko:['금액','변환 전','변환 후','통화 변환','통화를 선택하고 변환을 누르세요.','참고용 온라인 환율이며 공식 은행 환율이 아닙니다.'],
- hi:['राशि','से','में','मुद्रा बदलें','मुद्राएँ चुनें और बदलें दबाएँ।','संकेतात्मक ऑनलाइन दर, आधिकारिक बैंक दर नहीं।'],
- id:['Jumlah','Dari','Ke','Konversi mata uang','Pilih mata uang lalu tekan Konversi.','Kurs online indikatif, bukan kurs resmi bank.'],
- bn:['পরিমাণ','থেকে','তে','মুদ্রা রূপান্তর','মুদ্রা বেছে রূপান্তর চাপুন।','আনুমানিক অনলাইন হার, সরকারি ব্যাংক হার নয়।'],
- ur:['رقم','سے','کو','کرنسی تبدیل کریں','کرنسیاں منتخب کرکے تبدیل کریں دبائیں۔','اشاریاتی آن لائن شرح، سرکاری بینک شرح نہیں۔'],
- pl:['Kwota','Z','Na','Przelicz waluty','Wybierz waluty i kliknij Przelicz.','Orientacyjny kurs online, nie oficjalny kurs bankowy.'],
- sv:['Belopp','Från','Till','Växla valuta','Välj valutor och tryck på Växla.','Ungefärlig onlinekurs, inte officiell bankkurs.'],
- ro:['Suma','Din','În','Conversie valutară','Alege valutele și apasă Convertire.','Curs online orientativ, nu curs bancar oficial.'],
- ar:['المبلغ','من','إلى','تحويل العملات','اختر العملات واضغط تحويل.','سعر تقريبي عبر الإنترنت وليس سعرًا مصرفيًا رسميًا.']
+en:['Amount','From','To','Convert currencies','Choose currencies and tap Convert.','Indicative online rates; not an official bank quote.'],
+fr:['Montant','De','À','Convertir des devises','Choisissez les devises puis appuyez sur Convertir.','Taux indicatifs en ligne ; pas un cours bancaire officiel.'],
+es:['Cantidad','De','A','Convertir monedas','Elige las monedas y pulsa Convertir.','Tipos indicativos en línea; no son cotizaciones bancarias oficiales.'],
+pt:['Valor','De','Para','Converter moedas','Escolha as moedas e toque em Converter.','Taxas indicativas online; não são cotações bancárias oficiais.'],
+de:['Betrag','Von','Nach','Währungen umrechnen','Währungen auswählen und auf Umrechnen tippen.','Ungefähre Onlinekurse, keine offiziellen Bankkurse.'],
+it:['Importo','Da','A','Converti valute','Scegli le valute e premi Converti.','Tassi online indicativi, non quotazioni bancarie ufficiali.'],
+nl:['Bedrag','Van','Naar','Valuta omrekenen','Kies valuta en tik op Omrekenen.','Indicatieve onlinekoersen, geen officiële bankkoersen.'],
+tr:['Tutar','Kaynak','Hedef','Para birimi dönüştür','Para birimlerini seçip Dönüştür’e basın.','Gösterge niteliğinde çevrimiçi kur; resmi banka kuru değildir.'],
+ru:['Сумма','Из','В','Конвертировать валюты','Выберите валюты и нажмите «Конвертировать».','Ориентировочный онлайн-курс, не официальный банковский.'],
+zh:['金额','从','到','货币换算','选择货币并点击换算。','在线参考汇率，并非银行官方报价。'],
+ja:['金額','変換元','変換先','通貨換算','通貨を選択して換算を押してください。','参考オンラインレートで、銀行公式レートではありません。'],
+ko:['금액','변환 전','변환 후','통화 변환','통화를 선택하고 변환을 누르세요.','참고용 온라인 환율이며 공식 은행 환율이 아닙니다.'],
+hi:['राशि','से','में','मुद्रा बदलें','मुद्राएँ चुनें और बदलें दबाएँ।','संकेतात्मक ऑनलाइन दर, आधिकारिक बैंक दर नहीं।'],
+id:['Jumlah','Dari','Ke','Konversi mata uang','Pilih mata uang lalu tekan Konversi.','Kurs online indikatif, bukan kurs resmi bank.'],
+bn:['পরিমাণ','থেকে','তে','মুদ্রা রূপান্তর','মুদ্রা বেছে রূপান্তর চাপুন।','আনুমানিক অনলাইন হার, সরকারি ব্যাংক হার নয়।'],
+ur:['رقم','سے','کو','کرنسی تبدیل کریں','کرنسیاں منتخب کرکے تبدیل کریں دبائیں۔','اشاریاتی آن لائن شرح، سرکاری بینک شرح نہیں۔'],
+pl:['Kwota','Z','Na','Przelicz waluty','Wybierz waluty i kliknij Przelicz.','Orientacyjny kurs online, nie oficjalny kurs bankowy.'],
+sv:['Belopp','Från','Till','Växla valuta','Välj valutor och tryck på Växla.','Ungefärlig onlinekurs, inte officiell bankkurs.'],
+ro:['Suma','Din','În','Conversie valutară','Alege valutele și apasă Convertire.','Curs online orientativ, nu curs bancar oficial.'],
+ar:['المبلغ','من','إلى','تحويل العملات','اختر العملات واضغط تحويل.','سعر تقريبي عبر الإنترنت وليس سعرًا مصرفيًا رسميًا.']
 };
 function applyCurrencyLanguage(lang){const v=currencyUiTranslations[lang]||currencyUiTranslations.en;const tool=document.getElementById('currency-tool');if(!tool)return;const labels=tool.querySelectorAll('label');if(labels[0])labels[0].textContent=v[0];if(labels[1])labels[1].textContent=v[1];if(labels[2])labels[2].textContent=v[2];const btn=tool.querySelector('button');if(btn)btn.textContent=v[3];const result=document.getElementById('currencyResult');if(result&&!result.textContent.includes('='))result.textContent=v[4];const updated=document.getElementById('currencyUpdated');if(updated)updated.textContent=v[5];}
-document.getElementById('language').addEventListener('change',e=>{
- const lang=e.target.value,t=translations[lang]||translations.en;
- document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
- ['heroTitle','heroText','aiHeading','toolsHeading','tipsHeading','searchHint','languageNotice'].forEach(id=>document.getElementById(id).textContent=t[id]||translations.en[id]);
- applyCurrencyLanguage(lang);
-});
-function runSearch(){
- const q=document.getElementById('search').value.toLowerCase().trim();
- let shown=0;
- document.querySelectorAll('.card,.tool').forEach(c=>{
-   const match=!q||((c.innerText+' '+(c.dataset.words||'')).toLowerCase().includes(q));
-   c.classList.toggle('hidden',!match);if(match)shown++;
- });
- document.getElementById('searchStatus').textContent=q?`${shown} matching tool(s) found.`:'Showing all tools.';
-}
-function clearSearch(){document.getElementById('search').value='';runSearch()}
-document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch()});
-document.getElementById('search').addEventListener('input',runSearch);
-function makePrompt(){let role=document.getElementById('promptRole').value.trim()||'a helpful expert',task=document.getElementById('promptTask').value.trim()||'help me with my task',style=document.getElementById('promptStyle').value.trim();document.getElementById('promptOutput').value=`Act as ${role}. Please ${task}.${style?' Use this style or audience: '+style+'.':''} Ask a clarifying question if important details are missing, and provide a clear, useful answer.`}
-function copyText(id){let el=document.getElementById(id);el.select();el.setSelectionRange(0,el.value.length);try{document.execCommand('copy')}catch(e){}}
-const countText=document.getElementById('countText');
-const countResult=document.getElementById('countResult');
-function updateTextCount(){
-  const s=countText.value;
-  const words=s.trim()?s.trim().split(/\s+/u).length:0;
-  const chars=(typeof Intl!=='undefined'&&Intl.Segmenter)?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)).length:Array.from(s).length;
-  const noSpaces=(typeof Intl!=='undefined'&&Intl.Segmenter)?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s.replace(/\s/gu,''))).length:Array.from(s.replace(/\s/gu,'')).length;
-  countResult.textContent=`Words: ${words} · Characters: ${chars} · Characters (no spaces): ${noSpaces}`;
-}
-countText.addEventListener('input',updateTextCount);
-updateTextCount();
+document.getElementById('language').addEventListener('change',e=>{const lang=e.target.value,t=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';['heroTitle','heroText','aiHeading','toolsHeading','tipsHeading','searchHint','languageNotice'].forEach(id=>document.getElementById(id).textContent=t[id]||translations.en[id]);applyCurrencyLanguage(lang);});
+function runSearch(){const q=document.getElementById('search').value.toLowerCase().trim();let shown=0;document.querySelectorAll('.card,.tool').forEach(c=>{const match=!q||((c.innerText+' '+(c.dataset.words||'')).toLowerCase().includes(q));c.classList.toggle('hidden',!match);if(match)shown++;});document.getElementById('searchStatus').textContent=q?`${shown} matching tool(s) found.`:'Showing all tools.';}
+function clearSearch(){document.getElementById('search').value='';runSearch();}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});document.getElementById('search').addEventListener('input',runSearch);
+function makePrompt(){let role=document.getElementById('promptRole').value.trim()||'a helpful expert',task=document.getElementById('promptTask').value.trim()||'help me with my task',style=document.getElementById('promptStyle').value.trim();document.getElementById('promptOutput').value=`Act as ${role}. Please ${task}.${style?' Use this style or audience: '+style+'.':''} Ask a clarifying question if important details are missing, and provide a clear, useful answer.`;}
+function copyText(id){let el=document.getElementById(id);el.select();el.setSelectionRange(0,el.value.length);try{document.execCommand('copy');}catch(e){}}
+const countText=document.getElementById('countText'),countResult=document.getElementById('countResult');
+function updateTextCount(){const s=countText.value,words=s.trim()?s.trim().split(/\s+/u).length:0;const chars=(typeof Intl!=='undefined'&&Intl.Segmenter)?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)).length:Array.from(s).length;const noSpaces=(typeof Intl!=='undefined'&&Intl.Segmenter)?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s.replace(/\s/gu,''))).length:Array.from(s.replace(/\s/gu,'')).length;countResult.textContent=`Words: ${words} · Characters: ${chars} · Characters (no spaces): ${noSpaces}`;}
+countText.addEventListener('input',updateTextCount);updateTextCount();
 function calcInsert(value){const el=document.getElementById('calcInput');if(el)el.value+=value;}
 function calcClear(){const el=document.getElementById('calcInput');if(el)el.value='';const r=document.getElementById('calcResult');if(r)r.textContent='Result appears here.';}
 function calcBackspace(){const el=document.getElementById('calcInput');if(el)el.value=el.value.slice(0,-1);}
-function calculate(){
-  const input=document.getElementById('calcInput').value.trim(),result=document.getElementById('calcResult');
-  if(!input){result.textContent='Enter a calculation using the buttons.';return;}
-  try{
-    if(typeof math==='undefined'){result.textContent='Scientific engine unavailable. Check your connection and reload.';return;}
-    const angle=document.getElementById('calcAngle').value;
-    const toRad=x=>angle==='deg'?x*Math.PI/180:x;
-    const scope={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x),abs:x=>Math.abs(x)};
-    let expr=input.replace(/π/g,'pi');
-    const val=math.evaluate(expr,scope);
-    if(typeof val!=='number'||!Number.isFinite(val))throw new Error('Invalid result');
-    result.textContent='Result: '+math.format(val,{precision:12});
-  }catch(e){result.textContent='Calculation error. Check the expression, parentheses, or angle mode.';}
-}
-// Currency list and rates through a public exchange-rate endpoint. This is an indicative online rate.
+function calculate(){const input=document.getElementById('calcInput').value.trim(),result=document.getElementById('calcResult');if(!input){result.textContent='Enter a calculation using the buttons.';return;}try{if(typeof math==='undefined'){result.textContent='Scientific engine unavailable. Check your connection and reload.';return;}const angle=document.getElementById('calcAngle').value,toRad=x=>angle==='deg'?x*Math.PI/180:x,scope={sin:x=>Math.sin(toRad(x)),cos:x=>Math.cos(toRad(x)),tan:x=>Math.tan(toRad(x)),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x),abs:x=>Math.abs(x)};let expr=input.replace(/π/g,'pi');const val=math.evaluate(expr,scope);if(typeof val!=='number'||!Number.isFinite(val))throw new Error('Invalid result');result.textContent='Result: '+math.format(val,{precision:12});}catch(e){result.textContent='Calculation error. Check the expression, parentheses, or angle mode.';}}
+function convertUnit(){const v=Number(document.getElementById('convertValue').value),type=document.getElementById('convertType').value,out=document.getElementById('convertResult');if(document.getElementById('convertValue').value.trim()===''||!Number.isFinite(v)){out.textContent='Enter a valid number.';return;}const conversions={km:[v/1.609344,'miles'],mi:[v*1.609344,'kilometres'],kg:[v*2.2046226218,'pounds'],lb:[v/2.2046226218,'kilograms'],c:[v*9/5+32,'°F'],f:[(v-32)*5/9,'°C']};const [n,u]=conversions[type];out.textContent=`${v} = ${Number(n.toFixed(6))} ${u}`;}
+function saveNotes(){const n=document.getElementById('notes'),s=document.getElementById('noteStatus');try{localStorage.setItem('worldOneNotes',n.value);s.textContent='Saved on this device.';}catch(e){s.textContent='Could not save notes in this browser.';}}
+document.addEventListener('DOMContentLoaded',()=>{const n=document.getElementById('notes');try{n.value=localStorage.getItem('worldOneNotes')||'';}catch(e){}});
 const currencyNames={DZD:'Algerian dinar',EUR:'Euro',USD:'US dollar',GBP:'British pound',CAD:'Canadian dollar',AUD:'Australian dollar',CHF:'Swiss franc',JPY:'Japanese yen',CNY:'Chinese yuan',MAD:'Moroccan dirham',TND:'Tunisian dinar',SAR:'Saudi riyal',AED:'UAE dirham',TRY:'Turkish lira',INR:'Indian rupee',EGP:'Egyptian pound',KWD:'Kuwaiti dinar',QAR:'Qatari riyal',SEK:'Swedish krona',NOK:'Norwegian krone',DKK:'Danish krone',ZAR:'South African rand',BRL:'Brazilian real',MXN:'Mexican peso',SGD:'Singapore dollar',NZD:'New Zealand dollar'};
 let worldOneRates=null,worldOneRateDate='';
-function fillCurrencySelects(){
-  ['currencyFrom','currencyTo'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='';Object.keys(currencyNames).forEach(code=>{const op=document.createElement('option');op.value=code;op.textContent=code+' — '+currencyNames[code];el.appendChild(op);});});
-  const f=document.getElementById('currencyFrom'),t=document.getElementById('currencyTo');if(f)f.value='EUR';if(t)t.value='DZD';
-}
-async function loadWorldOneRates(){
-  // Reuse the downloaded table for 30 minutes to avoid unnecessary requests.
-  if(worldOneRates && worldOneRates._cachedAt && Date.now()-worldOneRates._cachedAt<1800000){
-    return {rates:worldOneRates,time_last_update_utc:worldOneRateDate};
-  }
-  const res=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});
-  if(!res.ok)throw new Error('Rate service unavailable');
-  const data=await res.json();
-  if(data.result!=='success'||!data.rates)throw new Error('Rate data unavailable');
-  worldOneRates={...data.rates,_cachedAt:Date.now()};
-  worldOneRateDate=data.time_last_update_utc||data.time_last_update||'';
-  return data;
-}
-async function convertCurrency(){
-  const amount=Number(document.getElementById('currencyAmount').value),from=document.getElementById('currencyFrom').value,to=document.getElementById('currencyTo').value;
-  const out=document.getElementById('currencyResult'),updated=document.getElementById('currencyUpdated');
-  if(document.getElementById('currencyAmount').value.trim()===''||!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid amount (zero or greater).';return;}
-  out.textContent='Loading exchange rate…';
-  try{
-    const data=await loadWorldOneRates();
-    // USD-based online rates for other currencies; DZD is an approximate fixed reference only.
-    // Official and parallel-market DZD rates differ; this is not a bank or cash-market quote.
-    const rates={...data.rates,DZD:140};
-    if(!rates[from]||!rates[to]||!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('Currency not available');
-    const rate=rates[to]/rates[from];
-    if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');
-    const converted=amount*rate;
-    out.textContent=amount.toLocaleString(undefined,{maximumFractionDigits:4})+' '+from+' = '+converted.toLocaleString(undefined,{maximumFractionDigits:4})+' '+to;
-    updated.textContent='Indicative online rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rate table updated: '+worldOneRateDate+'. DZD is set to an approximate reference of 140 DZD per USD, not a live official or parallel-market quote; actual rates may differ.';
-  }catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Other currency rates require internet. DZD uses an approximate 140-per-USD reference; official and parallel-market rates may differ.';}
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  const amountField=document.getElementById('currencyAmount');
-  if(amountField)amountField.addEventListener('keydown',event=>{
-    if(event.key==='Enter')convertCurrency();
-  });
-  fillCurrencySelects();
-  const language=document.getElementById('language');
-  if(language)applyCurrencyLanguage(language.value||'en');
-});
-
-
+function fillCurrencySelects(){['currencyFrom','currencyTo'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='';Object.keys(currencyNames).forEach(code=>{const op=document.createElement('option');op.value=code;op.textContent=code+' — '+currencyNames[code];el.appendChild(op);});});const f=document.getElementById('currencyFrom'),t=document.getElementById('currencyTo');if(f)f.value='EUR';if(t)t.value='DZD';}
+async function loadWorldOneRates(){if(worldOneRates&&worldOneRates._cachedAt&&Date.now()-worldOneRates._cachedAt<1800000)return {rates:worldOneRates,time_last_update_utc:worldOneRateDate};const res=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});if(!res.ok)throw new Error('Rate service unavailable');const data=await res.json();if(data.result!=='success'||!data.rates)throw new Error('Rate data unavailable');worldOneRates={...data.rates,_cachedAt:Date.now()};worldOneRateDate=data.time_last_update_utc||data.time_last_update||'';return data;}
+async function convertCurrency(){const amount=Number(document.getElementById('currencyAmount').value),from=document.getElementById('currencyFrom').value,to=document.getElementById('currencyTo').value,out=document.getElementById('currencyResult'),updated=document.getElementById('currencyUpdated');if(document.getElementById('currencyAmount').value.trim()===''||!Number.isFinite(amount)||amount<0){out.textContent='Enter a valid amount (zero or greater).';return;}out.textContent='Loading exchange rate…';try{const data=await loadWorldOneRates(),rates={...data.rates,DZD:140};if(!rates[from]||!rates[to]||!Number.isFinite(rates.USD)||rates.USD<=0)throw new Error('Currency not available');const rate=rates[to]/rates[from];if(!Number.isFinite(rate)||rate<=0||rate>100000||rate<0.000001)throw new Error('Currency rate invalid');const converted=amount*rate;out.textContent=amount.toLocaleString(undefined,{maximumFractionDigits:4})+' '+from+' = '+converted.toLocaleString(undefined,{maximumFractionDigits:4})+' '+to;updated.textContent='Indicative online rate: 1 '+from+' = '+rate.toLocaleString(undefined,{maximumFractionDigits:6})+' '+to+'. Online rate table updated: '+worldOneRateDate+'. DZD is set to an approximate reference of 140 DZD per USD, not a live official or parallel-market quote; actual rates may differ.';}catch(e){out.textContent='Could not retrieve the current rate. Check your internet connection and try again.';updated.textContent='Other currency rates require internet. DZD uses an approximate 140-per-USD reference; official and parallel-market rates may differ.';}}
+document.addEventListener('DOMContentLoaded',()=>{const amountField=document.getElementById('currencyAmount');if(amountField)amountField.addEventListener('keydown',event=>{if(event.key==='Enter')convertCurrency();});fillCurrencySelects();const language=document.getElementById('language');if(language)applyCurrencyLanguage(language.value||'en');});
 </script>
 </body>
 </html>
