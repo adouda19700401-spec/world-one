@@ -1,62 +1,242 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="description" content="GLOBAL SKILLS WORLD : guides gratuits pour apprendre, développer ses compétences numériques et réussir ses projets.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#07152f">
 <meta name="google-adsense-account" content="ca-pub-6488923474748203">
+
 <title>GLOBAL SKILLS WORLD — Le savoir pour tous</title>
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6488923474748203" crossorigin="anonymous"></script>
+
 <style>
-:root{--bg:#07152f;--panel:#102344;--text:#edf4ff;--muted:#bdcce0;--accent:#42d6c5;--line:#294366}
+:root{
+ --bg:#07152f;
+ --panel:#102344;
+ --text:#edf4ff;
+ --muted:#bdcce0;
+ --accent:#42d6c5;
+ --line:#294366;
+}
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.65}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ line-height:1.65;
+}
+
 a{color:var(--accent)}
-header{background:#091a35;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav{max-width:1100px;margin:auto;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-nav a{text-decoration:none;color:white}
-.brand{font-weight:bold;font-size:1.1rem}
-.links{display:flex;gap:15px;flex-wrap:wrap}
+
+header{
+ background:#091a35;
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+
+nav{
+ max-width:1100px;
+ margin:auto;
+ padding:14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+nav a{
+ text-decoration:none;
+ color:white;
+}
+
+.brand{
+ font-weight:bold;
+ font-size:1.1rem;
+}
+
+.links{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
 .links a{font-size:.94rem}
-select,input{padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:white}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{text-align:center;padding:55px 10px}
-.eyebrow{color:var(--accent);font-weight:bold}
-h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.1;margin:12px 0}
-h2{font-size:1.7rem;margin-bottom:8px}
+
+select,input{
+ padding:11px;
+ border-radius:8px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;
+}
+
+main{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+
+.hero{
+ text-align:center;
+ padding:55px 10px;
+}
+
+.eyebrow{
+ color:var(--accent);
+ font-weight:bold;
+}
+
+h1{
+ font-size:clamp(2.3rem,6vw,4rem);
+ line-height:1.1;
+ margin:12px 0;
+}
+
+h2{
+ font-size:1.7rem;
+ margin-bottom:8px;
+}
+
 h3{margin-top:0}
-.lead{max-width:750px;margin:15px auto;color:var(--muted);font-size:1.1rem}
-.search{display:flex;gap:8px;max-width:650px;margin:25px auto}
-.search input{flex:1;min-width:0}
-button{padding:11px 16px;border:0;border-radius:8px;background:var(--accent);color:#062033;font-weight:bold;cursor:pointer}
-.secondary{background:#203b61;color:white;border:1px solid var(--line)}
-.section{padding:28px 0;scroll-margin-top:90px}
+
+.lead{
+ max-width:750px;
+ margin:15px auto;
+ color:var(--muted);
+ font-size:1.1rem;
+}
+
+.search{
+ display:flex;
+ gap:8px;
+ max-width:650px;
+ margin:25px auto;
+}
+
+.search input{
+ flex:1;
+ min-width:0;
+}
+
+button{
+ padding:11px 16px;
+ border:0;
+ border-radius:8px;
+ background:var(--accent);
+ color:#062033;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:disabled{
+ opacity:.65;
+ cursor:not-allowed;
+}
+
+.secondary{
+ background:#203b61;
+ color:white;
+ border:1px solid var(--line);
+}
+
+.section{
+ padding:28px 0;
+ scroll-margin-top:90px;
+}
+
 .muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:19px;
+}
+
 .card p,.card li{color:var(--muted)}
-.tag{color:var(--accent);font-size:.8rem;font-weight:bold}
+
+.tag{
+ color:var(--accent);
+ font-size:.8rem;
+ font-weight:bold;
+}
+
 .hidden{display:none!important}
-footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var(--muted)}
+
+footer{
+ border-top:1px solid var(--line);
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+}
+
 footer a{margin:0 8px}
-.answers{display:grid;gap:10px;margin:15px 0}
-.answers button{display:block;width:100%;margin-bottom:10px;padding:14px;text-align:left;white-space:normal;background:#203b61;color:white;border:1px solid var(--line);border-radius:8px}
-@media(max-width:600px){.search{flex-direction:column}.hero{padding:35px 5px}.links{gap:10px}}
+
+.answers{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:10px;
+ margin:15px 0;
+}
+
+.answers button{
+ display:block;
+ width:100%;
+ margin:0;
+ padding:14px;
+ text-align:left;
+ white-space:normal;
+ line-height:1.5;
+ background:#203b61;
+ color:white;
+ border:1px solid var(--line);
+ border-radius:8px;
+}
+
+.answers button:disabled{
+ opacity:1;
+}
+
+@media(max-width:600px){
+ .search{flex-direction:column}
+ .hero{padding:35px 5px}
+ .links{gap:10px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <nav>
 <a class="brand" href="#home">GLOBAL SKILLS WORLD 🌍</a>
+
 <div class="links">
 <a href="#learn">Apprentissage</a>
 <a href="#skills">Compétences</a>
 <a href="#quiz">Quiz</a>
 <a href="#about">À propos</a>
 </div>
+
 <select id="languageSelect" aria-label="Choisir une langue">
 <option value="fr">🇫🇷 Français</option>
 <option value="en">🇬🇧 English</option>
@@ -73,20 +253,28 @@ footer a{margin:0 8px}
 </select>
 </nav>
 </header>
+
 <main id="home">
+
 <section class="hero">
 <div class="eyebrow">RESSOURCES GRATUITES • APPRENDRE PARTOUT</div>
+
 <h1>Le savoir pour tous.</h1>
-<p class="lead"><strong>Apprendre. Progresser. Réussir.</strong><br>
-Des guides pratiques pour développer vos compétences, mieux utiliser le numérique et avancer dans vos projets, à votre rythme et depuis votre téléphone.</p>
+
+<p class="lead">
+<strong>Apprendre. Progresser. Réussir.</strong><br>
+Des guides pratiques pour développer vos compétences, mieux utiliser le numérique et avancer dans vos projets, à votre rythme et depuis votre téléphone.
+</p>
+
 <div class="search">
 <input id="searchInput" type="search" placeholder="Rechercher un guide ou une compétence..." aria-label="Rechercher">
-<button onclick="searchGuides()">Chercher</button>
-<button class="secondary" onclick="clearSearch()">Vider</button>
-<button class="secondary" onclick="clearSearch()">Effacer</button>
+<button type="button" onclick="searchGuides()">Rechercher</button>
+<button type="button" class="secondary" onclick="clearSearch()">Effacer</button>
 </div>
+
 <p class="muted">Un espace éducatif indépendant. Des ressources gratuites et accessibles à tous.</p>
 </section>
+
 <section class="section" id="learn">
 <h2>📚 Apprentissage et guides pratiques</h2>
 <p class="muted">Des conseils simples à appliquer dans la vie quotidienne.</p>
@@ -166,24 +354,30 @@ Des guides pratiques pour développer vos compétences, mieux utiliser le numér
 </article>
 
 </div>
+
 <p id="noResults" class="muted hidden">Aucun résultat. Essayez un autre mot.</p>
 </section>
 
 <section class="section" id="skills">
 <h2>🚀 Compétences à développer</h2>
+
 <div class="grid">
+
 <article class="card searchable" data-search="communication expression écriture">
 <h3>Communication</h3>
 <p>Exprimer clairement une idée, écouter et adapter son message.</p>
 </article>
+
 <article class="card searchable" data-search="esprit critique information vérification">
 <h3>Esprit critique</h3>
 <p>Comparer les sources et vérifier les informations avant de les partager.</p>
 </article>
+
 <article class="card searchable" data-search="autonomie résolution problèmes">
 <h3>Autonomie</h3>
 <p>Découper un problème en étapes et rechercher des solutions fiables.</p>
 </article>
+
 </div>
 </section>
 
@@ -198,23 +392,32 @@ Des guides pratiques pour développer vos compétences, mieux utiliser le numér
 </ol>
 </div>
 </section>
+
 <section class="section" id="quiz">
 <h2>🧠 Quiz : testez vos connaissances</h2>
 <p class="muted">Répondez à cinq questions et découvrez votre score.</p>
+
 <div class="card">
 <p id="progress">Question 1/5</p>
 <h3 id="question">Que faire avant de partager une information importante ?</h3>
+
 <div class="answers" id="answers"></div>
+
 <p id="feedback" aria-live="polite"></p>
-<button class="secondary hidden" id="nextBtn" onclick="nextQuestion()">Question suivante</button>
-<button class="hidden" id="restartBtn" onclick="restartQuiz()">Recommencer</button>
+
+<button type="button" class="secondary hidden" id="nextBtn" onclick="nextQuestion()">Question suivante</button>
+
+<button type="button" class="hidden" id="restartBtn" onclick="restartQuiz()">Recommencer</button>
 </div>
 </section>
+
 <section class="section" id="about">
 <h2>🌍 À propos de GLOBAL SKILLS WORLD</h2>
 <div class="card">
 <p>GLOBAL SKILLS WORLD est un espace éducatif indépendant qui partage des guides accessibles pour apprendre, développer ses compétences et mieux utiliser les outils numériques.</p>
+
 <p>Notre objectif est de rendre le savoir plus simple, pratique et accessible à tous, partout dans le monde.</p>
+
 <p>Les contenus sont proposés à titre éducatif et informatif. Ils ne remplacent pas les conseils professionnels. Vérifiez toujours les informations importantes auprès de sources fiables.</p>
 </div>
 </section>
@@ -222,9 +425,13 @@ Des guides pratiques pour développer vos compétences, mieux utiliser le numér
 <section class="section" id="privacy">
 <h2>🔒 Confidentialité</h2>
 <div class="card">
+
 <p>La consultation des guides ne nécessite pas la création d'un compte. Le site charge le script publicitaire Google AdSense. Google et ses partenaires peuvent utiliser des cookies ou technologies similaires pour diffuser, mesurer et personnaliser les annonces, selon les paramètres de l'utilisateur et les règles de consentement applicables.</p>
+
 <p>Pour en savoir plus, consultez la <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">politique de Google concernant la publicité</a>.</p>
+
 <p>Les services externes possèdent leurs propres politiques de confidentialité. Cette politique devra être actualisée si le site ajoute un formulaire ou un outil collectant des données.</p>
+
 <p>Dernière mise à jour : 25 décembre 2026.</p>
 </div>
 </section>
@@ -232,129 +439,210 @@ Des guides pratiques pour développer vos compétences, mieux utiliser le numér
 <section class="section" id="contact">
 <h2>✉️ Contact</h2>
 <div class="card">
+
 <p>Pour poser une question, signaler une erreur ou proposer une amélioration :</p>
+
 <a href="https://github.com/adouda19700401-spec/world-one/issues" target="_blank" rel="noopener noreferrer">Contacter GLOBAL SKILLS WORLD sur GitHub</a>
+
 <p class="muted">Ne publiez aucune information personnelle ou bancaire dans un message public.</p>
 </div>
 </section>
+
 </main>
 
 <footer>
 <p>© 2026 GLOBAL SKILLS WORLD 🌍</p>
-<p><a href="#about">À propos</a> · <a href="#privacy">Confidentialité</a> · <a href="#contact">Contact</a></p>
+<p>
+<a href="#about">À propos</a> ·
+<a href="#privacy">Confidentialité</a> ·
+<a href="#contact">Contact</a>
+</p>
 <p>Apprendre. Progresser. Réussir.</p>
 </footer>
 
 <script>
-function
- function searchGuides(){
- const normalize = s => s.toLowerCase()
+/* RECHERCHE */
+
+function normalizeText(text) {
+ return text.toLowerCase()
   .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'');
+  .replace(/[\u0300-\u036f]/g, '');
+}
 
- const q=normalize(document.getElementById('searchInput').value.trim());
- let count=0;
+function searchGuides() {
+ const query = normalizeText(
+  document.getElementById('searchInput').value.trim()
+ );
 
- document.querySelectorAll('.searchable').forEach(el=>{
-  const text=normalize(el.innerText+' '+(el.dataset.search||''));
-  const show=!q||text.includes(q);
-  el.classList.toggle('hidden',!show);
-  if(show)count++;
+ let count = 0;
+
+ document.querySelectorAll('.searchable').forEach(element => {
+  const text = normalizeText(
+   element.innerText + ' ' + (element.dataset.search || '')
+  );
+
+  const visible = !query || text.includes(query);
+
+  element.classList.toggle('hidden', !visible);
+
+  if (visible) count++;
  });
 
- document.getElementById('noResults').classList.toggle('hidden',count!==0);
+ document.getElementById('noResults')
+  .classList.toggle('hidden', count !== 0);
 }
- const q=document.getElementById('searchInput').value.trim().toLowerCase();
- let count=0;
- document.querySelectorAll('.searchable').forEach(el=>{
-  const text=(el.innerText+' '+(el.dataset.search||'')).toLowerCase();
-  const show=!q||text.includes(q);
-  el.classList.toggle('hidden',!show);
-  if(show)count++;
- });
- document.getElementById('noResults').classList.toggle('hidden',count!==0);
-}
-function clearSearch(){
- document.getElementById('searchInput').value='';
+
+function clearSearch() {
+ document.getElementById('searchInput').value = '';
  searchGuides();
 }
-document.getElementById('searchInput').addEventListener('keydown',e=>{
- if(e.key==='Enter')searchGuides();
-});
 
-const quiz=[
- {q:"Que faire avant de partager une information importante ?",a:["La partager immédiatement","Vérifier plusieurs sources fiables","Se fier uniquement au titre"],c:1},
- {q:"Quel réflexe protège mieux un compte ?",a:["Réutiliser le même mot de passe","Utiliser un mot de passe unique et la double vérification","Partager son mot de passe"],c:1},
- {q:"Comment obtenir une meilleure réponse d'une IA ?",a:["Donner une demande précise et du contexte","Écrire seulement « fais tout »","Ne donner aucune indication"],c:0},
- {q:"Quelle méthode aide à mieux gérer son temps ?",a:["Tout faire en même temps","Ne jamais planifier","Choisir quelques priorités réalistes"],c:2},
- {q:"Comment apprendre durablement ?",a:["Relire une seule fois","Pratiquer et réviser régulièrement","Tout apprendre la veille"],c:1}
+document.getElementById('searchInput')
+ .addEventListener('keydown', event => {
+  if (event.key === 'Enter') searchGuides();
+ });
+
+
+/* QUIZ */
+
+const quiz = [
+ {
+  q:"Que faire avant de partager une information importante ?",
+  a:["La partager immédiatement","Vérifier plusieurs sources fiables","Se fier uniquement au titre"],
+  c:1
+ },
+ {
+  q:"Quel réflexe protège mieux un compte ?",
+  a:["Réutiliser le même mot de passe","Utiliser un mot de passe unique et la double vérification","Partager son mot de passe"],
+  c:1
+ },
+ {
+  q:"Comment obtenir une meilleure réponse d'une IA ?",
+  a:["Donner une demande précise et du contexte","Écrire seulement « fais tout »","Ne donner aucune indication"],
+  c:0
+ },
+ {
+  q:"Quelle méthode aide à mieux gérer son temps ?",
+  a:["Tout faire en même temps","Ne jamais planifier","Choisir quelques priorités réalistes"],
+  c:2
+ },
+ {
+  q:"Comment apprendre durablement ?",
+  a:["Relire une seule fois","Pratiquer et réviser régulièrement","Tout apprendre la veille"],
+  c:1
+ }
 ];
-let qi=0,score=0,answered=false;
-function renderQuestion(){
- answered=false;
- const item=quiz[qi];
- document.getElementById('progress').textContent=`Question ${qi+1}/5`;
- document.getElementById('question').textContent=item.q;
- document.getElementById('feedback').textContent='';
+
+let qi = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+ answered = false;
+
+ const item = quiz[qi];
+
+ document.getElementById('progress').textContent =
+  `Question ${qi + 1}/5`;
+
+ document.getElementById('question').textContent = item.q;
+ document.getElementById('feedback').textContent = '';
+
  document.getElementById('nextBtn').classList.add('hidden');
  document.getElementById('restartBtn').classList.add('hidden');
- const box=document.getElementById('answers');
- box.innerHTML='';
- item.a.forEach((choice,i)=>{
-  const b=document.createElement('button');
-  b.textContent=choice;
-  b.onclick=()=>chooseAnswer(i);
-  box.appendChild(b);
+
+ const box = document.getElementById('answers');
+ box.innerHTML = '';
+
+ item.a.forEach((choice, index) => {
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.textContent = choice;
+  button.onclick = () => chooseAnswer(index);
+
+  box.appendChild(button);
  });
 }
-function chooseAnswer(i){
- if(answered)return;
- answered=true;
- const item=quiz[qi];
- if(i===item.c){
+
+function chooseAnswer(index) {
+ if (answered) return;
+
+ answered = true;
+
+ const item = quiz[qi];
+
+ if (index === item.c) {
   score++;
-  document.getElementById('feedback').textContent="Bonne réponse !";
- }else{
-  document.getElementById('feedback').textContent="Réponse incorrecte. La bonne réponse était : "+item.a[item.c];
+
+  document.getElementById('feedback').textContent =
+   'Bonne réponse !';
+ } else {
+  document.getElementById('feedback').textContent =
+   'Réponse incorrecte. La bonne réponse était : ' +
+   item.a[item.c];
  }
- document.querySelectorAll('#answers button').forEach((b,j)=>{
-  b.disabled=true;
-  if(j===item.c)b.style.borderColor="#42d6c5";
+
+ document.querySelectorAll('#answers button').forEach((button, i) => {
+  button.disabled = true;
+
+  if (i === item.c) {
+   button.style.borderColor = '#42d6c5';
+  }
  });
- if(qi<quiz.length-1){
+
+ if (qi < quiz.length - 1) {
   document.getElementById('nextBtn').classList.remove('hidden');
- }else{
-  document.getElementById('progress').textContent="Quiz terminé";
-  document.getElementById('feedback').textContent+=" Votre score : "+score+"/5.";
+ } else {
+  document.getElementById('progress').textContent = 'Quiz terminé';
+
+  document.getElementById('feedback').textContent +=
+   ' Votre score : ' + score + '/5.';
+
   document.getElementById('restartBtn').classList.remove('hidden');
  }
 }
-function nextQuestion(){
- if(qi<quiz.length-1){qi++;renderQuestion();}
+
+function nextQuestion() {
+ if (qi < quiz.length - 1) {
+  qi++;
+  renderQuestion();
+ }
 }
-function restartQuiz(){
- qi=0;score=0;renderQuestion();
+
+function restartQuiz() {
+ qi = 0;
+ score = 0;
+ renderQuestion();
 }
+
 renderQuestion();
-</script>
- <script>
-document.getElementById("languageSelect").addEventListener("change", function() {
+
+
+/* SÉLECTEUR DE LANGUES */
+
+document.getElementById('languageSelect')
+ .addEventListener('change', function() {
+
   const lang = this.value;
 
-  if (lang === "fr") {
-    window.location.href = "https://adouda19700401-spec.github.io/world-one/";
-    return;
+  const site =
+   'https://adouda19700401-spec.github.io/world-one/';
+
+  if (lang === 'fr') {
+   window.location.href = site;
+   return;
   }
 
-  const site = "https://adouda19700401-spec.github.io/world-one/";
-
-  const url = "https://translate.google.com/translate?sl=fr&tl="
-    + encodeURIComponent(lang)
-    + "&u="
-    + encodeURIComponent(site);
+  const url =
+   'https://translate.google.com/translate?sl=fr&tl='
+   + encodeURIComponent(lang)
+   + '&u='
+   + encodeURIComponent(site);
 
   window.location.href = url;
-});
+ });
 </script>
+
 </body>
 </html>
