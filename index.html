@@ -95,8 +95,29 @@ a{color:var(--accent2)}.hidden{display:none}
         <textarea id="countText" placeholder="Paste or type your text here…"></textarea>
         <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
-      <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode. Use the buttons below; your phone keyboard will not open.</p>
-        <input id="calcInput" type="text" inputmode="none" readonly autocomplete="off" aria-label="Calculator display" placeholder="Tap the calculator buttons">
+      <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode. Use the buttons below; your phone keyboard will not open.</p>   <input
+<input
+  id="calcInput"
+  type="text"
+  inputmode="none"
+  readonly
+  autocomplete="off"
+  aria-label="Calculator display"
+  placeholder="Tap the calculator buttons"
+  onfocus="this.blur()"
+  onkeydown="event.preventDefault()"
+  style="caret-color:transparent;user-select:none"
+>
+  type="text"
+  inputmode="none"
+  readonly
+  autocomplete="off"
+  aria-label="Calculator display"
+  placeholder="Tap the calculator buttons"
+  onfocus="this.blur()"
+  onkeydown="event.preventDefault()"
+  style="caret-color:transparent;user-select:none"
+>
         <div class="calc-keypad" aria-label="Scientific calculator buttons">
           <button type="button" onclick="calcInsert('sin(')">sin</button><button type="button" onclick="calcInsert('cos(')">cos</button><button type="button" onclick="calcInsert('tan(')">tan</button><button type="button" onclick="calcInsert('sqrt(')">√</button>
           <button type="button" onclick="calcInsert('log(')">log</button><button type="button" onclick="calcInsert('ln(')">ln</button><button type="button" onclick="calcInsert('^')">xʸ</button><button type="button" onclick="calcInsert('pi')">π</button>
