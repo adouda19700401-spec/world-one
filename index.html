@@ -95,7 +95,66 @@ a{color:var(--accent2)}.hidden{display:none}
         <textarea id="countText" placeholder="Paste or type your text here…"></textarea>
         <p id="countResult">Words: 0 · Characters: 0</p>
       </article>
-      <article class="tool"><h3>Scientific calculator</h3><p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode. Use the buttons below; your phone keyboard will not open.</p>   <input
+      
+      <article class="tool">
+        <h3>Scientific calculator</h3>
+        <p class="muted">Basic and scientific calculations: sin, cos, tan, √, powers, logarithms, π and e. Use DEG or RAD mode. Use the buttons below; your phone keyboard will not open.</p>
+
+        <input
+          id="calcInput"
+          type="text"
+          inputmode="none"
+          readonly
+          autocomplete="off"
+          aria-label="Calculator display"
+          placeholder="Tap the calculator buttons"
+          onfocus="this.blur()"
+          onkeydown="event.preventDefault()"
+          style="caret-color:transparent;user-select:none"
+        >
+
+        <div class="calc-keypad" aria-label="Scientific calculator buttons">
+          <button type="button" onclick="calcInsert('sin(')">sin</button>
+          <button type="button" onclick="calcInsert('cos(')">cos</button>
+          <button type="button" onclick="calcInsert('tan(')">tan</button>
+          <button type="button" onclick="calcInsert('sqrt(')">√</button>
+          <button type="button" onclick="calcInsert('log(')">log</button>
+          <button type="button" onclick="calcInsert('ln(')">ln</button>
+          <button type="button" onclick="calcInsert('^')">xʸ</button>
+          <button type="button" onclick="calcInsert('pi')">π</button>
+          <button type="button" onclick="calcInsert('e')">e</button>
+          <button type="button" onclick="calcInsert('(')">(</button>
+          <button type="button" onclick="calcInsert(')')">)</button>
+          <button type="button" onclick="calcClear()">AC</button>
+          <button type="button" onclick="calcInsert('7')">7</button>
+          <button type="button" onclick="calcInsert('8')">8</button>
+          <button type="button" onclick="calcInsert('9')">9</button>
+          <button type="button" onclick="calcInsert('/')">÷</button>
+          <button type="button" onclick="calcInsert('4')">4</button>
+          <button type="button" onclick="calcInsert('5')">5</button>
+          <button type="button" onclick="calcInsert('6')">6</button>
+          <button type="button" onclick="calcInsert('*')">×</button>
+          <button type="button" onclick="calcInsert('1')">1</button>
+          <button type="button" onclick="calcInsert('2')">2</button>
+          <button type="button" onclick="calcInsert('3')">3</button>
+          <button type="button" onclick="calcInsert('-')">−</button>
+          <button type="button" onclick="calcInsert('0')">0</button>
+          <button type="button" onclick="calcInsert('.')">.</button>
+          <button type="button" onclick="calcBackspace()">⌫</button>
+          <button type="button" onclick="calcInsert('+')">+</button>
+        </div>
+
+        <label for="calcAngle">Angle mode</label>
+        <select id="calcAngle">
+          <option value="deg">Degrees (DEG)</option>
+          <option value="rad">Radians (RAD)</option>
+        </select>
+
+        <button class="btn" type="button" onclick="calculate()">= Calculate</button>
+        <p id="calcResult" aria-live="polite">Result appears here.</p>
+        <small>Calculator buttons only. The phone keyboard is disabled for this display.</small>
+      </article>
+
 <input
   id="calcInput"
   type="text"
