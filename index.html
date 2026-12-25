@@ -81,7 +81,8 @@ footer a{margin:0 8px}
 Des guides pratiques pour développer vos compétences, mieux utiliser le numérique et avancer dans vos projets, à votre rythme et depuis votre téléphone.</p>
 <div class="search">
 <input id="searchInput" type="search" placeholder="Rechercher un guide ou une compétence..." aria-label="Rechercher">
-<button onclick="searchGuides()">Rechercher</button>
+<button onclick="searchGuides()">Chercher</button>
+<button class="secondary" onclick="clearSearch()">Vider</button>
 <button class="secondary" onclick="clearSearch()">Effacer</button>
 </div>
 <p class="muted">Un espace éducatif indépendant. Des ressources gratuites et accessibles à tous.</p>
@@ -245,7 +246,24 @@ Des guides pratiques pour développer vos compétences, mieux utiliser le numér
 </footer>
 
 <script>
-function searchGuides(){
+function
+ function searchGuides(){
+ const normalize = s => s.toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'');
+
+ const q=normalize(document.getElementById('searchInput').value.trim());
+ let count=0;
+
+ document.querySelectorAll('.searchable').forEach(el=>{
+  const text=normalize(el.innerText+' '+(el.dataset.search||''));
+  const show=!q||text.includes(q);
+  el.classList.toggle('hidden',!show);
+  if(show)count++;
+ });
+
+ document.getElementById('noResults').classList.toggle('hidden',count!==0);
+}
  const q=document.getElementById('searchInput').value.trim().toLowerCase();
  let count=0;
  document.querySelectorAll('.searchable').forEach(el=>{
